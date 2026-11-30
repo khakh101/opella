@@ -73,7 +73,7 @@ export const BuildStepPanel: React.FC<BuildStepPanelProps> = ({ mode, step, exam
             <span className="font-bold">{m.label}.</span> {m.whoBuilds}
           </div>
 
-          {(mode as string) !== "self-service" && (
+          {step >= 2 && (mode as string) !== "self-service" && (
             <SimpleSticker>From Simple: the project management of this step follows Simple, the project management framework (Jira type).</SimpleSticker>
           )}
 
