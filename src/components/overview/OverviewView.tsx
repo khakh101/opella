@@ -5,6 +5,29 @@ import { ArrowRight, Compass, Hand, Info, Lightbulb, UserCheck, Users, Wrench, Z
 import { MiroBoardView } from "@/components/MiroBoardView";
 import { MODE_INFO, TIERS } from "@/components/support/SupportView";
 import { AnyTier } from "@/lib/supportModel";
+import { StepId } from "@/lib/miroLifecycle";
+
+const miroViewForFocus = (focus?: string): StepId | undefined => {
+  if (!focus) return undefined;
+  if (
+    focus === "stream" ||
+    focus === "ppc" ||
+    focus === "g1" ||
+    focus === "ss-check" ||
+    focus === "ss-register" ||
+    focus.startsWith("bc-T") ||
+    focus.startsWith("g2-") ||
+    focus.startsWith("g3-") ||
+    focus.startsWith("g4-")
+  ) {
+    return "framing";
+  }
+  if (focus === "build" || focus.startsWith("build-")) return "build";
+  if (focus === "prescale" || focus === "bc-prescale" || focus === "g5") return "prescale";
+  if (focus === "scale" || focus === "rollout") return "scale";
+  if (focus === "run" || focus === "g6" || focus.startsWith("run-")) return "run";
+  return undefined;
+};
 
 const GAINS = [
   { icon: Lightbulb, title: "You can develop your ideas easily", text: "Describe your idea once. An agent helps fill in the request and proposes the right path." },
@@ -146,7 +169,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onGoToSupport, miroF
         </section>
       </div>
       <div className="border-y border-opella-border bg-[#f7f5ef]">
-        <MiroBoardView initialView={miroFocus === "stream" ? "framing" : undefined} initialDetail={miroFocus} />
+        <MiroBoardView initialView={miroViewForFocus(miroFocus)} initialDetail={miroFocus} />
       </div>
       <div className="mx-auto max-w-[1160px] px-6 py-6 text-[13px] text-[#55605A]">
         Previous version of the site: <a href="/legacy" className="font-semibold text-opella-forest underline">available on a separate legacy route</a>.

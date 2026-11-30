@@ -13,6 +13,7 @@ interface RunCanvasProps {
   example: ExampleCase;
   onOpenDetail: (id: string) => void;
   onBackToFramingT2: () => void;
+  initialPanel?: { item: RunItemId; mode: BuildMode } | null;
 }
 
 // Fixed Miro-like canvas: absolute positions + one SVG layer for connectors.
@@ -78,8 +79,8 @@ const Outcome: React.FC<{ kind: "solve" | "remove"; text: string; y: number }> =
   </div>
 );
 
-export const RunCanvas: React.FC<RunCanvasProps> = ({ example, onOpenDetail, onBackToFramingT2 }) => {
-  const [panel, setPanel] = useState<{ item: RunItemId; mode: BuildMode } | null>(null);
+export const RunCanvas: React.FC<RunCanvasProps> = ({ example, onOpenDetail, onBackToFramingT2, initialPanel = null }) => {
+  const [panel, setPanel] = useState<{ item: RunItemId; mode: BuildMode } | null>(initialPanel);
   const open = (item: RunItemId) => setPanel({ item, mode: example.mode });
   const g6Note = example.notes.g6;
 

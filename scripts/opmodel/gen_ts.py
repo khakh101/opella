@@ -1,6 +1,10 @@
-import json, re
+import json, os, re
 from model import export
 import questions
+
+SUPPORT_MODEL_PATH = os.path.normpath(
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "lib", "supportModel.ts")
+)
 
 T = {
  "Tab 3 · TO one-pager (G3)": {"tab": "support", "screen": "sheet", "role": "TO", "tier": "T2"},
@@ -17,7 +21,16 @@ T = {
  "Tab 3 · T3 one-pagers": {"tab": "support", "screen": "sheet", "role": "TO", "tier": "T3"},
  "Tab 1 · what it is": {"tab": "overview", "anchor": "what"},
  "Tab 1 · stream allocation": {"tab": "overview", "anchor": "what", "miro": "stream"},
+ "Tab 1 · self-serve": {"tab": "overview", "anchor": "what", "miro": "ss-register"},
+ "Tab 1 · Build (step 1)": {"tab": "overview", "anchor": "what", "miro": "build-step-1"},
+ "Tab 1 · gate G2": {"tab": "overview", "anchor": "what", "miro": "g2-T2"},
+ "Tab 1 · Run (by mode)": {"tab": "overview", "anchor": "what", "miro": "run-1"},
+ "Tab 1 · sandbox guardrails": {"tab": "overview", "anchor": "what", "miro": "build-ss-guardrails"},
+ "Tab 1 · adoption & training": {"tab": "overview", "anchor": "what", "miro": "run-adoption"},
+ "Tab 1 · G1 entry triggers": {"tab": "overview", "anchor": "what", "miro": "ss-check"},
+ "Tab 1 · Pre-scale (to T2)": {"tab": "overview", "anchor": "what", "miro": "prescale"},
  "Tab 5 · committees": {"tab": "tocockpit", "anchor": "committees"},
+ "Tab 5 · backlog": {"tab": "tocockpit", "anchor": "backlog"},
  "Tab 4 · committee matrix": {"tab": "cockpit", "anchor": "committees"},
  "Tab 4 · gate G3": {"tab": "cockpit", "gate": "G3"}, "Tab 4 · gate G4": {"tab": "cockpit", "gate": "G4"},
  "Tab 4 · gate G5": {"tab": "cockpit", "gate": "G5"}, "Tab 4 · gates G4 to G6": {"tab": "cockpit", "gate": "G4"},
@@ -29,7 +42,7 @@ for c in cats:
         del q["href"]
 
 # COCKPIT_GATES: kept as in the current file (the canvas Tab 4 no longer holds them)
-prev = open("/home/claude/opella/src/lib/supportModel.ts").read()
+prev = open(SUPPORT_MODEL_PATH).read()
 gates = re.search(r"export const COCKPIT_GATES: GateDef\[\] = (.*);\n$", prev, re.S).group(1)
 
 out = f"""// Generated from the operating model source (role pages, committee matrix, Gentiane's questions).
@@ -70,5 +83,5 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = {json.dumps(cats, ensure_a
 
 export const COCKPIT_GATES: GateDef[] = {gates};
 """
-open("/home/claude/opella/src/lib/supportModel.ts", "w").write(out)
+open(SUPPORT_MODEL_PATH, "w").write(out)
 print("ok", len(out))

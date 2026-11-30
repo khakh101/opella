@@ -14,16 +14,25 @@ import { AgentDeepDive } from "./AgentDeepDive";
 interface BuildCanvasProps {
   example: ExampleCase;
   onBackToFraming: () => void;
+  initialStep?: { mode: BuildMode; n: StepNo } | null;
+  initialTeam?: BuildMode | null;
+  initialGuardrails?: boolean;
 }
 
 type StepNo = 1 | 2 | 3 | 4;
 
 const GRID = { gridTemplateColumns: "250px repeat(4, minmax(0, 1fr))", columnGap: 20 } as const;
 
-export const BuildCanvas: React.FC<BuildCanvasProps> = ({ example, onBackToFraming }) => {
-  const [step, setStep] = useState<{ mode: BuildMode; n: StepNo } | null>(null);
-  const [team, setTeam] = useState<BuildMode | null>(null);
-  const [guardrails, setGuardrails] = useState(false);
+export const BuildCanvas: React.FC<BuildCanvasProps> = ({
+  example,
+  onBackToFraming,
+  initialStep = null,
+  initialTeam = null,
+  initialGuardrails = false,
+}) => {
+  const [step, setStep] = useState<{ mode: BuildMode; n: StepNo } | null>(initialStep);
+  const [team, setTeam] = useState<BuildMode | null>(initialTeam);
+  const [guardrails, setGuardrails] = useState(initialGuardrails);
 
   const openTeam = (m: BuildMode) => {
     setGuardrails(false);

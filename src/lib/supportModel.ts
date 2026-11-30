@@ -1770,7 +1770,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Do we have one entry point for the business, so people don't have to work out whether to go to AmplifAI, OR.AI or their function?",
     "s": "p",
-    "answer": "One charter carries the value case and the OR.AI risk self-assessment. Open: how it merges with the Digital (SIMPLE) intake and Butterfly, so there is one intake for all projects.",
+    "answer": "One charter carries the value case and the OR.AI risk self-assessment, feeds Butterfly demand management and sits upfront before SIMPLE execution. Open: merging the SIMPLE and AmplifAI tier ladders.",
     "where": "Tab 2 · step 1",
     "target": {
      "tab": "user"
@@ -1790,7 +1790,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "What happens to initiatives that don't meet the threshold? Who owns them (the function, the TO, Digital)? How do they stay visible so we can still track their value? What do we agree stays in the function's own tracking?",
     "s": "p",
-    "answer": "Self-serve: the function owns it, one registry line, a quarterly value pulse. Open: what stays only in the function's own tracking.",
+    "answer": "Personal use (one user, own workspace, no external data or system links, light tokens) stays outside the process. Self-serve (< €50k): the function owns it, one registry line, a quarterly value pulse. Open: exact consumption cutoff for local tracking.",
     "where": "Tab 3 · self-serve one-pager",
     "target": {
      "tab": "support",
@@ -1801,10 +1801,14 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    },
    {
     "text": "How do we handle edge cases like AI modules added to SaaS tools we already have (for example Workday), Copilot agents, and the flow of ideas and pilots from the MS.AI factory?",
-    "s": "o",
-    "answer": "No rule yet for SaaS AI modules, Copilot agents or the MS.AI factory flow.",
-    "where": "",
-    "target": null
+    "s": "p",
+    "answer": "Personal Copilot agents stay outside; shared Copilot agents and approved SaaS AI features under €50k go to self-serve. New or bought SaaS tools above €50k enter at G1 under Mode 3 (Enable me), with a Design Authority fit check and ORAI review. Open: the MS.AI factory flow.",
+    "where": "Tab 1 · self-serve",
+    "target": {
+     "tab": "overview",
+     "anchor": "what",
+     "miro": "ss-register"
+    }
    }
   ]
  },
@@ -1814,7 +1818,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "The big bets set the enterprise-level priorities. For AI initiatives outside the big bets, how do we decide which ones get enterprise priority and support, and which stay with the functions?",
     "s": "a",
-    "answer": "G3 prioritisation formula: 30% value, 20% strategic fit, 20% reach and reuse, risk scored inversely. Self-serve stays with the functions.",
+    "answer": "G3 prioritisation formula: 30% value, 20% strategic fit, 20% reach and reuse, 20% feasibility, risk and effort (10%) scored inversely. Below cut-off and self-serve stay with the functions.",
     "where": "Tab 3 · TO one-pager (G3)",
     "target": {
      "tab": "support",
@@ -1826,7 +1830,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Digital support needs to follow these priorities, and teams already have more requests than they can support well. How do we match the demand we create with delivery capacity, so the intake doesn't turn into a bottleneck?",
     "s": "p",
-    "answer": "Quarterly capacity split (60% big bets, 25% fast lane, 15% enablement) and capacity arbitration at the Portfolio board. Open: actual capacity figures.",
+    "answer": "Quarterly capacity split (60% big bets, 25% fast lane and T2, 15% enablement) and arbitration at the Portfolio board; overflow moves to Enable me, function-paid partners or one ranked queue (25 hub engineers today, ~7 UCs per mode). Open: final calibrated figures.",
     "where": "Tab 3 · TO one-pager (G3)",
     "target": {
      "tab": "support",
@@ -1842,14 +1846,13 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
   "qs": [
    {
     "text": "Once a use case is validated, who owns it: the business sponsor, the use case owner, the delivery lead (Digital, Artefact, a partner)? How does this connect to the bet sponsor and owner model we are working on?",
-    "s": "p",
-    "answer": "One accountable business owner; the run owner is named at G5. Open: the link to the bet sponsor and owner model.",
-    "where": "Tab 3 · TO one-pager (G5)",
+    "s": "a",
+    "answer": "Sponsor is fixed by tier: C-level bet sponsor for T1 (carries business case, funding and quarterly review), business owner for T2, T3 and self-serve. AI catalyst owns framing and hands over at G4 to the Product owner (BO/PO) through Run (the user owns self-serve); delivery lead follows the G4 mode.",
+    "where": "Tab 1 · Build (step 1)",
     "target": {
-     "tab": "support",
-     "screen": "sheet",
-     "role": "TO",
-     "tier": "T1"
+     "tab": "overview",
+     "anchor": "what",
+     "miro": "build-step-1"
     }
    },
    {
@@ -1887,8 +1890,8 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    },
    {
     "text": "How are validated use cases funded and staffed? Who decides when they compete for the same Digital or data capacity?",
-    "s": "p",
-    "answer": "Funding follows the lane at G4; Data & AI composes the squad; the Portfolio board arbitrates capacity. Open: who funds the run.",
+    "s": "a",
+    "answer": "T1 big bets are funded centrally; T2 (tranches), T3 (sprint envelope) and self-serve sit in function or envelope budgets, and the function P&L funds all run costs (tokens included). Data & AI composes the squad at G4; the Portfolio board arbitrates capacity.",
     "where": "Tab 3 · Data & AI one-pager (G4)",
     "target": {
      "tab": "support",
@@ -1899,15 +1902,19 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    },
    {
     "text": "What happens when the data or tech foundations are not ready yet? Do we set a cut-off, or start with a version that works without them?",
-    "s": "o",
-    "answer": "Foundation gaps are flagged at G2, but there is no cut-off rule.",
-    "where": "",
-    "target": null
+    "s": "p",
+    "answer": "Foundation gaps are classified at G1 and reviewed at G2: missing foundations mean re-scope or park until ready (while sandbox experiments test on synthetic data, and rollout checks regional foundations). Open: fixed numerical cut-off rule.",
+    "where": "Tab 1 · gate G2",
+    "target": {
+     "tab": "overview",
+     "anchor": "what",
+     "miro": "g2-T2"
+    }
    },
    {
     "text": "How do we track value against the business case once the use case is live (baseline, KPIs, link to the value creation plan)? Who signs off that the value was delivered?",
     "s": "p",
-    "answer": "The Value officer keeps the baseline and the value ledger; Finance referees; reviews at 6 and 12 months. Open: link to the value creation plan.",
+    "answer": "The Value officer keeps the baseline using Butterfly's value ledger and FNC process; Finance referees at 6 and 12 months, and G3 scores Value Creation Plan (VCP) fit (20%). Open: detailed reconciliation into corporate VCP accounting.",
     "where": "Tab 3 · Value officer",
     "target": {
      "tab": "support",
@@ -1919,13 +1926,12 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Who runs the solution after go-live (support, monitoring, running costs)?",
     "s": "a",
-    "answer": "Data & AI runs and maintains; the run owner is named at G5; G6 tracks run cost against value.",
-    "where": "Tab 3 · Data & AI",
+    "answer": "It depends on the G4 mode: Data & AI runs Mode 1, a shared squad shares Mode 2, the function runs Mode 3 (Data & AI audits) and the user runs self-service (agents monitor). The BO/PO owns run cost (tokens included) in the function P&L; G6 tracks cost against value.",
+    "where": "Tab 1 · Run (by mode)",
     "target": {
-     "tab": "support",
-     "screen": "sheet",
-     "role": "DA",
-     "tier": "T1"
+     "tab": "overview",
+     "anchor": "what",
+     "miro": "run-1"
     }
    }
   ]
@@ -1935,17 +1941,25 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
   "qs": [
    {
     "text": "Is the sandbox live for experimentation? What is already available, for whom, and under what guardrails?",
-    "s": "o",
-    "answer": "Not covered. Needs the Data & AI team's documentation.",
-    "where": "",
-    "target": null
+    "s": "p",
+    "answer": "Three levels: approved tools (Copilot, OpellaGPT; AI for All basics), builder sandbox (time-boxed workspaces on synthetic data; sandbox passport) and ODP via the AI Portfolio Board. Five guardrails apply at every level (ORAI check, no prod connections, no external sharing, cost caps, registry entry). Open: whether Level 2 sandbox is live today.",
+    "where": "Tab 1 · sandbox guardrails",
+    "target": {
+     "tab": "overview",
+     "anchor": "what",
+     "miro": "build-ss-guardrails"
+    }
    },
    {
     "text": "How do we communicate and train people on it?",
-    "s": "o",
-    "answer": "Not covered. The Adoption lead and the AI Academy are candidates.",
-    "where": "",
-    "target": null
+    "s": "a",
+    "answer": "Communication is run by the Change & adoption lead, Regional relays, Internal comm. and AI Catalysts (ExCo cascade, kick-offs, launch kits, Agent Days, Cafés IA, Demo Days). Training uses AI Academy tracks (AI for All basics, function tracks, mandatory e-learning, quiz and sandbox passport for builders), co-building and office hours.",
+    "where": "Tab 1 · adoption & training",
+    "target": {
+     "tab": "overview",
+     "anchor": "what",
+     "miro": "run-adoption"
+    }
    }
   ]
  },
@@ -1955,7 +1969,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "How do we govern what moves from the sandbox to scale? What are the gates, and who decides at each one?",
     "s": "a",
-    "answer": "G5 is the scale gate; who decides depends on the tier.",
+    "answer": "T3 and self-service first return to Framing for the T2 assessment (G2 to G4); G5 is the scale gate for T1 (SteerCo) and T2 (Program Sponsors).",
     "where": "Tab 3 · TO one-pager (G5)",
     "target": {
      "tab": "support",
@@ -1966,10 +1980,14 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    },
    {
     "text": "How do we govern the requests that come up once people experiment with ODP?",
-    "s": "o",
-    "answer": "Not covered. The term ODP is not defined in our sources.",
-    "where": "",
-    "target": null
+    "s": "a",
+    "answer": "ODP (AI Launchpad / ODP in the TO cockpit backlog, Sandbox Level 3) holds governed data products accessed via the AI Portfolio Board. Experiments enter AmplifAI at G1 with a one-page canvas if they need prod data or integration, 50+ users, hub support, > €50k or sensitive data; data requests bundle into one Data & AI backlog.",
+    "where": "Tab 1 · G1 entry triggers",
+    "target": {
+     "tab": "overview",
+     "anchor": "what",
+     "miro": "ss-check"
+    }
    },
    {
     "text": "At what point does an experiment need a business case and go into the AmplifAI process?",
@@ -2016,15 +2034,19 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
   "qs": [
    {
     "text": "How do we share what has been built in the sandbox so others can use it?",
-    "s": "o",
-    "answer": "Not covered.",
-    "where": "",
-    "target": null
+    "s": "p",
+    "answer": "Any build shared beyond one person declares at G1 and logs in the AI registry (checked at intake, 20% reuse weight at G3); FDEs feed reusable components back to the hub, and Demo Days showcase wins. To scale across teams, self-serve returns to Framing for T2 assessment. Open: direct user catalog search.",
+    "where": "Tab 1 · Pre-scale (to T2)",
+    "target": {
+     "tab": "overview",
+     "anchor": "what",
+     "miro": "prescale"
+    }
    },
    {
     "text": "How do we set up and maintain a registry of approved AI solutions and use cases, so we don't assess or build the same thing twice?",
     "s": "p",
-    "answer": "Self-serve creates a registry line and reuse weighs 20% at G3. Open: who keeps the registry and who can search it.",
+    "answer": "Self-serve and sandbox builds each log a registry line, reuse weighs 20% at G3 and the Charter agent scans for duplicates at G1. Data & AI's AI governance role and the TO Risk triage / AI governance lead maintain it. Open: whether all employees can search it directly.",
     "where": "Tab 3 · TO one-pager (G3)",
     "target": {
      "tab": "support",

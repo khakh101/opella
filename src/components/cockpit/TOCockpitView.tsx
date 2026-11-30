@@ -299,7 +299,7 @@ export const TOCockpitView: React.FC = () => {
         </section>
 
         {/* 3. Backlog */}
-        <section aria-label="Backlog of ideas">
+        <section id="backlog" aria-label="Backlog of ideas" className="scroll-mt-20">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
             <h3 className={sectionTitle}>3. Backlog of ideas</h3>
             <span className="text-[13px] text-[#55605A]">The 25 most-mentioned initiatives of the 217 inventory, not yet in the new lifecycle. Fields copied from the inventory.</span>

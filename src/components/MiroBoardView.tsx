@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Lightbulb, Maximize, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
-import { EXAMPLES, MODES, PATHS, PATH_ORDER, PathId, STEPS, StepId, exampleById } from "@/lib/miroLifecycle";
+import { DETAILS, EXAMPLES, MODES, PATHS, PATH_ORDER, PathId, STEPS, StepId, exampleById } from "@/lib/miroLifecycle";
 import { cx } from "@/components/miro/MiroPrimitives";
 import { MiroOverview } from "@/components/miro/MiroOverview";
 import { FramingCanvas, FRAMING_SIZE } from "@/components/miro/FramingCanvas";
@@ -32,10 +32,18 @@ const CONTENT_WIDTH: Record<View, number> = {
 
 const FRAME_PADDING = 64;
 
+const initialExampleForDetail = (d?: string): string => {
+  if (d === "ss-check" || d === "ss-register" || d === "build-ss-guardrails") return "copilot";
+  if (d?.endsWith("-T2")) return "datapack";
+  if (d?.endsWith("-T3")) return "lex";
+  return EXAMPLES[0].id;
+};
+
 export const MiroBoardView: React.FC<MiroBoardViewProps> = ({ initialView, initialDetail }) => {
   const [view, setView] = useState<View>(initialView ?? "overview");
-  const [exampleId, setExampleId] = useState<string>(EXAMPLES[0].id);
-  const [detailId, setDetailId] = useState<string | null>(initialDetail ?? null);
+  const [exampleId, setExampleId] = useState<string>(() => initialExampleForDetail(initialDetail));
+  const [detailId, setDetailId] = useState<string | null>(initialDetail && DETAILS[initialDetail] ? initialDetail : null);
+  const [activeFocus, setActiveFocus] = useState<string | undefined>(initialDetail);
   const [zoom, setZoom] = useState<number>(1);
   // Set when Framing is opened from Pre-scale: the T2 lane is the one to look at
   const [framingFocus, setFramingFocus] = useState<PathId | null>(null);
@@ -65,6 +73,7 @@ export const MiroBoardView: React.FC<MiroBoardViewProps> = ({ initialView, initi
 
   const openStep = (id: View, focus: PathId | null = null) => {
     setDetailId(null);
+    setActiveFocus(undefined);
     setFramingFocus(id === "framing" ? focus : null);
     setView(id);
   };
@@ -256,13 +265,32 @@ export const MiroBoardView: React.FC<MiroBoardViewProps> = ({ initialView, initi
                 />
               </>
             )}
-            {view === "build" && <BuildCanvas example={example} onBackToFraming={() => openStep("framing")} />}
+            {view === "build" && (
+              <BuildCanvas
+                example={example}
+                onBackToFraming={() => openStep("framing")}
+                initialStep={activeFocus === "build-step-1" ? { mode: "with-me", n: 1 } : null}
+                initialTeam={activeFocus === "build-ss-guardrails" ? "self-service" : null}
+                initialGuardrails={activeFocus === "build-ss-guardrails"}
+              />
+            )}
             {view === "prescale" && (
               <PreScaleCanvas example={example} onOpenDetail={setDetailId} onBackToFramingT2={() => openStep("framing", "T2")} />
             )}
             {view === "scale" && <ScaleCanvas example={example} onOpenDetail={setDetailId} />}
             {view === "run" && (
-              <RunCanvas example={example} onOpenDetail={setDetailId} onBackToFramingT2={() => openStep("framing", "T2")} />
+              <RunCanvas
+                example={example}
+                onOpenDetail={setDetailId}
+                onBackToFramingT2={() => openStep("framing", "T2")}
+                initialPanel={
+                  activeFocus === "run-1"
+                    ? { item: "run", mode: "for-me" }
+                    : activeFocus === "run-adoption"
+                    ? { item: "adoption", mode: "for-me" }
+                    : null
+                }
+              />
             )}
 
             {/* Previous / next step */}
