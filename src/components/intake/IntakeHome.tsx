@@ -95,7 +95,7 @@ export const IntakeHome: React.FC<IntakeHomeProps> = ({ tier, onOpenStep, onOpen
         : {
             label: "Validated by · where",
             lines: [
-              { gate: "G2", where: "No meeting", who: "Each support function validates its part: Value officer, P&C, Adoption lead, LEX, Data & AI" },
+              { gate: "G2", where: board, who: "Each support function validates its part ahead (Value officer, P&C, Adoption lead, LEX, Data & AI); the Portfolio board then gives the feasibility go" },
               { gate: "G3", where: tier === "T1" ? `${board}, then SteerCo` : board, who: tier === "T1" ? "Transformation Office; SteerCo validates. Cross stream meeting if several streams (optional)" : "Transformation Office" },
             ],
           },

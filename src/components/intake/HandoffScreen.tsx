@@ -26,7 +26,7 @@ const BC_NAME: Record<AnyTier, string> = {
   "Self-Serve": "registry line",
 };
 
-// Who validates G2: each support function, outside meetings
+// Who validates its part of G2: each support function, ahead of the Portfolio board
 export const G2_VALIDATORS = (tier: AnyTier) =>
   tier === "T3"
     ? "Value officer (value hypothesis), P&C (light impact scan), LEX (OR.AI risk), Data & AI (tech and data readiness)"
@@ -121,7 +121,7 @@ export const HandoffScreen: React.FC<HandoffScreenProps> = ({ kind, tier, bet, f
       title = `Your ${BC_NAME[tier]} now goes through two validations.`;
       body = (
         <div className="grid gap-3 md:grid-cols-2">
-          <Validation gate="G2" name="Feasible" where="No meeting: each support function validates its part" who={G2_VALIDATORS(tier)} />
+          <Validation gate="G2" name="Feasible" where={BOARD(tier)} who={<>Each support function validates its part ahead, outside the meeting: {G2_VALIDATORS(tier)}. The board then gives the feasibility go.</>} />
           <Validation
             gate="G3"
             name="Priority"

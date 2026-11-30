@@ -23,7 +23,7 @@ CATS = [
   ("Once a use case is validated, who owns it: the business sponsor, the use case owner, the delivery lead (Digital, Artefact, a partner)? How does this connect to the bet sponsor and owner model we are working on?", "p",
    "One accountable business owner; the run owner is named at G5. Open: the link to the bet sponsor and owner model.", "Tab 3 · TO one-pager (G5)", T3),
   ("Which forums steer delivery, and how often (stream steercos, AmplifAI steerco)? What does each one decide, and what gets escalated?", "a",
-   "G2 is validated outside meetings by the support functions. The Portfolio board decides priority (G3) and mode (G4). T1 also needs SteerCo, plus the cross stream meeting (optional) for bets across several streams. Escalation goes from stream to Portfolio board to SteerCo.", "Tab 5 · committees", T5),
+   "Each support function validates its part ahead of the Portfolio board, which then decides feasibility (G2), priority (G3) and mode (G4), at distinct passes. T1 also needs SteerCo, plus the cross stream meeting (optional) for bets across several streams. Escalation goes from stream to Portfolio board to SteerCo.", "Tab 5 · committees", T5),
   ("What are the gates after validation (design, pilot, scale, run)? What are the criteria to go ahead, pause or stop a use case?", "a",
    "G4 (mode and budget), G5 (scale) and G6 (run), each with value, complexity, risk and adoption criteria. Pause is not defined as a separate outcome.", "Tab 3 · TO one-pager (G4 to G6)", T3),
   ("How is Butterfly leveraged?", "a",

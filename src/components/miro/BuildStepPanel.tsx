@@ -1,5 +1,6 @@
 "use client";
 
+import { SimpleSticker } from "@/components/ui/SimpleSticker";
 import React, { useEffect } from "react";
 import { Lightbulb, AlertTriangle } from "lucide-react";
 import { BUILD_MODES, BUILD_STEPS, BuildMode } from "@/lib/miroBuild";
@@ -71,6 +72,10 @@ export const BuildStepPanel: React.FC<BuildStepPanelProps> = ({ mode, step, exam
           <div className="rounded-lg border border-gray-200 bg-gray-50 p-3 text-sm text-gray-800">
             <span className="font-bold">{m.label}.</span> {m.whoBuilds}
           </div>
+
+          {step >= 2 && (mode as string) !== "self-service" && (
+            <SimpleSticker>From Simple: the project management of this step runs in Simple.</SimpleSticker>
+          )}
 
           <div>
             <div className="mb-1.5 text-[11px] font-black uppercase tracking-wider text-gray-500">Who takes part</div>

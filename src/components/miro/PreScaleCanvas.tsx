@@ -1,5 +1,6 @@
 "use client";
 
+import { ButterflySticker } from "@/components/ui/ButterflySticker";
 import React from "react";
 import { CornerUpLeft, Lightbulb } from "lucide-react";
 import { BUILD_MODES, BUILD_MODE_ORDER } from "@/lib/miroBuild";
@@ -63,6 +64,9 @@ export const PreScaleCanvas: React.FC<PreScaleCanvasProps> = ({ example, onOpenD
       <div className="mb-4 rounded-xl border border-gray-200 bg-white px-5 py-3 text-sm leading-snug text-gray-800 shadow-sm">
         <strong>Reminder:</strong> from Build on, the process is the same for every tier (see the Build step). The weight comes back here: T1 and T2 prepare the detailed business case, while T3 and self-service first complete the T2 assessment, back in Framing.
       </div>
+      <ButterflySticker className="mb-4" title="From Butterfly">
+        Change management: we reuse the Butterfly change management template, adjusted for AI.
+      </ButterflySticker>
     <div className="relative" style={{ width: W, height: H }}>
       {/* ============================================================= */}
       {/* Band A: T3 and self-service, back to Framing */}

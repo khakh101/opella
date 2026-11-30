@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ChevronRight, CornerUpLeft, Lightbulb, LogOut, Users, Bot } from "lucide-react";
 import { BUILD_MODES, BUILD_MODE_ORDER, BUILD_STEPS, BuildMode, ORIGIN, SELF_SERVICE_AGENTS, SELF_SERVICE_EXITS, SELF_SERVICE_EXIT_RESULT } from "@/lib/miroBuild";
 import { ExampleCase } from "@/lib/miroLifecycle";
+import { SimpleSticker } from "@/components/ui/SimpleSticker";
 import { cx } from "./MiroPrimitives";
 import { OriginLegend, WhoChip } from "./BuildShared";
 import { BuildStepPanel } from "./BuildStepPanel";
@@ -60,6 +61,7 @@ export const BuildCanvas: React.FC<BuildCanvasProps> = ({ example, onBackToFrami
               <li>The same 4 steps, in the three delivery modes</li>
               <li>The mode is chosen once, at G4: the tier no longer changes who builds</li>
               <li>No new gate until G5</li>
+              <li>Project management, from step 2 on, reuses Simple</li>
             </ul>
           </div>
           <div className="rounded-lg bg-[#E4EFE7] p-3">
@@ -185,6 +187,7 @@ export const BuildCanvas: React.FC<BuildCanvasProps> = ({ example, onBackToFrami
                             <WhoChip key={c.label} chip={c} />
                           ))}
                         </div>
+                        {s.n >= 2 && !isSelf && <SimpleSticker compact className="mt-2 self-start" />}
                         <button
                           onClick={() => setStep({ mode: id, n: s.n })}
                           className="mt-auto self-start pt-2 text-[10px] font-semibold text-gray-400 hover:text-gray-700"

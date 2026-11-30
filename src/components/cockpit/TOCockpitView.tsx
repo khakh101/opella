@@ -44,13 +44,22 @@ const CHEVRON = "polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%, 8% 50%)";
 const GATE_ORDER = ["G1", "G2", "G3", "G4", "G5", "G6"];
 
 // Committee overview: built from the operating model meetings; only the origin and the decision-makers are added here
-const COMMITTEE_INFO: Record<string, { name: string; origin: "butterfly" | "existing" | "new" | "none"; who: string }> = {
-  offline: { name: "No meeting", origin: "none", who: "G1: the agent, then the Transformation Office. G2: each support function validates its part (Value officer, P&C, Adoption lead, LEX, Data & AI)." },
-  board: { name: "Portfolio board", origin: "butterfly", who: "Transformation Office and Data & AI office, supported by the other functions" },
-  steerco: { name: "SteerCo", origin: "butterfly", who: "Validates T1 use cases, their funding and their scale" },
-  stream: { name: "Stream meetings", origin: "butterfly", who: "Stream lead with the Transformation Office: pre-approve the scale case, review value" },
-  da: { name: "Design Authority", origin: "existing", who: "Data & AI: scale architecture sign-off" },
-  cross: { name: "AmplifAI cross stream meeting", origin: "new", who: "Optional, for T1 bets across several streams: Program Sponsors (CDO and CFO), C-level bet sponsors" },
+const COMMITTEE_INFO: Record<string, { name: string; origin: "butterfly" | "existing" | "new" | "none"; goal: string; who: string; note?: string }> = {
+  offline: { name: "No meeting", origin: "none", goal: "Filter the incoming ideas: the agent triages, then the Transformation Office confirms.", who: "G1: the agent, then the Transformation Office." },
+  board: { name: "Portfolio board", origin: "butterfly", goal: "Decide what gets built and in which mode, and whether it scales or stops.", who: "Transformation Office and Data & AI office, supported by the other functions", note: "Each support function validates its part before G2, outside the meeting. The Design Authority signs off the scale architecture before the board takes G5." },
+  steerco: { name: "SteerCo", origin: "butterfly", goal: "Reporting and escalation when a problem comes up. Decisions stay at the Portfolio board.", who: "Validates T1 use cases, their funding and their scale" },
+  stream: { name: "Stream meetings", origin: "butterfly", goal: "Review the value of the stream's use cases and pre-approve the scale case.", who: "Stream lead with the Transformation Office: pre-approve the scale case, review value" },
+  da: { name: "Design Authority", origin: "existing", goal: "Sign off the scale architecture. It happens before the Portfolio board takes G5.", who: "Data & AI: scale architecture sign-off" },
+  cross: { name: "AmplifAI cross stream meeting", origin: "new", goal: "Align T1 bets that span several streams.", who: "Optional, for T1 bets across several streams: Program Sponsors (CDO and CFO), C-level bet sponsors" },
+};
+// One bullet per gate: its objective
+const GATE_GOAL: Record<string, string> = {
+  G1: "Triage the idea: in scope, tier assigned.",
+  G2: "Feasibility: each support function has validated its part of the business case.",
+  G3: "Priority: rank the use case against the backlog and the delivery capacity.",
+  G4: "Mode: choose do it for me, do it with me or enable me.",
+  G5: "Scale: release the scale funding, once the architecture is signed off and the pilot KPIs confirmed.",
+  G6: "Value: continue, scale, re-scope or stop, against the baseline.",
 };
 const ORIGIN = {
   butterfly: { label: "Butterfly, existing", cls: "border-[#9FC3AC] bg-[#E4EFE7] text-opella-forest" },
@@ -64,6 +73,7 @@ type SortKey = "rank" | "title" | "fn" | "status" | "owner";
 const normStatus = (x: string) => ((x || "").toLowerCase() === "in progress" ? "In progress" : x || "(empty)");
 
 export const TOCockpitView: React.FC = () => {
+  const [ctier, setCtier] = useState<"All" | "T1" | "T2" | "T3">("All");
   const [filter, setFilter] = useState<Filter>({ type: "gate", key: "G2" });
   const [sel, setSel] = useState<string | null>("UC-CLAIM");
   const [bsel, setBsel] = useState<string>(BACKLOG[0]?.id ?? "");
@@ -97,8 +107,8 @@ export const TOCockpitView: React.FC = () => {
 
   const committees = COMMITTEE_ORDER.map((id) => {
     const m = MEETINGS.find((x) => x.id === id)!;
-    const gates = GATE_ORDER.filter((g) => (id === "offline" ? ["G1", "G2"].includes(g) : !!m.cells[g]));
-    return { id, info: COMMITTEE_INFO[id], cadence: id === "offline" ? "Reviews done between meetings" : m.cadence.replace(" (proposal, new)", " (proposal)"), tiers: id === "offline" ? "All tiers" : id === "steerco" ? "T1 (T2 informed)" : m.tiers.split(" ").join(", "), gates };
+    const gates = GATE_ORDER.filter((g) => (id === "offline" ? g === "G1" : !!m.cells[g]));
+    return { id, info: COMMITTEE_INFO[id], cadence: id === "offline" ? "Between meetings" : m.cadence.replace(" (proposal, new)", " (proposal)"), tiers: id === "offline" ? "All tiers" : id === "steerco" ? "T1 (T2 informed)" : m.tiers.split(" ").join(", "), gates };
   });
 
   const sectionTitle = "text-lg font-black tracking-tight text-opella-forest";
@@ -351,33 +361,48 @@ export const TOCockpitView: React.FC = () => {
           <h3 className={sectionTitle}>4. Committees: we reuse Butterfly&apos;s</h3>
           <p className="mb-3 mt-1 text-sm text-[#33403A]">No new governance layer: use cases go through the committees that already run. AmplifAI adds only one optional meeting, for bets across several streams.</p>
           <ButterflySticker className="mb-3" title="From Butterfly">The committees are the same as in Butterfly.</ButterflySticker>
+          <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter committees by tier">
+            <span className="text-xs font-black uppercase tracking-[.06em] text-[#55605A]">Tier</span>
+            {(["All", "T1", "T2", "T3"] as const).map((t) => (
+              <button key={t} onClick={() => setCtier(t)} aria-pressed={ctier === t}
+                className={`min-h-[36px] rounded-full border px-3.5 text-sm font-bold transition ${ctier === t ? "border-opella-forest bg-opella-forest text-white" : "border-[#B9BDB5] bg-white text-[#33403A] hover:border-opella-forest"}`}>{t}</button>
+            ))}
+          </div>
           <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
-            <table className="w-full min-w-[960px] border-collapse text-sm">
+            <table className="w-full min-w-[1100px] border-collapse text-sm">
               <thead>
                 <tr className="bg-[#F4F3EE] text-left text-xs font-black uppercase tracking-[.06em] text-[#4B5563]">
                   <th scope="col" className="px-4 py-3">Committee</th>
                   <th scope="col" className="px-4 py-3">Origin</th>
                   <th scope="col" className="px-4 py-3">Cadence</th>
                   <th scope="col" className="px-4 py-3">Tiers</th>
-                  <th scope="col" className="px-4 py-3">Gates</th>
+                  <th scope="col" className="px-4 py-3">Goal</th>
+                  <th scope="col" className="px-4 py-3">Gates and their objective</th>
                   <th scope="col" className="px-4 py-3">Who decides</th>
                 </tr>
               </thead>
               <tbody>
-                {committees.map((c) => (
+                {committees.filter((c) => ctier === "All" || c.tiers.includes("All") || c.tiers.includes(ctier)).map((c) => (
                   <tr key={c.id} className="border-t border-[#EFEDE6] align-top">
                     <th scope="row" className="px-4 py-3.5 text-left font-bold">{c.info.name}</th>
                     <td className="px-4 py-3.5"><span className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-bold ${ORIGIN[c.info.origin].cls}`}>{ORIGIN[c.info.origin].label}</span></td>
                     <td className="px-4 py-3.5 text-[#33403A]">{c.cadence}</td>
                     <td className="px-4 py-3.5 text-[#33403A]">{c.tiers}</td>
+                    <td className="px-4 py-3.5 leading-snug text-[#33403A]">
+                      {c.info.goal}
+                      {c.info.note && <span className="mt-1.5 block text-xs text-[#55605A]">{c.info.note}</span>}
+                    </td>
                     <td className="px-4 py-3.5">
-                      <span className="flex flex-wrap gap-1.5">
+                      <ul className="flex flex-col gap-1.5">
                         {c.gates.map((g) => (
-                          <span key={g} className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-black ${g === "G1" ? "border-2 border-dashed border-violet-500 bg-violet-50 text-violet-800" : "border border-pink-600 text-pink-700"}`}>
-                            <span className={`h-1.5 w-1.5 rotate-45 ${g === "G1" ? "bg-violet-500" : "bg-pink-500"}`} />{g}
-                          </span>
+                          <li key={g} className="flex items-start gap-1.5 text-[13px] leading-snug text-[#33403A]">
+                            <span className={`mt-px inline-flex flex-none items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px] font-black ${g === "G1" ? "border-2 border-dashed border-violet-500 bg-violet-50 text-violet-800" : "border border-pink-600 text-pink-700"}`}>
+                              <span className={`h-1.5 w-1.5 rotate-45 ${g === "G1" ? "bg-violet-500" : "bg-pink-500"}`} />{g}
+                            </span>
+                            {GATE_GOAL[g]}
+                          </li>
                         ))}
-                      </span>
+                      </ul>
                     </td>
                     <td className="px-4 py-3.5 leading-snug text-[#33403A]">{c.info.who}</td>
                   </tr>

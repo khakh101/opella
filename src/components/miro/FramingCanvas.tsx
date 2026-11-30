@@ -19,14 +19,13 @@ const H = 840;
 const LANE_Y: Record<PathId, number> = { T1: 115, T2: 330, T3: 545, SS: 755 };
 const G1_X = 490;
 const G1_Y = 435;
-// After the fork: stream allocation, business case, G2 (no meeting), Portfolio board (G3, G4), build
+// After the fork: stream allocation, business case, Portfolio board (G2, G3, G4), build
 const SA_X = 625;
 const SA_W = 160;
 const BC_X = 815;
 const BC_W = 180;
-const G2_CX = 1062;
-const BOARD_X = 1130;
-const BOARD_W = 310;
+const BOARD_X = 1010;
+const BOARD_W = 440;
 const BUILD_X = 1475;
 const BUILD_W = 180;
 
@@ -133,13 +132,7 @@ export const FramingCanvas: React.FC<FramingCanvasProps> = ({ example, onOpenDet
               markerEnd={markerFor(p)}
             />
             <path
-              d={`M ${BC_X + BC_W} ${LANE_Y[p]} L ${G2_CX - 32} ${LANE_Y[p]}`}
-              stroke={lineColor(p)}
-              strokeWidth={lineWidth(p)}
-              markerEnd={markerFor(p)}
-            />
-            <path
-              d={`M ${G2_CX + 30} ${LANE_Y[p]} L ${BOARD_X - 4} ${LANE_Y[p]}`}
+              d={`M ${BC_X + BC_W} ${LANE_Y[p]} L ${BOARD_X - 4} ${LANE_Y[p]}`}
               stroke={lineColor(p)}
               strokeWidth={lineWidth(p)}
               markerEnd={markerFor(p)}
@@ -255,12 +248,7 @@ export const FramingCanvas: React.FC<FramingCanvasProps> = ({ example, onOpenDet
               {p === "T3" && "1 page: hypothesis, 3 KPIs, sprint"}
             </MiroCard>
 
-            {/* G2: no meeting, each support function validates its part */}
-            <div className={cx("absolute", dim && "opacity-60")} style={{ left: G2_CX - 48, top: LANE_Y[p] - 52 }}>
-              <GateDiamond id="G2" type="human" size={40} label="Approval" caption="No meeting · support functions" onOpen={() => onOpenDetail(`g2-${p}`)} />
-            </div>
-
-            {/* Portfolio board frame: G3 and G4 */}
+            {/* Portfolio board frame: G2, G3 and G4 */}
             <div
               className={cx(
                 "absolute rounded-xl border-2 bg-white/95 shadow-md transition-opacity",
@@ -275,6 +263,8 @@ export const FramingCanvas: React.FC<FramingCanvasProps> = ({ example, onOpenDet
                 <span>{def.forum}</span>
               </div>
               <div className="flex items-start justify-around px-2 pt-1">
+                <GateDiamond id="G2" type="human" size={40} label="Feasibility" onOpen={() => onOpenDetail(`g2-${p}`)} />
+                <ArrowRight className="mt-11 h-4 w-4 shrink-0 text-gray-400" />
                 <GateDiamond id="G3" type="human" size={40} label="Prioritisation" onOpen={() => onOpenDetail(`g3-${p}`)} />
                 <ArrowRight className="mt-11 h-4 w-4 shrink-0 text-gray-400" />
                 <GateDiamond id="G4" type="human" size={40} label={def.g4Label} onOpen={() => onOpenDetail(`g4-${p}`)} />

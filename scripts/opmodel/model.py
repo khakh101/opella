@@ -12,7 +12,7 @@ ROLE_IDS = ["TO", "VO", "PC", "DA", "LEX", "AL"]
 # Forum per stage and tier (shown in the one-pager "Where" column)
 FORUM = {
     "G1": {"T1": "No meeting (agent, then TO)", "T2": "No meeting (agent, then TO)", "T3": "No meeting (agent, then TO)"},
-    "G2": {"T1": "No meeting: each support function validates its part", "T2": "No meeting: each support function validates its part", "T3": "No meeting: each support function validates its part"},
+    "G2": {"T1": "Portfolio board (weekly), after each support function has validated its part", "T2": "Portfolio board (biweekly), after each support function has validated its part", "T3": "Portfolio board (biweekly), after each support function has validated its part"},
     "G3": {"T1": "Portfolio board (weekly), then SteerCo (monthly); cross stream meeting if several streams (optional)", "T2": "Portfolio board (biweekly)", "T3": "Portfolio board (biweekly)"},
     "G4": {"T1": "Portfolio board (weekly)", "T2": "Portfolio board (biweekly)", "T3": "Portfolio board (biweekly)"},
     "Build": {"T1": "Stream meeting (monthly RAG), Portfolio board (weekly)", "T2": "No meeting", "T3": "AI Portfolio Board (MVP follow-up)"},
@@ -33,7 +33,7 @@ ROLES = {
     "mission": "You run the front door and the forums, and you take the go or no-go at most gates.",
     "stages": {
       "G1": same("v", "Confirm the agent's first triage and the routing. You are the only human check here; the real triage comes after G2.", "Agent triage"),
-      "G2": {t: ("w", "No meeting: check that each support function has validated its part of the business case, then put it on the Portfolio board agenda.", "Value officer, P&C, Adoption lead, LEX (ORAI), Data & AI" if t != "T3" else "Value officer, P&C, LEX (ORAI), Data & AI") for t in TIERS},
+      "G2": {t: ("w", "Check that each support function has validated its part of the business case, then take the use case to the Portfolio board for the feasibility go.", "Value officer, P&C, Adoption lead, LEX (ORAI), Data & AI" if t != "T3" else "Value officer, P&C, LEX (ORAI), Data & AI") for t in TIERS},
       "G3": {"T1": ("v", "Prioritise the bet at the Portfolio board, then present it at SteerCo, which validates it. If it spans several streams, it can also go to the AmplifAI cross stream meeting (optional).", "Portfolio board, SteerCo members, Value officer, Data & AI"),
              "T2": ("v", "Prioritise at the Portfolio board: place the initiative in the enterprise backlog against value, fit and hub capacity.", "Portfolio board, Value officer, Data & AI"),
              "T3": ("v", "Prioritise the fast lane at the Portfolio board: yes or no.", "Portfolio board, Value officer, Data & AI")},
@@ -58,9 +58,9 @@ ROLES = {
     "mission": "You keep the value honest, from the first baseline to the value ledger. Finance referees.",
     "stages": {
       "G1": ("n", "", ""),
-      "G2": {"T1": ("v", "No meeting: build and validate the value baseline of the full business case and how value will be measured. Finance validates the figures.", "Finance BP, requester"),
-             "T2": ("v", "No meeting: build and validate the value range of the business case. Finance validates the figures.", "Finance BP, requester"),
-             "T3": ("v", "No meeting: validate the value hypothesis on the one-page canvas.", "Requester")},
+      "G2": {"T1": ("v", "Before the Portfolio board: build and validate the value baseline of the full business case and how value will be measured. Finance validates the figures.", "Finance BP, requester"),
+             "T2": ("v", "Before the Portfolio board: build and validate the value range of the business case. Finance validates the figures.", "Finance BP, requester"),
+             "T3": ("v", "Before the Portfolio board: validate the value hypothesis on the one-page canvas.", "Requester")},
       "G3": same("c", "Provide the value score used at the Portfolio board (30% value).", "TO, Portfolio board"),
       "G4": same("c", "At the Portfolio board, check that funding follows the lane: full business case, tranches or sprint envelope.", "Data & AI, TO"),
       "Build": ("n", "", ""),
@@ -81,9 +81,9 @@ ROLES = {
     "mission": "You assess what the use case changes for jobs, skills and the workforce, and prepare the people side.",
     "stages": {
       "G1": ("n", "", ""),
-      "G2": {"T1": ("v", "No meeting: run and validate the full Change Impact Assessment, on the Butterfly template adjusted for AI: affected jobs, user count, skills, process redesign yes or no.", "Requester, Adoption lead"),
-             "T2": ("v", "No meeting: run and validate the full Change Impact Assessment, on the Butterfly template adjusted for AI: affected jobs, user count, skills, process redesign yes or no.", "Requester, Adoption lead"),
-             "T3": ("v", "No meeting: run and validate a light impact scan: affected jobs and user count.", "Requester")},
+      "G2": {"T1": ("v", "Before the Portfolio board: run and validate the full Change Impact Assessment, on the Butterfly template adjusted for AI: affected jobs, user count, skills, process redesign yes or no.", "Requester, Adoption lead"),
+             "T2": ("v", "Before the Portfolio board: run and validate the full Change Impact Assessment, on the Butterfly template adjusted for AI: affected jobs, user count, skills, process redesign yes or no.", "Requester, Adoption lead"),
+             "T3": ("v", "Before the Portfolio board: run and validate a light impact scan: affected jobs and user count.", "Requester")},
       "G3": ("n", "", ""),
       "G4": same("i", "Informed: your assessment from G2 shapes the squad and the plan.", "Data & AI"),
       "Build": ("n", "", ""),
@@ -102,7 +102,7 @@ ROLES = {
     "mission": "You check readiness, lock the mode and the architecture, then build, scale and run.",
     "stages": {
       "G1": ("n", "", ""),
-      "G2": same("v", "No meeting: assess and validate tech and data readiness; flag foundation gaps.", "Requester, architects"),
+      "G2": same("v", "Before the Portfolio board: assess and validate tech and data readiness; flag foundation gaps.", "Requester, architects"),
       "G3": same("c", "Confirm hub capacity at the Portfolio board.", "TO, Portfolio board"),
       "G4": same("v", "Decide the mode with the TO at the Portfolio board; lock make-or-buy, architecture and squad, then release the build budget.", "TO, Portfolio board"),
       "Build": same("w", "Build the MVP with pooled engineers and data scientists. Your effort depends on the mode.", "Requester, AI builders"),
@@ -121,7 +121,7 @@ ROLES = {
     "mission": "You review legal and responsible-AI risk. The depth of your review follows the OR.AI risk tier.",
     "stages": {
       "G1": ("n", "", ""),
-      "G2": same("v", "No meeting: risk triage: confirm the OR.AI tier and set the pre-build conditions. Low: standard guardrails. Medium: light review in 5 days. High: full review before real data.", "Legal counsel or DPO, Data & AI"),
+      "G2": same("v", "Before the Portfolio board: risk triage: confirm the OR.AI tier and set the pre-build conditions. Low: standard guardrails. Medium: light review in 5 days. High: full review before real data.", "Legal counsel or DPO, Data & AI"),
       "G3": ("n", "", ""),
       "G4": same("c", "Your guardrails are locked into the build plan at the Portfolio board.", "Data & AI, TO"),
       "Build": same("c", "Answer guardrail questions. High risk: full review before any real data.", "Data & AI, requester"),
@@ -140,8 +140,8 @@ ROLES = {
     "mission": "You make sure people use what is built: no use case goes live without an adoption plan.",
     "stages": {
       "G1": ("n", "", ""),
-      "G2": {"T1": ("v", "No meeting: validate the adoption angle of the business case: users, sites, adoption risk.", "P&C counterpart, requester"),
-             "T2": ("v", "No meeting: validate the adoption angle of the business case: users, sites, adoption risk.", "P&C counterpart, requester"),
+      "G2": {"T1": ("v", "Before the Portfolio board: validate the adoption angle of the business case: users, sites, adoption risk.", "P&C counterpart, requester"),
+             "T2": ("v", "Before the Portfolio board: validate the adoption angle of the business case: users, sites, adoption risk.", "P&C counterpart, requester"),
              "T3": ("n", "", "")},
       "G3": ("n", "", ""),
       "G4": {"T1": ("c", "At the Portfolio board, agree how adoption will be measured; start the adoption plan.", "Data & AI, TO"),
@@ -182,9 +182,10 @@ MEETINGS = [
      "G6": {"T1": {"TO": ("A", "Quarterly value review"), "VO": ("P", "Presents realised value")}},
    }},
   {"id": "board", "name": "Portfolio board / AI Portfolio Board", "cadence": "Weekly for T1, biweekly for T2 and T3", "status": "Exists",
-   "tiers": "T1 T2 T3", "note": "Decides G3 (priority) and G4 (mode) for every tier. T1: weekly, also reviews escalations from streams.",
+   "tiers": "T1 T2 T3", "note": "Decides G2 (feasibility), G3 (priority) and G4 (mode) for every tier. T1: weekly, also reviews escalations from streams.",
    "others": "Stream lead, business owners and product owners, AI catalysts, Finance BP. T2: advice to Program Sponsors (CDO and CFO)",
    "cells": {
+     "G2": {t: {"TO": ("D", "Feasibility go, on the parts validated by each support function"), "DA": ("P", "Tech and data readiness"), "VO": ("P", "Value baseline validated"), "PC": ("P", "Change impact validated"), "LEX": ("P", "Risk triage and conditions"), "AL": ("P", "Adoption angle validated") if t != "T3" else None} for t in TIERS},
      "G3": {t: {"TO": ("D", {"T1": "Prioritises the bet; SteerCo then validates", "T2": "Priority and backlog", "T3": "Yes or no"}[t]), "VO": ("P", "Value score"), "DA": ("A", "Hub capacity")} for t in TIERS},
      "G4": {t: {"TO": ("D", "Mode, with Data & AI"), "DA": ("D", "Mode, make-or-buy, architecture, budget"), "VO": ("A", "Funding lane"), "LEX": ("A", "Guardrails locked"), "AL": ("A", "Adoption measures") if t != "T3" else None} for t in TIERS},
      "G5": {"T2": {"TO": ("P", "Recommends; Sponsors approve"), "VO": ("P", "Pilot KPIs"), "PC": ("P", "Workforce impact"), "LEX": ("P", "Secondary review"), "AL": ("P", "Adoption plan")},

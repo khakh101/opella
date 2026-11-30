@@ -79,7 +79,7 @@ export const PIPELINE: PipelineUseCase[] = [
   "h": "a",
   "entered": "2026-11-01",
   "days": 25,
-  "waiting": "Support functions, outside meetings (10-day SLA: 2 Dec)",
+  "waiting": "Support functions, ahead of the Portfolio board (10-day SLA: 2 Dec)",
   "done": [
    "Charter submitted",
    "Agent triage: T3, OR.AI low risk",
@@ -103,7 +103,7 @@ export const PIPELINE: PipelineUseCase[] = [
   "h": "g",
   "entered": "2026-11-24",
   "days": 2,
-  "waiting": "Support functions, outside meetings",
+  "waiting": "Support functions, ahead of the Portfolio board",
   "done": [
    "Charter submitted",
    "Agent triage: T2"
@@ -150,7 +150,7 @@ export const PIPELINE: PipelineUseCase[] = [
   "h": "g",
   "entered": "2026-11-23",
   "days": 3,
-  "waiting": "Support functions, outside meetings",
+  "waiting": "Support functions, ahead of the Portfolio board",
   "done": [
    "Charter submitted",
    "Agent triage: T3"

@@ -20,9 +20,9 @@ const KIND: Record<Kind, { label: string; bg: string; fg: string; bd: string; da
 };
 
 export const TIERS: Record<AnyTier, { title: string; short: string; color: string; rule: string; note: string }> = {
-  T1: { title: "T1 · Transform", short: "T1", color: "#0D3824", rule: "Big bet, Butterfly core platforms or scope, or more than €1m.", note: "Full business case, validated outside meetings by the support functions (G2). Priority and mode at the Portfolio board; SteerCo validates the use case; cross stream meeting if several streams (optional)." },
-  T2: { title: "T2 · Scale", short: "T2", color: "#0369A1", rule: "Value proven in a pilot, and it needs reach (2+ functions or regions, 500+ users), hub capacity or €200k to €1m.", note: "Light business case, validated outside meetings by the support functions (G2). Priority and mode at the Portfolio board. At the scale gate, Program Sponsors (CDO and CFO) approve." },
-  T3: { title: "T3 · Fast lane", short: "T3", color: "#B45309", rule: "A new idea or build with a value hypothesis to test.", note: "One-page canvas, validated outside meetings (G2), 6 to 8 week MVP, then the scale gate. The Portfolio board is the only forum." },
+  T1: { title: "T1 · Transform", short: "T1", color: "#0D3824", rule: "Big bet, Butterfly core platforms or scope, or more than €1m.", note: "Full business case, each part validated ahead by the support functions, then the feasibility go (G2) at the Portfolio board. Priority and mode at the Portfolio board; SteerCo validates the use case; cross stream meeting if several streams (optional)." },
+  T2: { title: "T2 · Scale", short: "T2", color: "#0369A1", rule: "Value proven in a pilot, and it needs reach (2+ functions or regions, 500+ users), hub capacity or €200k to €1m.", note: "Light business case, each part validated ahead by the support functions, then the feasibility go (G2) at the Portfolio board. Priority and mode at the Portfolio board. At the scale gate, Program Sponsors (CDO and CFO) approve." },
+  T3: { title: "T3 · Fast lane", short: "T3", color: "#B45309", rule: "A new idea or build with a value hypothesis to test.", note: "One-page canvas, parts validated ahead, feasibility go (G2) at the Portfolio board, 6 to 8 week MVP, then the scale gate. The Portfolio board is the only forum." },
   SS: { title: "Self-serve · register and go", short: "Self-serve", color: "#7C3AED", rule: "Only approved tools and data, configured rather than built, for under €50k.", note: "The function owns it. One registry line. Guardrails apply." },
 };
 
@@ -294,6 +294,15 @@ export const SupportView: React.FC<{ preset?: SupportPreset }> = ({ preset }) =>
                             );
                           })}
                         </div>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#55605A]" aria-label="Colour code">
+                          <span className="font-bold">Colour code</span>
+                          {(["function", "to", "dai", "bs", "other", "external"] as const).map((k) => (
+                            <span key={k} className="inline-flex items-center gap-1.5">
+                              <span className="h-3 w-3 rounded-full border" style={{ background: ORIGIN[k].soft, borderColor: ORIGIN[k].color }} />
+                              {ORIGIN[k].label}
+                            </span>
+                          ))}
+                        </div>
                         {sel && (
                           <div className="rounded-xl border border-opella-border bg-white p-3.5 text-sm leading-snug">
                             <p><strong>{sel}</strong> · {ORIGIN[here.get(sel)!.origin].label}{here.get(sel)!.note ? `. ${here.get(sel)!.note}` : ""}</p>
@@ -357,6 +366,27 @@ export const SupportView: React.FC<{ preset?: SupportPreset }> = ({ preset }) =>
                     </div>
                   </div>
                 </div>
+                {R.id === "AL" && (
+                  <div className="flex flex-col gap-3 rounded-2xl border border-opella-border bg-white p-[22px]">
+                    <h3 className="text-[13px] font-bold uppercase tracking-[.08em] text-opella-forest">Two adoption profiles</h3>
+                    <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                      <div className="rounded-xl border border-[#B7D3C0] bg-[#E4EFE7] p-4">
+                        <p className="mb-1.5 text-sm font-bold">Adoption lead</p>
+                        <ul className="flex flex-col gap-1.5 text-sm leading-snug">
+                          <li>Gives the main guidelines.</li>
+                          <li>Says what the relays report back up.</li>
+                        </ul>
+                      </div>
+                      <div className="rounded-xl border border-[#D9A441] bg-[#FFF1D6] p-4">
+                        <p className="mb-1.5 text-sm font-bold">Adoption relay</p>
+                        <ul className="flex flex-col gap-1.5 text-sm leading-snug">
+                          <li>Works with the PO and makes sure good practices spread.</li>
+                          <li>The PO applies them, and can come back to the relay with questions.</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div className="rounded-2xl border border-opella-border bg-white p-[22px]">
                     <h3 className="mb-3 text-[13px] font-bold uppercase tracking-[.08em] text-opella-forest">You decide on</h3>

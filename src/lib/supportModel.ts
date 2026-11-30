@@ -55,17 +55,17 @@ const MODEL = {
     "G2": {
      "T1": [
       "w",
-      "No meeting: check that each support function has validated its part of the business case, then put it on the Portfolio board agenda.",
+      "Check that each support function has validated its part of the business case, then take the use case to the Portfolio board for the feasibility go.",
       "Value officer, P&C, Adoption lead, LEX (ORAI), Data & AI"
      ],
      "T2": [
       "w",
-      "No meeting: check that each support function has validated its part of the business case, then put it on the Portfolio board agenda.",
+      "Check that each support function has validated its part of the business case, then take the use case to the Portfolio board for the feasibility go.",
       "Value officer, P&C, Adoption lead, LEX (ORAI), Data & AI"
      ],
      "T3": [
       "w",
-      "No meeting: check that each support function has validated its part of the business case, then put it on the Portfolio board agenda.",
+      "Check that each support function has validated its part of the business case, then take the use case to the Portfolio board for the feasibility go.",
       "Value officer, P&C, LEX (ORAI), Data & AI"
      ]
     },
@@ -220,17 +220,17 @@ const MODEL = {
     "G2": {
      "T1": [
       "v",
-      "No meeting: build and validate the value baseline of the full business case and how value will be measured. Finance validates the figures.",
+      "Before the Portfolio board: build and validate the value baseline of the full business case and how value will be measured. Finance validates the figures.",
       "Finance BP, requester"
      ],
      "T2": [
       "v",
-      "No meeting: build and validate the value range of the business case. Finance validates the figures.",
+      "Before the Portfolio board: build and validate the value range of the business case. Finance validates the figures.",
       "Finance BP, requester"
      ],
      "T3": [
       "v",
-      "No meeting: validate the value hypothesis on the one-page canvas.",
+      "Before the Portfolio board: validate the value hypothesis on the one-page canvas.",
       "Requester"
      ]
     },
@@ -384,17 +384,17 @@ const MODEL = {
     "G2": {
      "T1": [
       "v",
-      "No meeting: run and validate the full Change Impact Assessment, on the Butterfly template adjusted for AI: affected jobs, user count, skills, process redesign yes or no.",
+      "Before the Portfolio board: run and validate the full Change Impact Assessment, on the Butterfly template adjusted for AI: affected jobs, user count, skills, process redesign yes or no.",
       "Requester, Adoption lead"
      ],
      "T2": [
       "v",
-      "No meeting: run and validate the full Change Impact Assessment, on the Butterfly template adjusted for AI: affected jobs, user count, skills, process redesign yes or no.",
+      "Before the Portfolio board: run and validate the full Change Impact Assessment, on the Butterfly template adjusted for AI: affected jobs, user count, skills, process redesign yes or no.",
       "Requester, Adoption lead"
      ],
      "T3": [
       "v",
-      "No meeting: run and validate a light impact scan: affected jobs and user count.",
+      "Before the Portfolio board: run and validate a light impact scan: affected jobs and user count.",
       "Requester"
      ]
     },
@@ -547,17 +547,17 @@ const MODEL = {
     "G2": {
      "T1": [
       "v",
-      "No meeting: assess and validate tech and data readiness; flag foundation gaps.",
+      "Before the Portfolio board: assess and validate tech and data readiness; flag foundation gaps.",
       "Requester, architects"
      ],
      "T2": [
       "v",
-      "No meeting: assess and validate tech and data readiness; flag foundation gaps.",
+      "Before the Portfolio board: assess and validate tech and data readiness; flag foundation gaps.",
       "Requester, architects"
      ],
      "T3": [
       "v",
-      "No meeting: assess and validate tech and data readiness; flag foundation gaps.",
+      "Before the Portfolio board: assess and validate tech and data readiness; flag foundation gaps.",
       "Requester, architects"
      ]
     },
@@ -710,17 +710,17 @@ const MODEL = {
     "G2": {
      "T1": [
       "v",
-      "No meeting: risk triage: confirm the OR.AI tier and set the pre-build conditions. Low: standard guardrails. Medium: light review in 5 days. High: full review before real data.",
+      "Before the Portfolio board: risk triage: confirm the OR.AI tier and set the pre-build conditions. Low: standard guardrails. Medium: light review in 5 days. High: full review before real data.",
       "Legal counsel or DPO, Data & AI"
      ],
      "T2": [
       "v",
-      "No meeting: risk triage: confirm the OR.AI tier and set the pre-build conditions. Low: standard guardrails. Medium: light review in 5 days. High: full review before real data.",
+      "Before the Portfolio board: risk triage: confirm the OR.AI tier and set the pre-build conditions. Low: standard guardrails. Medium: light review in 5 days. High: full review before real data.",
       "Legal counsel or DPO, Data & AI"
      ],
      "T3": [
       "v",
-      "No meeting: risk triage: confirm the OR.AI tier and set the pre-build conditions. Low: standard guardrails. Medium: light review in 5 days. High: full review before real data.",
+      "Before the Portfolio board: risk triage: confirm the OR.AI tier and set the pre-build conditions. Low: standard guardrails. Medium: light review in 5 days. High: full review before real data.",
       "Legal counsel or DPO, Data & AI"
      ]
     },
@@ -873,12 +873,12 @@ const MODEL = {
     "G2": {
      "T1": [
       "v",
-      "No meeting: validate the adoption angle of the business case: users, sites, adoption risk.",
+      "Before the Portfolio board: validate the adoption angle of the business case: users, sites, adoption risk.",
       "P&C counterpart, requester"
      ],
      "T2": [
       "v",
-      "No meeting: validate the adoption angle of the business case: users, sites, adoption risk.",
+      "Before the Portfolio board: validate the adoption angle of the business case: users, sites, adoption risk.",
       "P&C counterpart, requester"
      ],
      "T3": [
@@ -1052,9 +1052,85 @@ const MODEL = {
    "cadence": "Weekly for T1, biweekly for T2 and T3",
    "status": "Exists",
    "tiers": "T1 T2 T3",
-   "note": "Decides G3 (priority) and G4 (mode) for every tier. T1: weekly, also reviews escalations from streams.",
+   "note": "Decides G2 (feasibility), G3 (priority) and G4 (mode) for every tier. T1: weekly, also reviews escalations from streams.",
    "others": "Stream lead, business owners and product owners, AI catalysts, Finance BP. T2: advice to Program Sponsors (CDO and CFO)",
    "cells": {
+    "G2": {
+     "T1": {
+      "TO": [
+       "D",
+       "Feasibility go, on the parts validated by each support function"
+      ],
+      "DA": [
+       "P",
+       "Tech and data readiness"
+      ],
+      "VO": [
+       "P",
+       "Value baseline validated"
+      ],
+      "PC": [
+       "P",
+       "Change impact validated"
+      ],
+      "LEX": [
+       "P",
+       "Risk triage and conditions"
+      ],
+      "AL": [
+       "P",
+       "Adoption angle validated"
+      ]
+     },
+     "T2": {
+      "TO": [
+       "D",
+       "Feasibility go, on the parts validated by each support function"
+      ],
+      "DA": [
+       "P",
+       "Tech and data readiness"
+      ],
+      "VO": [
+       "P",
+       "Value baseline validated"
+      ],
+      "PC": [
+       "P",
+       "Change impact validated"
+      ],
+      "LEX": [
+       "P",
+       "Risk triage and conditions"
+      ],
+      "AL": [
+       "P",
+       "Adoption angle validated"
+      ]
+     },
+     "T3": {
+      "TO": [
+       "D",
+       "Feasibility go, on the parts validated by each support function"
+      ],
+      "DA": [
+       "P",
+       "Tech and data readiness"
+      ],
+      "VO": [
+       "P",
+       "Value baseline validated"
+      ],
+      "PC": [
+       "P",
+       "Change impact validated"
+      ],
+      "LEX": [
+       "P",
+       "Risk triage and conditions"
+      ]
+     }
+    },
     "G3": {
      "T1": {
       "TO": [
@@ -1637,9 +1713,9 @@ const MODEL = {
    "T3": "No meeting (agent, then TO)"
   },
   "G2": {
-   "T1": "No meeting: each support function validates its part",
-   "T2": "No meeting: each support function validates its part",
-   "T3": "No meeting: each support function validates its part"
+   "T1": "Portfolio board (weekly), after each support function has validated its part",
+   "T2": "Portfolio board (biweekly), after each support function has validated its part",
+   "T3": "Portfolio board (biweekly), after each support function has validated its part"
   },
   "G3": {
    "T1": "Portfolio board (weekly), then SteerCo (monthly); cross stream meeting if several streams (optional)",
@@ -1779,7 +1855,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Which forums steer delivery, and how often (stream steercos, AmplifAI steerco)? What does each one decide, and what gets escalated?",
     "s": "a",
-    "answer": "G2 is validated outside meetings by the support functions. The Portfolio board decides priority (G3) and mode (G4). T1 also needs SteerCo, plus the cross stream meeting (optional) for bets across several streams. Escalation goes from stream to Portfolio board to SteerCo.",
+    "answer": "Each support function validates its part ahead of the Portfolio board, which then decides feasibility (G2), priority (G3) and mode (G4), at distinct passes. T1 also needs SteerCo, plus the cross stream meeting (optional) for bets across several streams. Escalation goes from stream to Portfolio board to SteerCo.",
     "where": "Tab 5 · committees",
     "target": {
      "tab": "tocockpit",

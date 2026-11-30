@@ -1,5 +1,6 @@
 "use client";
 
+import { ButterflySticker } from "@/components/ui/ButterflySticker";
 import React, { useState } from "react";
 import { CornerUpLeft, Lightbulb } from "lucide-react";
 import { BuildMode } from "@/lib/miroBuild";
@@ -98,6 +99,10 @@ export const RunCanvas: React.FC<RunCanvasProps> = ({ example, onOpenDetail, onB
           <Lightbulb className="h-3 w-3" /> Example: {example.short} · {MODES[example.mode].label}
         </span>
       </div>
+
+      <ButterflySticker className="mb-4" title="From Butterfly">
+        Change management: we reuse the Butterfly change management template, adjusted for AI.
+      </ButterflySticker>
 
       <div className="relative" style={{ width: W, height: H }}>
         {/* Step 2 frame, in a board frame like the gates of Framing */}

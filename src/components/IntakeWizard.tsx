@@ -544,7 +544,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
   const isStep1Valid = collectedCount === totalCount;
 
   // Presets & Reset Handlers for live demo collection
-  const handleLoadPreset = (preset: "GIDE" | "IBP" | "WONKA" | "COPILOT") => {
+  const handleLoadPreset = (preset: "GIDE" | "DATAPACK" | "WONKA" | "COPILOT") => {
     if (preset === "GIDE") {
       setAnswers({
         ...answers,
@@ -579,22 +579,22 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
       });
       setQQuestionsConfirmed(true);
       setOraiConfirmed(true);
-    } else if (preset === "IBP") {
+    } else if (preset === "DATAPACK") {
       setAnswers({
         ...answers,
-        initiativeTitle: "IBP Demand Sensing & Replenishment Agent",
+        initiativeTitle: "Datapack engine - automated CD&R datapacks",
         description:
-          "Consolidates weekly demand signals across 28 regional warehouse spreadsheets, ERP demand tables, and promotional calendars to predict stockout risks 14 days in advance.",
+          "Builds the CD&R datapack (619 sheets) automatically at month-end, in one click, instead of two people working by hand for days.",
         targetUserGroupDescription:
-          "450 Supply Chain planners, regional demand managers, and plant logistics directors across Europe and NA.",
+          "450 Finance users who need the monthly datapack, across Europe and NA.",
         estimatedValueDescription:
-          "-€1.5M working capital reduction; 25 hours saved per analyst weekly; 60% turnaround time improvement.",
+          "A full manual build cycle removed at every month-end.",
         technologyProposed:
-          "Azure GenAI, Snowflake Data Mart, PowerBI Embedded, SAP IBP OData.",
-        functionName: "Supply Chain",
+          "Automated build of the datapack from the source data, on 8 templates.",
+        functionName: "Finance",
         region: "Global",
-        businessOwnerName: "Marc Delon (Supply Chain VP)",
-        businessOwnerEmail: "marc.delon@opella.com",
+        businessOwnerName: "Finance business owner",
+        businessOwnerEmail: "finance.owner@opella.com",
         estimatedCost: 420000,
         targetUserCount: 450,
         mappedBigBet: undefined,
@@ -912,9 +912,9 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
   };
 
   const APPROVAL_FORUM: Record<string, string> = {
-    T1: "G2 outside meetings (support functions) · G3 and G4 at the Portfolio board (weekly) · SteerCo validates",
-    T2: "G2 outside meetings (support functions) · G3 and G4 at the Portfolio board (biweekly)",
-    T3: "G2 outside meetings (support functions, 10 days) · G3 and G4 at the Portfolio board (biweekly)",
+    T1: "G2, G3 and G4 at the Portfolio board (weekly), after the support functions validate their parts · SteerCo validates",
+    T2: "G2, G3 and G4 at the Portfolio board (biweekly), after the support functions validate their parts",
+    T3: "G2, G3 and G4 at the Portfolio board (biweekly), after the support functions validate their parts (10 days)",
     "Self-Serve": "No meeting: one registry line, guardrails apply",
   };
 
@@ -1096,10 +1096,10 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleLoadPreset("IBP")}
+                    onClick={() => handleLoadPreset("DATAPACK")}
                     className="px-2.5 py-1 rounded-lg bg-blue-700 hover:bg-blue-600 text-white font-bold text-[11px] transition-all shadow-sm flex items-center gap-1"
                   >
-                    <span>IBP</span>
+                    <span>Datapack</span>
                     <span className="text-[9px] bg-black/30 px-1 rounded text-blue-200">T2</span>
                   </button>
                   <button
@@ -2041,9 +2041,9 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                     </div>
                     <div className="text-[10px] text-white/70">Business case</div>
                     <div className="text-[11px] font-bold text-purple-300 pt-0.5 border-t border-white/10">
-                      Support functions
+                      Transformation Office
                     </div>
-                    <div className="text-[9px] text-white/60">No meeting</div>
+                    <div className="text-[9px] text-white/60">Portfolio board (support functions validate ahead)</div>
                   </div>
 
                   <div className="p-2.5 rounded-lg bg-black/30 border border-purple-400/40 space-y-1">
@@ -2112,26 +2112,26 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                     <>
                       <div className="p-3 rounded-lg bg-black/30 border border-emerald-400/30 space-y-1">
                         <div className="font-bold text-white text-xs flex items-center justify-between">
-                          <span>1. No meeting · G2 Feasible</span>
+                          <span>1. Ahead of the board · G2 preparation</span>
                           <span className="text-[9px] bg-emerald-900/80 text-emerald-200 px-1.5 py-0.2 rounded font-mono">
-                            Outside meetings
+                            Before the Portfolio board
                           </span>
                         </div>
                         <div className="text-emerald-300 text-[11px] font-semibold">Each support function</div>
                         <p className="text-white/70 text-[11px] leading-snug">
-                          Value officer (value, with Finance), P&C (change impact, Butterfly template adjusted for AI), Adoption lead, LEX (OR.AI risk) and Data &amp; AI (tech and data) each validate their part of the business case.
+                          Value officer (value, with Finance), P&C (change impact, Butterfly template adjusted for AI), Adoption lead, LEX (OR.AI risk) and Data &amp; AI (tech and data) each validate their part of the business case, outside the meeting, before the Portfolio board.
                         </p>
                       </div>
                       <div className="p-3 rounded-lg bg-black/30 border border-sky-400/30 space-y-1">
                         <div className="font-bold text-white text-xs flex items-center justify-between">
-                          <span>2. Portfolio board · G3 and G4</span>
+                          <span>2. Portfolio board · G2, G3 and G4</span>
                           <span className="text-[9px] bg-emerald-900/80 text-emerald-200 px-1.5 py-0.2 rounded font-mono">
                             Weekly
                           </span>
                         </div>
                         <div className="text-emerald-300 text-[11px] font-semibold">Transformation Office and Data &amp; AI office</div>
                         <p className="text-white/70 text-[11px] leading-snug">
-                          Butterfly committee. Prioritises the use case (G3), then validates the delivery mode (G4), with the other functions in support.
+                          Butterfly committee. Gives the feasibility go (G2) on the parts validated ahead, then prioritises the use case (G3) and validates the delivery mode (G4), with the other functions in support.
                         </p>
                       </div>
                       <div className="p-3 rounded-lg bg-black/30 border border-purple-400/30 space-y-1">
@@ -2151,26 +2151,26 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                     <>
                       <div className="p-3 rounded-lg bg-black/30 border border-emerald-400/30 space-y-1">
                         <div className="font-bold text-white text-xs flex items-center justify-between">
-                          <span>1. No meeting · G2 Feasible</span>
+                          <span>1. Ahead of the board · G2 preparation</span>
                           <span className="text-[9px] bg-emerald-900/80 text-emerald-200 px-1.5 py-0.2 rounded font-mono">
-                            Outside meetings
+                            Before the Portfolio board
                           </span>
                         </div>
                         <div className="text-emerald-300 text-[11px] font-semibold">Each support function</div>
                         <p className="text-white/70 text-[11px] leading-snug">
-                          Value officer (value, with Finance), P&C (change impact, Butterfly template adjusted for AI), Adoption lead, LEX (OR.AI risk) and Data &amp; AI (tech and data) each validate their part of the business case.
+                          Value officer (value, with Finance), P&C (change impact, Butterfly template adjusted for AI), Adoption lead, LEX (OR.AI risk) and Data &amp; AI (tech and data) each validate their part of the business case, outside the meeting, before the Portfolio board.
                         </p>
                       </div>
                       <div className="p-3 rounded-lg bg-black/30 border border-sky-400/30 space-y-1">
                         <div className="font-bold text-white text-xs flex items-center justify-between">
-                          <span>2. Portfolio board · G3 and G4</span>
+                          <span>2. Portfolio board · G2, G3 and G4</span>
                           <span className="text-[9px] bg-emerald-900/80 text-emerald-200 px-1.5 py-0.2 rounded font-mono">
                             Biweekly
                           </span>
                         </div>
                         <div className="text-emerald-300 text-[11px] font-semibold">Transformation Office and Data &amp; AI office</div>
                         <p className="text-white/70 text-[11px] leading-snug">
-                          Butterfly committee. Prioritises the use case (G3), then validates the delivery mode (G4), with the other functions in support.
+                          Butterfly committee. Gives the feasibility go (G2) on the parts validated ahead, then prioritises the use case (G3) and validates the delivery mode (G4), with the other functions in support.
                         </p>
                       </div>
                       <div className="p-3 rounded-lg bg-black/30 border border-purple-400/30 space-y-1">
@@ -2190,26 +2190,26 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                     <>
                       <div className="p-3 rounded-lg bg-black/30 border border-emerald-400/30 space-y-1">
                         <div className="font-bold text-white text-xs flex items-center justify-between">
-                          <span>1. No meeting · G2 Feasible</span>
+                          <span>1. Ahead of the board · G2 preparation</span>
                           <span className="text-[9px] bg-emerald-900/80 text-emerald-200 px-1.5 py-0.2 rounded font-mono">
                             10-day SLA
                           </span>
                         </div>
                         <div className="text-emerald-300 text-[11px] font-semibold">Each support function</div>
                         <p className="text-white/70 text-[11px] leading-snug">
-                          Value officer, P&amp;C (light impact scan), LEX (OR.AI risk) and Data &amp; AI validate the one-page canvas, outside meetings.
+                          Value officer, P&amp;C (light impact scan), LEX (OR.AI risk) and Data &amp; AI validate the one-page canvas, outside meetings, before the Portfolio board.
                         </p>
                       </div>
                       <div className="p-3 rounded-lg bg-black/30 border border-sky-400/30 space-y-1">
                         <div className="font-bold text-white text-xs flex items-center justify-between">
-                          <span>2. Portfolio board · G3 and G4</span>
+                          <span>2. Portfolio board · G2, G3 and G4</span>
                           <span className="text-[9px] bg-emerald-900/80 text-emerald-200 px-1.5 py-0.2 rounded font-mono">
                             Biweekly
                           </span>
                         </div>
                         <div className="text-emerald-300 text-[11px] font-semibold">Transformation Office and Data &amp; AI office</div>
                         <p className="text-white/70 text-[11px] leading-snug">
-                          Butterfly committee. Prioritises the use case (G3), then validates the delivery mode (G4), with the other functions in support.
+                          Butterfly committee. Gives the feasibility go (G2) on the parts validated ahead, then prioritises the use case (G3) and validates the delivery mode (G4), with the other functions in support.
                         </p>
                       </div>
                     </>
@@ -2598,7 +2598,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                 <p className="text-[11px] text-gray-800 leading-relaxed">
                   {decision.tier === "Self-Serve"
                     ? "Self-serve: no meeting. Your registry line is enough; guardrails and the cost cap apply."
-                    : `G2: each support function validates its part, outside meetings. G3 and G4: the ${BOARD(decision.tier as "T1")}${decision.tier === "T1" ? ", then SteerCo for G3" : ""}.`}
+                    : `G2, G3 and G4: the ${BOARD(decision.tier as "T1")}, after each support function has validated its part${decision.tier === "T1" ? ", then SteerCo for G3" : ""}.`}
                 </p>
                 <ButterflySticker className="mt-2" title="From Butterfly">The committees are the same as in Butterfly.</ButterflySticker>
               </div>
@@ -2724,7 +2724,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
             <div className="flex items-start gap-3 rounded-xl border border-violet-300 bg-violet-50 px-4 py-3 text-sm leading-relaxed text-violet-950">
               <strong className="shrink-0">Simulation.</strong>
               <span>
-                Your tier and value are a first estimate, to be validated. <strong>G2 (feasible):</strong> outside meetings, each support function validates its part: {G2_VALIDATORS(decision.tier as "T1")}.{" "}
+                Your tier and value are a first estimate, to be validated. <strong>G2 (feasible):</strong> each support function validates its part ahead ({G2_VALIDATORS(decision.tier as "T1")}), then the {BOARD(decision.tier as "T1")} gives the feasibility go.{" "}
                 <strong>G3 (priority):</strong> {BOARD(decision.tier as "T1")}{decision.tier === "T1" ? ", then SteerCo (monthly); AmplifAI cross stream meeting if several streams (optional)" : ""}.
               </span>
             </div>
@@ -3455,7 +3455,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                     <span className="w-5 h-5 rounded-full bg-opella-forest text-white text-xs flex items-center justify-center font-mono">4</span>
                     4. Named Owner & Single-Step Triage
                   </h4>
-                  <span className="text-[11px] text-gray-500 font-mono">G2 outside meetings · G3 at the Portfolio board</span>
+                  <span className="text-[11px] text-gray-500 font-mono">G2 and G3 at the Portfolio board</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
@@ -3505,7 +3505,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                   </div>
                 </div>
                 <div className="p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-950 text-xs flex items-center justify-between">
-                  <span>✓ G2 validated outside meetings by the support functions; priority (G3) at the biweekly Portfolio board</span>
+                  <span>✓ Feasibility (G2) and priority (G3) at the biweekly Portfolio board, after the support functions validated their parts</span>
                   <span className="font-mono font-bold text-sky-700 text-[11px]">Portfolio board, biweekly</span>
                 </div>
               </div>
