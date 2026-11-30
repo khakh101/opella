@@ -584,19 +584,19 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
         ...answers,
         initiativeTitle: "Datapack engine - automated CD&R datapacks",
         description:
-          "Builds the CD&R datapack (619 sheets) automatically at month-end, in one click, instead of two people working by hand for days.",
+          "One dataset and an eight-page template are expanded into the full monthly CD&R pack (619 sheets, 744 pages) in five steps: connect, standardize, fill, check, publish. One command, about 20 minutes, unattended.",
         targetUserGroupDescription:
-          "450 Finance users who need the monthly datapack, across Europe and NA.",
+          "Anyone on the team can run it with one click. Before: two people by hand, for days, every month-end.",
         estimatedValueDescription:
-          "A full manual build cycle removed at every month-end.",
+          "Days of manual work down to about 20 minutes; 121 sheets to 619; 28 versions to one; recurring errors to zero, every figure checked against the source. Near-zero to build in-house, versus 56 to 120k euros outside.",
         technologyProposed:
-          "Automated build of the datapack from the source data, on 8 templates.",
+          "Claude Code, API connection to source systems, 8 templates, automatic check against the source.",
         functionName: "Finance",
         region: "Global",
-        businessOwnerName: "Finance business owner",
-        businessOwnerEmail: "finance.owner@opella.com",
-        estimatedCost: 420000,
-        targetUserCount: 450,
+        businessOwnerName: "Grégoire Bourgue / Thiago Santos Ferreira",
+        businessOwnerEmail: "",
+        estimatedCost: 0,
+        targetUserCount: 0,
         mappedBigBet: undefined,
         q1_bigBetOrOver1m: false,
         q2_approvedToolsUnder50k: false,
