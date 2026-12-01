@@ -70,7 +70,7 @@ export const BuildCanvas: React.FC<BuildCanvasProps> = ({
               <li>The same 4 steps, in the three delivery modes</li>
               <li>The mode is chosen once, at G4: the tier no longer changes who builds</li>
               <li>No new gate until G5</li>
-              <li>Project management, after PO identification, reuses Simple</li>
+              <li>Simple, the project management framework (Jira type), starts at Build, after G4: steps 2 to 4 are tracked in it</li>
             </ul>
           </div>
           <div className="rounded-lg bg-[#E4EFE7] p-3">
@@ -84,13 +84,14 @@ export const BuildCanvas: React.FC<BuildCanvasProps> = ({
             <div className="mb-1 text-[11px] font-black uppercase tracking-wider text-gray-500">Heavier than Framing</div>
             <ul className="list-disc space-y-1 pl-4">
               <li>The real work starts: builders, squad time and user tests</li>
+              <li>A Regulated use case triggers a heavier OR.AI review</li>
             </ul>
           </div>
         </div>
         <div className="mt-3 grid grid-cols-3 gap-4 text-sm leading-snug text-gray-800">
           <div className="rounded-lg border-2 p-3" style={{ borderColor: BUILD_MODES["for-me"].color }}>
             <div className="font-black">Do it for me</div>
-            <p className="mt-1">100% of the work of the Data & AI office: it prioritises the use case in its backlog, builds the MVP and runs the tests. It also handles the solution when it is bought.</p>
+            <p className="mt-1">100% of the work of the Data & AI office: it prioritises the use case in its backlog, builds the POC and runs the tests. It also handles the solution when it is bought.</p>
           </div>
           <div className="rounded-lg border-2 p-3" style={{ borderColor: BUILD_MODES["with-me"].color }}>
             <div className="font-black">Do it with me</div>
@@ -288,7 +289,7 @@ export const BuildCanvas: React.FC<BuildCanvasProps> = ({
       {/* Footer */}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm shadow-sm">
         <div className="font-semibold text-gray-800">
-          End of the build: a validated MVP goes to Pre-scale, is iterated, or is stopped.
+          End of the build: a validated POC goes to Pre-scale, is iterated, or is stopped.
         </div>
         <OriginLegend origins={["function", "to", "dai", "external", "agent"]} />
       </div>

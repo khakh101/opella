@@ -47,7 +47,7 @@ const BY_FUNCTION: Record<string, string> = {
   Finance: "Finance",
   "P&C": "P&C",
   "M&S": "CxA, CEX or E-com (to confirm with the TO)",
-  "Cross-Functional": "Several streams: lead stream to agree, cross stream meeting optional",
+  "Cross-Functional": "Several streams: lead stream to agree, cross-stream meeting optional",
 };
 
 export function proposeStream(bet: BigBetId | undefined, functionName: string): { stream: string; why: string } {

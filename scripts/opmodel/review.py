@@ -8,10 +8,10 @@ def flag(sev, msg):
 for g in GATES:
     for t in TIERS:
         v = [rid for rid in ROLE_IDS if ROLES[rid]["stages"][g][t][0] == "v"]
-        if not v:
+        if not v and g != "G1":
             flag("ERROR", f"{g} {t}: no role validates")
-        if g == "G1" and v != ["TO"]:
-            flag("ERROR", f"G1 {t}: validators are {v}, expected TO only")
+        if g == "G1" and v:
+            flag("ERROR", f"G1 {t}: validators are {v}, G1 is automatic (TO informed only)")
         if g == "G1":
             others = [rid for rid in ROLE_IDS if rid != "TO" and ROLES[rid]["stages"]["G1"][t][0] != "n"]
             if others:

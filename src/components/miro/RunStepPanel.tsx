@@ -6,7 +6,6 @@ import { BUILD_MODES, BuildMode } from "@/lib/miroBuild";
 import { PATHS } from "@/lib/miroLifecycle";
 import {
   ADOPTION_FLOW,
-  ADOPTION_SOURCE_NOTE,
   RUN_ITEMS,
   RUN_MODES,
   RUN_QUESTIONS,
@@ -153,7 +152,7 @@ export const RunStepPanel: React.FC<RunStepPanelProps> = ({ item, mode, onClose,
                   onClick={onOpenG6}
                   className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-pink-300 bg-pink-50 px-2.5 py-1 text-[11px] font-bold text-pink-900 hover:bg-pink-100"
                 >
-                  <Users className="h-3 w-3" /> G6 · Maintain validation, at the portfolio board
+                  <Users className="h-3 w-3" /> G6 · Maintain, at the portfolio board
                 </button>
               </div>
             </>
@@ -174,10 +173,6 @@ export const RunStepPanel: React.FC<RunStepPanelProps> = ({ item, mode, onClose,
                   </li>
                 ))}
               </ol>
-              <div className="mt-2 flex gap-2 rounded-lg border border-amber-300 bg-amber-50 p-3 text-xs text-amber-900">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                <span>{ADOPTION_SOURCE_NOTE}</span>
-              </div>
             </div>
           )}
 

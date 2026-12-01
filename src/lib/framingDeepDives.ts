@@ -221,7 +221,7 @@ export const FRAMING_USE_CASES: Record<string, FramingExampleCase> = {
         "Azure GenAI (GPT-4o), LangChain Agent Orchestrator, SAP S/4HANA OData APIs, Opella IQ Procurement Semantic Taxonomy.",
       q1_bigBetOrOver1m: true,
       q1_explanation:
-        "YES: Part of AmplifAI Big Bet 6 (Business Partner Process Reshapes), modifies core SAP S/4HANA P2P flows, and total multi-year investment exceeds €1m (€1.45m).",
+        "YES: Part of AmplifAI Big Bet 6 (Business Partner Process Reshapes), modifies core SAP S/4HANA P2P flows, and total multi-year investment exceeds €500k (€1.45m).",
       q2_approvedToolsUnder50k: false,
       q2_explanation: "NO: Requires complex multi-system enterprise agent orchestration.",
       q3_provenPilotOrReach: true,
@@ -248,14 +248,14 @@ export const FRAMING_USE_CASES: Record<string, FramingExampleCase> = {
         "Zero duplicate collision with 217 registry entries",
         "Value-to-Cost ratio: 2.6x (>1.5x minimum threshold)",
         "Butterfly Big Bet 6 alignment verified",
-        "ORAI Risk screening: Tier 2 (Medium Risk - write-back to SAP)",
+        "OR.AI Risk screening: Tier 2 (Medium Risk - write-back to SAP)",
       ],
       tierAssigned: "T1",
       tierRationale:
-        "Classified as T1 · Transform because budget exceeds €1m (€1.45m), it reshapes core Butterfly SAP S2P workflows, and impacts >1,000 users globally.",
+        "Classified as T1 · Transform because budget exceeds €500k (€1.45m), it reshapes core Butterfly SAP S2P workflows, and impacts >1,000 users globally.",
       comitologyAssignment:
         "Transformation SteerCo (Monthly) with CD&R Board visibility + Digital Design Authority (ADR review).",
-      approvalForum: "Transformation SteerCo (Slide 37/41)",
+      approvalForum: "Transformation SteerCo",
       slaHours: "5 working days (Achieved in 1 day)",
     },
 
@@ -553,7 +553,7 @@ export const FRAMING_USE_CASES: Record<string, FramingExampleCase> = {
       technologyOptional: "Azure Databricks ML, Python Time-Series, SAP IBP APIs.",
       q1_bigBetOrOver1m: false,
       q1_explanation:
-        "NO: Build cost is €650k (<€1m), does not change Butterfly core scope, though connects to Big Bet 4 as an enterprise scaling use case.",
+        "NO: Build cost is €450k (<€500k), does not change Butterfly core scope, though connects to Big Bet 4 as an enterprise scaling use case.",
       q2_approvedToolsUnder50k: false,
       q2_explanation: "NO: Requires custom ML time-series pipeline on Databricks.",
       q3_provenPilotOrReach: true,
@@ -579,16 +579,16 @@ export const FRAMING_USE_CASES: Record<string, FramingExampleCase> = {
       screeningChecksPassed: [
         "Need completeness: 100%",
         "Validated pilot evidence in Spain and France",
-        "Cost envelope: €650k (Fits €200k–€1M T2 bracket)",
+        "Cost envelope: €450k (Fits €200k–€500k T2 bracket)",
         "Reach: 2 regions (Europe + NA), 400 users",
-        "ORAI Risk: Low-to-Medium (Operational inventory data)",
+        "OR.AI Risk: Low-to-Medium (Operational inventory data)",
       ],
       tierAssigned: "T2",
       tierRationale:
-        "Classified as T2 · Scale because value was demonstrated in a pilot, requires cross-regional scale (Europe + NA), and investment sits in the €200k–€1m range.",
+        "Classified as T2 · Scale because value was demonstrated in a pilot, requires cross-regional scale (Europe + NA), and investment sits in the €200k–€500k range.",
       comitologyAssignment:
         "AI Portfolio Board (Fortnightly) with Program Sponsors (CDO + CFO) approval; Transformation SteerCo informed only.",
-      approvalForum: "AI Portfolio Board (Slide 36/41)",
+      approvalForum: "AI Portfolio Board",
       slaHours: "5 working days (Achieved in 2 days)",
     },
 
@@ -728,14 +728,14 @@ export const FRAMING_USE_CASES: Record<string, FramingExampleCase> = {
         "Budget €85k is well below the €200k Fast Lane ceiling",
         "Single function scope (Science & Regulatory)",
         "Zero connection to core production write-back systems",
-        "Standard ORAI Low Risk classification",
+        "Standard OR.AI Low Risk classification",
       ],
       tierAssigned: "T3",
       tierRationale:
         "Classified as T3 · Fast Lane because budget is under €200k (€85k), touches one single function, and explores a rapid fail-fast value hypothesis with a 10-day SLA.",
       comitologyAssignment:
-        "AI Portfolio Board (Bi-weekly) is the ONLY forum seen (Slide 39/41). Zero SteerCo involvement.",
-      approvalForum: "AI Portfolio Board (Slide 39)",
+        "AI Portfolio Board (Bi-weekly) is the ONLY forum seen. Zero SteerCo involvement.",
+      approvalForum: "AI Portfolio Board",
       slaHours: "10-day SLA from canvas submission to GO BUILD decision",
     },
 

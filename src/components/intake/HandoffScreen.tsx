@@ -70,7 +70,7 @@ const Validation: React.FC<{ gate: string; name: string; where: React.ReactNode;
 // It is not a step of its own: it appears only after a submit.
 export const HandoffScreen: React.FC<HandoffScreenProps> = ({ kind, tier, bet, functionName, modeLabel, onNext, onBack }) => {
   const ss = tier === "Self-Serve";
-  const tierName = ss ? "Self-serve" : tier;
+  const tierName = ss ? "Self-service" : tier;
   const stream = proposeStream(bet, functionName);
 
   let kicker = "";
@@ -88,11 +88,11 @@ export const HandoffScreen: React.FC<HandoffScreenProps> = ({ kind, tier, bet, f
     backLabel = "Back to the triage";
     body = (
       <ol className="space-y-3">
-        <Row n="1" title={<><Gate id="G1" agent /> Need validated</>}>
+        <Row n="1" title={<><Gate id="G1" agent /> Need</>}>
           Validated automatically by the agent, then by the <strong>Transformation Office</strong>. No meeting.
         </Row>
         {ss ? (
-          <Row n="2" title="Self-serve: no stream allocation, no meeting">
+          <Row n="2" title="Self-service: no stream allocation, no meeting">
             You publish one registry line. Guardrails and the cost cap apply.
           </Row>
         ) : (
@@ -114,20 +114,20 @@ export const HandoffScreen: React.FC<HandoffScreenProps> = ({ kind, tier, bet, f
       badge = { text: "No meeting", cls: "bg-emerald-100 text-emerald-800" };
       body = (
         <p className="rounded-xl border border-[#9FC3AC] bg-[#FAF9F5] p-4 text-sm leading-relaxed text-gray-800">
-          Self-serve skips G2 to G4. Guardrails and the cost cap apply; the Transformation Office sees the registry line and the quarterly value pulse.
+          Self-service skips G2 to G4. Guardrails and the cost cap apply; the Transformation Office sees the registry line and the quarterly value pulse.
         </p>
       );
     } else {
       title = `Your ${BC_NAME[tier]} now goes through two validations.`;
       body = (
         <div className="grid gap-3 md:grid-cols-2">
-          <Validation gate="G2" name="Feasible" where={BOARD(tier)} who={<>Each support function validates its part ahead, outside the meeting: {G2_VALIDATORS(tier)}. The board then gives the feasibility go.</>} />
+          <Validation gate="G2" name="Feasibility" where={BOARD(tier)} who={<>Each support function validates its part ahead, outside the meeting: {G2_VALIDATORS(tier)}. The board then gives the feasibility go.</>} />
           <Validation
             gate="G3"
             name="Priority"
             where={
               tier === "T1" ? (
-                <>{BOARD(tier)}, then SteerCo (monthly), which validates the use case. If it spans several streams: the AmplifAI cross stream meeting (optional)</>
+                <>{BOARD(tier)}, then SteerCo (monthly), which validates the use case. If it spans several streams: the AmplifAI cross-stream meeting (optional)</>
               ) : (
                 BOARD(tier)
               )
@@ -155,7 +155,7 @@ export const HandoffScreen: React.FC<HandoffScreenProps> = ({ kind, tier, bet, f
         <div className="max-w-2xl">
           <Validation
             gate="G4"
-            name="Mode and budget"
+            name="Mode"
             where={BOARD(tier)}
             who="Mainly the Transformation Office and the Data & AI office, supported by the other functions (Value officer, LEX, Adoption lead)"
           />

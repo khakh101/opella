@@ -22,7 +22,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ activeTab, setActiveTab 
       <div className="flex items-center gap-3 py-2.5">
         <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-lg font-bold">Op.</div>
         <div className="text-base font-bold tracking-tight">
-          Opella AmplifAI <span className="font-medium text-white/70">Operating model</span>
+          Opella AmplifAI <span className="font-medium text-white/70">Playbook</span>
         </div>
       </div>
       <nav aria-label="Tabs" className="flex flex-wrap gap-1 overflow-x-auto">

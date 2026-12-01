@@ -10,6 +10,10 @@ const HC: Record<string, string> = { g: "#15803D", a: "#D97706", r: "#B91C1C" };
 const HL: Record<string, string> = { g: "On track", a: "Action needed", r: "Blocked" };
 const SC: Record<string, string> = { live: "#15803D", "in progress": "#0369A1", "under study": "#55605A", parked: "#B45309" };
 const statusColor = (x: string) => SC[(x || "").toLowerCase()] || "#55605A";
+// Inventory status mapped to the lifecycle (Pre-scale and Scale have no inventory status)
+const STEP_OF_STATUS: Record<string, string> = { "under study": "Framing", "in progress": "Build", live: "Run" };
+const stepOf = (x: string) => STEP_OF_STATUS[(x || "").toLowerCase()] ?? "Not mapped";
+const SLA_DAYS: Record<string, number> = { G1: 5, G2: 10 };
 const empty = (x?: string) => (x && x.trim() ? x : "(empty in the inventory)");
 const MONTHS = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const fmt = (d: string) => { const p = d.split("-"); return `${p[2]} ${MONTHS[+p[1]]}`; };
@@ -20,7 +24,7 @@ type Filter = { type: "kpi" | "step" | "gate"; key: string };
 const KPIS: { key: string; label: string; sub: string; test: (u: PipelineUseCase) => boolean }[] = [
   { key: "new", label: "New this week", sub: "Charters received since Monday", test: (u) => u.entered >= COCKPIT_WEEK_START },
   { key: "framing", label: "In framing", sub: "Between G1 and G4", test: (u) => u.step === "framing" },
-  { key: "build", label: "In build", sub: "MVP in progress", test: (u) => u.step === "build" },
+  { key: "build", label: "In build", sub: "POC in progress", test: (u) => u.step === "build" },
   { key: "waiting", label: "Waiting for a gate", sub: "G1 to G5 decision pending", test: (u) => !!u.gate && u.gate !== "G6" },
   { key: "blocked", label: "Blocked", sub: "Need a decision or a resource", test: (u) => u.h === "r" },
   { key: "live", label: "Live", sub: "Scaling or in run", test: (u) => u.step === "scale" || u.step === "run" },
@@ -45,17 +49,17 @@ const GATE_ORDER = ["G1", "G2", "G3", "G4", "G5", "G6"];
 
 // Committee overview: built from the operating model meetings; only the origin and the decision-makers are added here
 const COMMITTEE_INFO: Record<string, { name: string; origin: "butterfly" | "existing" | "new" | "none"; goal: string; who: string; note?: string }> = {
-  offline: { name: "No meeting", origin: "none", goal: "Filter the incoming ideas: the agent triages, then the Transformation Office confirms.", who: "G1: the agent, then the Transformation Office." },
+  offline: { name: "No meeting", origin: "none", goal: "Automatic gate: the agent triages the incoming ideas. The Transformation Office is informed in the cockpit.", who: "G1: the agent decides, the Transformation Office is informed." },
   board: { name: "Portfolio board", origin: "butterfly", goal: "Handles the operational matters: takes the decision at each gate (feasibility, priority, mode, scale, maintain).", who: "Transformation Office and Data & AI office, supported by the other functions", note: "Each support function validates its part before G2, outside the meeting. The Design Authority signs off the scale architecture before the board takes G5." },
   steerco: { name: "SteerCo", origin: "butterfly", goal: "Supervises and solves the big issues: reporting to the C-level, and escalation on resources or funding. It does not take the gate decisions: the Portfolio board decides, the SteerCo is informed.", who: "C-level: informed of the Portfolio board decisions on T1 use cases, and the escalation point" },
   stream: { name: "Stream meetings", origin: "butterfly", goal: "Review the value of the stream's use cases and pre-approve the scale case.", who: "Stream lead with the Transformation Office: pre-approve the scale case, review value" },
   da: { name: "Design Authority", origin: "existing", goal: "Sign off the scale architecture. It happens before the Portfolio board takes G5.", who: "Data & AI: scale architecture sign-off" },
-  cross: { name: "AmplifAI cross stream meeting", origin: "new", goal: "Align T1 bets that span several streams.", who: "Optional, for T1 bets across several streams: Program Sponsors (CDO and CFO), C-level bet sponsors" },
+  cross: { name: "AmplifAI cross-stream meeting", origin: "new", goal: "Align T1 bets that span several streams.", who: "Optional, for T1 bets across several streams: Program Sponsors (CDO and CFO), C-level bet sponsors" },
 };
 // Objective of each gate, as it applies in each committee. The Portfolio board decides the operational matters gate by gate;
 // the SteerCo supervises and handles the big issues, with the same objective at every gate.
 const GATE_GOAL: Record<string, Record<string, string>> = {
-  offline: { G1: "Triage the idea: in scope, tier assigned." },
+  offline: { G1: "Triage the idea: in scope, tier assigned. Automatic, reported to the TO." },
   board: {
     G2: "Feasibility: each support function has validated its part, give the feasibility go.",
     G3: "Priority: rank the use case against the backlog and the delivery capacity.",
@@ -237,7 +241,7 @@ export const TOCockpitView: React.FC = () => {
                     <span className="h-3.5 w-3.5 rounded-full" style={{ background: HC[h], boxShadow: "0 0 0 1px rgba(0,0,0,.15)" }} /> {HL[h]}
                   </span>
                 ))}
-                <span className="flex items-center gap-2"><span className="inline-block h-3.5 w-3.5 rotate-45 border-2 border-dashed border-violet-500 bg-violet-50" /> Automatic gate: agent, then the Transformation Office</span>
+                <span className="flex items-center gap-2"><span className="inline-block h-3.5 w-3.5 rotate-45 border-2 border-dashed border-violet-500 bg-violet-50" /> Automatic gate: agent triage, the Transformation Office is informed in the cockpit</span>
                 <span className="flex items-center gap-2"><span className="inline-block h-3.5 w-3.5 rotate-45 bg-pink-500" /> Manual gate: validated by people</span>
                 <span className="text-gray-500">Number on a gate: use cases waiting for it</span>
               </div>
@@ -261,7 +265,9 @@ export const TOCockpitView: React.FC = () => {
                         <span className="text-sm font-bold leading-tight">{u.title}</span>
                         <span className="text-xs text-[#55605A]">{u.fn} · {u.tier} · {u.mode} · {u.owner}</span>
                       </span>
-                      <span className="flex-none text-right text-xs font-semibold text-[#55605A]">{u.gate ?? stepName(u.step)} · {u.days} days</span>
+                      <span className="flex-none text-right text-xs font-semibold text-[#55605A]">
+                          {u.gate && SLA_DAYS[u.gate] && u.days > SLA_DAYS[u.gate] && <span className="mr-1.5 rounded-full bg-[#FDECEC] px-2 py-0.5 text-[11px] font-bold text-[#7F1D1D]">SLA exceeded ({SLA_DAYS[u.gate]} days)</span>}
+                          {u.gate ?? stepName(u.step)} · {u.days} days</span>
                     </button>
                   </li>
                 ))}
@@ -282,7 +288,7 @@ export const TOCockpitView: React.FC = () => {
                     <Fact k="Owner" v={U.owner} />
                     <Fact k="Tier and mode" v={`${U.tier} · ${U.mode}`} />
                     <Fact k="Next decision" v={U.waiting} />
-                    <Fact k="Days at this step" v={String(U.days)} />
+                    <Fact k="Days at this step" v={U.gate && SLA_DAYS[U.gate] && U.days > SLA_DAYS[U.gate] ? `${U.days} (SLA exceeded: ${SLA_DAYS[U.gate]} days)` : String(U.days)} />
                     <Fact k="Entered" v={fmt(U.entered)} />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -303,6 +309,10 @@ export const TOCockpitView: React.FC = () => {
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
             <h3 className={sectionTitle}>3. Backlog of ideas</h3>
             <span className="text-[13px] text-[#55605A]">The 25 most-mentioned initiatives of the 217 inventory, not yet in the new lifecycle. Fields copied from the inventory.</span>
+          </div>
+          <div className="mb-3 rounded-xl border border-gray-200 bg-white px-4 py-3 text-[13px] leading-snug text-[#33403A]">
+            <strong>Inventory status and lifecycle:</strong> Under study = Framing, In progress = Build, Live = Run. Pre-scale and Scale have no inventory status. A Live use case enters at Run, and goes back through G1 and Framing as a T2 only if it needs more reach.
+            <br /><strong>Owner suffixes:</strong> (D) = Digital, (B) = Business.
           </div>
           <div className="flex flex-wrap items-start gap-4">
             <div className="min-w-0 flex-[2_1_600px] overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
@@ -356,12 +366,13 @@ export const TOCockpitView: React.FC = () => {
                 <p className="text-xs font-bold tracking-[.08em] text-[#55605A]">{B.id} · {B.fn}{B.sub ? " · " + B.sub : ""}</p>
                 <h4 className="text-[19px] font-black leading-tight">{B.title}</h4>
                 <div className="grid grid-cols-2 gap-2">
-                  <Fact k="Inventory status" v={empty(B.status)} />
+                  <Fact k="Inventory status" v={`${empty(B.status)} · lifecycle step: ${stepOf(B.status)}`} />
                   <Fact k="Owner" v={empty(B.owner)} />
                   <Fact k="Benefits est. (annual)" v={empty(B.benefits)} />
                   <Fact k="Build cost est." v={empty(B.cost)} />
                   <Fact k="Target horizon" v={empty(B.horizon)} />
                   <Fact k="In Butterfly?" v={empty(B.butterfly)} />
+                  {/^(yes|partially|very partially)/i.test((B.butterfly || "").trim()) && <Fact k="Butterfly stream" v={B.butterflyStream || "Not in the inventory"} />}
                 </div>
                 <div><h5 className="mb-1.5 text-xs font-bold uppercase tracking-[.08em] text-[#15803D]">Done</h5><DoneList items={["Listed in the AI inventory (217 initiatives)", "Inventory status: " + (B.status || "(empty)")]} /></div>
                 <div><h5 className="mb-1.5 text-xs font-bold uppercase tracking-[.08em] text-opella-forest">To do</h5><TodoList items={["Enter the new lifecycle with a preliminary project charter (G1)"]} /></div>

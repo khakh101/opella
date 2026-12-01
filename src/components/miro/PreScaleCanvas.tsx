@@ -162,7 +162,7 @@ export const PreScaleCanvas: React.FC<PreScaleCanvasProps> = ({ example, onOpenD
       {/* ----------------------------------------------------------- */}
       <MiroCard
         kicker="T3 · Fast lane"
-        title="Validated MVP"
+        title="Validated POC"
         accent={PATHS.T3.color}
         className="absolute"
         style={{ left: 24, top: Y_T3, width: 246 }}
@@ -225,7 +225,7 @@ export const PreScaleCanvas: React.FC<PreScaleCanvasProps> = ({ example, onOpenD
       {/* ----------------------------------------------------------- */}
       <MiroCard
         kicker="T1 · Transform"
-        title="Validated MVP"
+        title="Validated POC"
         accent={PATHS.T1.color}
         className="absolute"
         style={{ left: 24, top: Y_T1, width: 246 }}
@@ -236,7 +236,7 @@ export const PreScaleCanvas: React.FC<PreScaleCanvasProps> = ({ example, onOpenD
       </MiroCard>
       <MiroCard
         kicker="T2 · Scale"
-        title="Validated MVP"
+        title="Validated POC"
         accent={PATHS.T2.color}
         className="absolute"
         style={{ left: 24, top: Y_T2, width: 246 }}
@@ -286,7 +286,7 @@ export const PreScaleCanvas: React.FC<PreScaleCanvasProps> = ({ example, onOpenD
           <span className="text-[10px] font-semibold opacity-80">Double-click the gate</span>
         </div>
         <div className="flex justify-center pt-2">
-          <GateDiamond id="G5" type="human" size={46} label="Scale validation" caption="Product owner presents" onOpen={() => onOpenDetail("g5")} />
+          <GateDiamond id="G5" type="human" size={46} label="Scale" caption="Product owner presents" onOpen={() => onOpenDetail("g5")} />
         </div>
       </div>
 

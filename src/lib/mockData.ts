@@ -76,7 +76,7 @@ export const INITIAL_USE_CASES: UseCase[] = [
         decisionAuthority: "Automatic",
         type: "AUTOMATIC",
         approver: "Charter Agent (OpellaGPT) & AI Catalyst confirms",
-        forum: "Front Door Intake (Triage to T1/T2/T3/Self-serve)",
+        forum: "Front Door Intake (Triage to T1/T2/T3/Self-service)",
         sla: "5 working days",
         status: "PASSED",
         updatedAt: "2026-06-20T11:00:00Z",
@@ -84,7 +84,7 @@ export const INITIAL_USE_CASES: UseCase[] = [
         multiDimensionalReview: {
           value: "Clear bottleneck: manual S2P takes 7–10 days with €142 processing cost per PO.",
           complexity: "Requires bi-directional SAP S/4HANA integration and contract document parsing.",
-          risk: "ORAI risk tier: Medium due to autonomous PO creation and SAP write-back.",
+          risk: "OR.AI risk tier: Medium due to autonomous PO creation and SAP write-back.",
           adoption: "Target user group of 1,800 buyers identified across 5 key market clusters.",
         },
         submissionData: {
@@ -132,7 +132,7 @@ export const INITIAL_USE_CASES: UseCase[] = [
         multiDimensionalReview: {
           value: "Finance BP validated baseline of €142 per manual PO. Target touchless rate set at 75%.",
           complexity: "Architecture Decision Record (ADR) approved for Azure Private Link + SAP API.",
-          risk: "ORAI triage completed: Medium risk tier confirmed. Anti-hallucination guardrails specified.",
+          risk: "OR.AI triage completed: Medium risk tier confirmed. Anti-hallucination guardrails specified.",
           adoption: "Explicit process redesign confirmed: Buyer role shifts from administrative entry to negotiation.",
         },
         submissionData: {
@@ -143,7 +143,7 @@ export const INITIAL_USE_CASES: UseCase[] = [
             "Finance Baseline": "Manual S2P processing cost benchmarked at €142 per PO across 240k annual orders.",
             "Data Readiness": "2 years historical PO line items cleaned and indexed in Databricks gold tier.",
             "Process Redesign (Yes/No)": "YES - Replaces manual 6-step approval tree with agentic evaluation.",
-            "ORAI Security Controls": "Private Azure tenant, RBAC tied to SAP user credentials, zero public training.",
+            "OR.AI Security Controls": "Private Azure tenant, RBAC tied to SAP user credentials, zero public training.",
           },
           metricsOrCosts: "Feasibility confirmed within €1.45M envelope; 11-month payback",
           artifactsAttached: ["GIDE_Architecture_ADR_v2.docx", "Finance_Baseline_Signoff_Signed.pdf"],
@@ -267,7 +267,7 @@ export const INITIAL_USE_CASES: UseCase[] = [
         multiDimensionalReview: {
           value: "Pilot KPIs confirmed: Turnaround reduced from 7 days to 28 hours. 94.2% buyer acceptance.",
           complexity: "Actual build costs reconciled (€280k vs €380k allocated). Scale architecture ready.",
-          risk: "Secondary ORAI review: zero policy violations across 420 real POs.",
+          risk: "Secondary OR.AI review: zero policy violations across 420 real POs.",
           adoption: "5-Pillar workforce impact scanned: 62% task substitution, 45 buyers trained, no headcount reduction.",
         },
         submissionData: {
@@ -318,7 +318,7 @@ export const INITIAL_USE_CASES: UseCase[] = [
         multiDimensionalReview: {
           value: "Target: €3.8M realized EBITDA in unified value ledger (+6/+12 months audit). Actual: €3.8M confirmed.",
           complexity: "Ongoing token consumption monitored under €4,500/month cap (€3,900 actual).",
-          risk: "Recurring ORAI checks and quarterly model drift audit passed with zero violations.",
+          risk: "Recurring OR.AI checks and quarterly model drift audit passed with zero violations.",
           adoption: "Role-based adoption KPI: 82% weekly active buyers across 1,800 user seats.",
         },
         submissionData: {
@@ -330,7 +330,7 @@ export const INITIAL_USE_CASES: UseCase[] = [
             "Touchless Execution Rate": "76.4% touchless PO rate (exceeding 75% target baseline).",
             "Run Opex & Token Cost": "€3,900/month average Azure GenAI token consumption (well below €4,500 cap).",
             "Workforce Adoption": "82% weekly active buyers across 1,800 user seats; 42,000 manual buyer hours repurposed.",
-            "Model Drift & Safety Audits": "Zero hallucination incidents reported; quarterly ORAI fairness review passed.",
+            "Model Drift & Safety Audits": "Zero hallucination incidents reported; quarterly OR.AI fairness review passed.",
           },
           metricsOrCosts: "Run cost: €48,000/yr vs €3.8M annual savings realized (80x ROI)",
           artifactsAttached: [
@@ -347,7 +347,7 @@ export const INITIAL_USE_CASES: UseCase[] = [
           forum: "Quarterly Scale & Adoption Committee",
           subsequentAction: "Confirmed into permanent production BAU Run mode. Transitioned to GBS operational maintenance SLA.",
           conditionsOrFeedback: [
-            "Annual re-certification of ORAI compliance mandatory.",
+            "Annual re-certification of OR.AI compliance mandatory.",
             "Explore extension to Latin America (LATAM) cluster in next fiscal year.",
           ],
         },

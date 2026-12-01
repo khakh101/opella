@@ -68,7 +68,7 @@ export default function Home() {
         {isLoading ? (
           <div className="mx-auto max-w-7xl px-4 py-20 text-center">
             <div className="mb-3 inline-block h-8 w-8 animate-spin rounded-full border-4 border-opella-forest border-t-transparent" />
-            <div className="text-sm font-semibold text-gray-600">Loading Opella AmplifAI Operating Model...</div>
+            <div className="text-sm font-semibold text-gray-600">Loading Opella AmplifAI Playbook...</div>
           </div>
         ) : (
           <>
@@ -93,7 +93,6 @@ export default function Home() {
       <footer className="border-t border-opella-border bg-white py-5 text-xs text-gray-500">
         <div className="mx-auto flex w-full max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
           <span><span className="font-semibold text-gray-700">Opella AmplifAI Playbook</span> · Transformation Office and Data &amp; AI Hub</span>
-          <a href="/legacy" className="font-semibold text-opella-forest underline">Previous version of the site</a>
         </div>
       </footer>
     </div>

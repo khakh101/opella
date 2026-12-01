@@ -77,15 +77,13 @@ export const RUN_QUESTIONS: Record<"pipeline" | "feature", RunQuestion> = {
 
 // Step 3: how the adoption is ensured
 export const ADOPTION_FLOW: { title: string; text: string }[] = [
-  { title: "Plan", text: "The adoption plan comes from the business case. One Change & adoption lead per core team or big bet." },
+  { title: "Plan", text: "The adoption plan comes from the business case. One Adoption lead per core team or big bet." },
   { title: "Train", text: "Users are trained by profile (AI Academy tiers), before and after go-live." },
   { title: "Lead by example", text: "Sponsors and leaders use it first; successful use cases are shared peer to peer." },
   { title: "Measure", text: "Usage against role-based targets, and whether people act on the output, not only logins." },
   { title: "Correct", text: "If adoption lags: retrain, adjust the use case, or raise it at G6 (stop trigger)." },
 ];
 
-export const ADOPTION_SOURCE_NOTE =
-  "To validate with P&C: built from the adoption framework (operating model deck, slides 24 to 29), the Change & adoption lead role sheet and the exec deck (adoption measured on logins, not use).";
 
 export interface RunCell {
   short: string;
@@ -143,11 +141,11 @@ export const RUN_MODES: Record<BuildMode, RunMode> = {
       },
       4: {
         short: "The function drives usage",
-        who: [C("PO", "function"), C("AI catalyst", "function"), C("Change & adoption lead", "to")],
+        who: [C("PO", "function"), C("AI catalyst", "function"), C("Adoption lead", "to")],
         happens: [
           "The PO manages adoption and change so the tool is used",
           "The AI catalyst relays the adoption activities in the function",
-          "The Change & adoption lead provides the adoption plan and playbooks",
+          "The Adoption lead provides the adoption plan and playbooks",
         ],
         output: "Active usage against the role-based targets",
       },
@@ -190,11 +188,11 @@ export const RUN_MODES: Record<BuildMode, RunMode> = {
       },
       4: {
         short: "The function drives usage",
-        who: [C("PO", "function"), C("AI catalyst", "function"), C("Change & adoption lead", "to")],
+        who: [C("PO", "function"), C("AI catalyst", "function"), C("Adoption lead", "to")],
         happens: [
           "The PO manages adoption and change in the function",
           "The AI catalyst relays the adoption activities",
-          "The Change & adoption lead provides the adoption plan and playbooks",
+          "The Adoption lead provides the adoption plan and playbooks",
         ],
         output: "Active usage against the role-based targets",
       },
@@ -236,13 +234,12 @@ export const RUN_MODES: Record<BuildMode, RunMode> = {
       },
       4: {
         short: "The function adopts, the TO supports",
-        who: [C("Business owner", "function"), C("AI catalyst", "function"), C("Change & adoption lead", "to")],
+        who: [C("Business owner", "function"), C("AI catalyst", "function"), C("Adoption lead", "to")],
         happens: [
           "The business owner and the AI catalyst drive the usage in the function",
-          "The Change & adoption lead provides the adoption plan and playbooks",
+          "The Adoption lead provides the adoption plan and playbooks",
         ],
         output: "Active usage against the role-based targets",
-        note: "To confirm: the hub does not own adoption in this mode; the PDF gives no mode-specific split.",
       },
     },
   },
@@ -272,7 +269,6 @@ export const RUN_MODES: Record<BuildMode, RunMode> = {
           "The user leaves the mode: new tier and mode assessment, back to Framing",
         ],
         output: "Fixed by the user, or back to Framing",
-        note: "To confirm: derived from the sandbox guardrails and the leave-at-any-time rule, not stated in the PDF.",
       },
       3: {
         short: "Small changes alone, a bigger scope goes back",
@@ -292,7 +288,6 @@ export const RUN_MODES: Record<BuildMode, RunMode> = {
           "Usage is read at the quarterly value pulse",
         ],
         output: "Usage visible at the value pulse",
-        note: "To confirm: who supports adoption for a self-service assistant.",
       },
     },
   },

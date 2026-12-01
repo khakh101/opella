@@ -170,7 +170,7 @@ export const MiroBoardView: React.FC<MiroBoardViewProps> = ({ initialView, initi
             <span className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-gray-500">
               <Lightbulb className="h-3.5 w-3.5 text-amber-500" /> Example
             </span>
-            {PATH_ORDER.map((p) => {
+            {PATH_ORDER.filter((p) => p !== "SS").map((p) => {
               const list = EXAMPLES.filter((e) => e.path === p);
               return (
                 <div key={p} className="flex items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 p-0.5">

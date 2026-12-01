@@ -46,7 +46,7 @@ export interface BuildStep {
 export const BUILD_STEPS: BuildStep[] = [
   { n: 1, name: "PO identification", oneLiner: "Name who owns the use case" },
   { n: 2, name: "Backlog and user stories", oneLiner: "Turn the business case into stories" },
-  { n: 3, name: "Build the MVP", oneLiner: "Build the first working version" },
+  { n: 3, name: "Build the POC", oneLiner: "Build the first working version" },
   { n: 4, name: "User test and validation", oneLiner: "Users test, the owner validates each story" },
 ];
 
@@ -121,22 +121,22 @@ export const BUILD_MODES: Record<BuildMode, ModeBuild> = {
           C("Data & AI support", "dai"),
         ],
         happens: [
-          "The AI builder and the function's engineers build the MVP on governed low-code or agent platforms",
+          "The AI builder and the function's engineers build the POC on governed low-code or agent platforms",
           "Or buy: an external provider's product that answers the need is configured, after a fit check on the new tool",
           "Data & AI supervises, audits and solves specific problems; it does not do the deep work",
           "Needs that go beyond low-code are escalated to the hub",
         ],
-        output: "A working MVP, built or bought",
+        output: "A working POC, built or bought",
       },
       4: {
         short: "Business testers validate each story",
         who: [C("Business testers", "function"), C("BO / PO", "function"), C("Data & AI audit", "dai")],
         happens: [
-          "Business testers and target users test the MVP against the acceptance criteria",
+          "Business testers and target users test the POC against the acceptance criteria",
           "The PO validates each user story, or sends it back",
           "Data & AI audits the build before it leaves this step: quality, data and platform fit",
         ],
-        output: "A validated MVP: go to Pre-scale, iterate, or stop",
+        output: "A validated POC: go to Pre-scale, iterate, or stop",
       },
     },
   },
@@ -189,17 +189,17 @@ export const BUILD_MODES: Record<BuildMode, ModeBuild> = {
           "An external consultant adds capacity or a missing skill",
           "Built on governed data products, not on a one-off data set",
         ],
-        output: "A working MVP built by a shared squad",
+        output: "A working POC built by a shared squad",
       },
       4: {
         short: "Function users test, the hub tests the tech",
         who: [C("Business testers", "function"), C("BO / PO", "function"), C("Data & AI engineers", "dai")],
         happens: [
-          "Business testers and target users test the MVP against the acceptance criteria",
+          "Business testers and target users test the POC against the acceptance criteria",
           "Data & AI engineers run the technical and performance tests",
           "The PO validates each user story, or sends it back",
         ],
-        output: "A validated MVP: go to Pre-scale, iterate, or stop",
+        output: "A validated POC: go to Pre-scale, iterate, or stop",
       },
     },
   },
@@ -247,21 +247,21 @@ export const BUILD_MODES: Record<BuildMode, ModeBuild> = {
           C("Business architect", "to"),
         ],
         happens: [
-          "The Data & AI squad builds the MVP end to end on governed data",
+          "The Data & AI squad builds the POC end to end on governed data",
           "The function does not need to staff the build",
           "A business architect from the Transformation Office side is part of the squad",
         ],
-        output: "A working MVP built by Data & AI",
+        output: "A working POC built by Data & AI",
       },
       4: {
         short: "Target users test, the owner accepts",
         who: [C("Target users", "function"), C("Business owner", "function"), C("Data & AI engineers", "dai")],
         happens: [
-          "Target users test the MVP against the acceptance criteria",
+          "Target users test the POC against the acceptance criteria",
           "Data & AI engineers run the technical and performance tests",
           "The business owner validates each user story, or sends it back",
         ],
-        output: "A validated MVP: go to Pre-scale, iterate, or stop",
+        output: "A validated POC: go to Pre-scale, iterate, or stop",
       },
     },
   },
@@ -466,7 +466,7 @@ export const TRANSVERSAL_TEAMS: { name: string; origin: Origin; members: string[
   {
     name: "Transformation Office",
     origin: "to",
-    members: ["TO lead", "Change and adoption lead (AmplifAI)", "Change management lead (Butterfly)", "Regional adoption relays"],
+    members: ["TO lead", "Adoption lead (AmplifAI)", "Change management lead (Butterfly)", "Regional adoption relays"],
   },
   {
     name: "Data & AI (Digital)",

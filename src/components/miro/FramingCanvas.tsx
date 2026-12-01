@@ -265,7 +265,7 @@ export const FramingCanvas: React.FC<FramingCanvasProps> = ({ example, onOpenDet
               <div className="flex items-start justify-around px-2 pt-1">
                 <GateDiamond id="G2" type="human" size={40} label="Feasibility" onOpen={() => onOpenDetail(`g2-${p}`)} />
                 <ArrowRight className="mt-11 h-4 w-4 shrink-0 text-gray-400" />
-                <GateDiamond id="G3" type="human" size={40} label="Prioritisation" onOpen={() => onOpenDetail(`g3-${p}`)} />
+                <GateDiamond id="G3" type="human" size={40} label="Priority" onOpen={() => onOpenDetail(`g3-${p}`)} />
                 <ArrowRight className="mt-11 h-4 w-4 shrink-0 text-gray-400" />
                 <GateDiamond id="G4" type="human" size={40} label={def.g4Label} onOpen={() => onOpenDetail(`g4-${p}`)} />
               </div>

@@ -56,7 +56,7 @@ export const IntakeHome: React.FC<IntakeHomeProps> = ({ tier, onOpenStep, onOpen
       name: "Preliminary project charter",
       oneLiner: "Front door intake and the 4-question assessment",
       bullets: [
-        "Collect the 5 mandatory items: title, description, users, 4 questions, ORAI screening",
+        "Collect the 5 mandatory items: title, description, users, 4 questions, OR.AI screening",
         "Filled by the business owner with the AI catalyst",
       ],
       validation: { label: "Sent to", lines: [{ gate: "Next", agent: true, where: "Directly to the charter agent (step 2)", who: "No human validation at this step" }] },
@@ -71,12 +71,12 @@ export const IntakeHome: React.FC<IntakeHomeProps> = ({ tier, onOpenStep, onOpen
       bullets: [
         "Scans the AI Registry for duplicate solutions",
         "Checks budget and scope against Big Bet boundaries",
-        "Evaluates the ORAI risk tier",
+        "Evaluates the OR.AI risk tier",
         "Assigns the tier: T1, T2, T3 or Self-Serve",
       ],
       noAction: true,
       validation: { label: "Validated by · where", lines: [{ gate: "G1", agent: true, where: "No meeting", who: "The agent automatically, then the Transformation Office" }] },
-      gates: [{ id: "G1", label: "Need validated", type: "agent" }],
+      gates: [{ id: "G1", label: "Need", type: "agent" }],
     },
     {
       n: 3,
@@ -91,23 +91,23 @@ export const IntakeHome: React.FC<IntakeHomeProps> = ({ tier, onOpenStep, onOpen
         "Self-Serve: Registry Line",
       ],
       validation: ss
-        ? { label: "Validated by · where", lines: [{ gate: "–", where: "No meeting", who: "Self-serve: one registry line; guardrails apply" }] }
+        ? { label: "Validated by · where", lines: [{ gate: "–", where: "No meeting", who: "Self-service: one registry line; guardrails apply" }] }
         : {
             label: "Validated by · where",
             lines: [
               { gate: "G2", where: board, who: "Each support function validates its part ahead (Value officer, P&C, Adoption lead, LEX, Data & AI); the Portfolio board then gives the feasibility go" },
-              { gate: "G3", where: tier === "T1" ? `${board}, then SteerCo` : board, who: tier === "T1" ? "Transformation Office; SteerCo validates. Cross stream meeting if several streams (optional)" : "Transformation Office" },
+              { gate: "G3", where: tier === "T1" ? `${board}, then SteerCo` : board, who: tier === "T1" ? "Transformation Office; SteerCo validates. Cross-stream meeting if several streams (optional)" : "Transformation Office" },
             ],
           },
       gates: [
-        { id: "G2", label: "Feasible", type: "human" },
+        { id: "G2", label: "Feasibility", type: "human" },
         { id: "G3", label: "Priority", type: "human" },
       ],
     },
     {
       n: 4,
       emoji: "🤝",
-      name: "Mode selection",
+      name: "Mode",
       oneLiner: "Who delivers the use case",
       bullets: [
         "Mode 1 · Do it for me: “We ride for you”",
@@ -129,9 +129,10 @@ export const IntakeHome: React.FC<IntakeHomeProps> = ({ tier, onOpenStep, onOpen
         </h2>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-gray-600">
           <MousePointerClick className="h-4 w-4 shrink-0" aria-hidden="true" />
-          Click a step to see what is inside. Each step says who validates it, and where (current tier: {ss ? "Self-serve" : tier}).
+          Click a step to see what is inside. Each step says who validates it, and where (current tier: {ss ? "Self-service" : tier}).
         </p>
-        <ButterflySticker className="mt-3" title="From Butterfly" tilt={-1}>The committees are the same as in Butterfly: Portfolio board and SteerCo. The only addition is one optional cross stream meeting.</ButterflySticker>
+        <p className="mt-1 text-sm text-gray-600">The 4 steps below are part of Framing.</p>
+        <ButterflySticker className="mt-3" title="From Butterfly" tilt={-1}>The committees are the same as in Butterfly: Portfolio board and SteerCo. The only addition is one optional cross-stream meeting.</ButterflySticker>
       </div>
 
       <div className="overflow-x-auto pb-2">
@@ -223,9 +224,9 @@ export const IntakeHome: React.FC<IntakeHomeProps> = ({ tier, onOpenStep, onOpen
                 <span>GO BUILD</span>
               </div>
               <div className="mt-[34px] flex min-h-[250px] flex-1 flex-col rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/60 p-4">
-                <div className="text-sm font-black leading-snug text-gray-900">Next step: Build (MVP)</div>
+                <div className="text-sm font-black leading-snug text-gray-900">Next step: Build (POC)</div>
                 <div className="mt-1 text-xs font-semibold text-opella-forest">
-                  Build and test the MVP in the selected delivery mode
+                  Build and test the POC in the selected delivery mode
                 </div>
                 <div className="mt-3 space-y-2">
                   {NEXT_MODES.map((m) => (
@@ -306,7 +307,7 @@ export const IntakeHome: React.FC<IntakeHomeProps> = ({ tier, onOpenStep, onOpen
             </span>
             <span className="flex items-center gap-2">
               <span className="inline-block h-3.5 w-3.5 rotate-45 border-2 border-dashed border-violet-500 bg-violet-50" />
-              Automatic gate: agent, then the Transformation Office
+              Automatic gate: agent triage, the Transformation Office is informed
             </span>
             <span className="flex items-center gap-2">
               <span className="inline-block h-3.5 w-3.5 rotate-45 bg-pink-500" />

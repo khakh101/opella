@@ -40,7 +40,7 @@ const GAINS = [
 const PRINCIPLES = [
   "Delivery is federated by default through three use-case-driven modes",
   "The roles required will change based on the delivery mode",
-  "Three tiers and a self service allowing a faster build of a POC/MVP, while further assessment regarding the use case's viability will be made before scaling",
+  "Three tiers and a self service allowing a faster build of a POC, while further assessment regarding the use case's viability will be made before scaling",
   "6 gates allowing a prioritization by value, complexity while the governance remains respected",
   "The governance spine reuses and adapts the Butterfly comitology and business cases templates",
   "Process reshape will be reviewed before optimization will be made",
@@ -126,7 +126,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onGoToSupport, miroF
           </ol>
           <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-3">
-              {([["modes", "Click to see the 3 delivery modes"], ["tiers", "Click to see the tiers and self-serve"]] as const).map(([k, label]) => (
+              {([["modes", "Click to see the 3 delivery modes"], ["tiers", "Click to see the tiers and self-service"]] as const).map(([k, label]) => (
                 <button key={k} onClick={() => setOpenInfo(openInfo === k ? null : k)} aria-expanded={openInfo === k}
                   className={`inline-flex min-h-[44px] items-center gap-2.5 rounded-full border px-[18px] py-2.5 text-sm font-semibold transition ${openInfo === k ? "border-opella-forest bg-opella-forest text-white" : "border-[#D9A441] bg-[#FFF1D6] text-[#6B3A00] hover:-translate-y-0.5 hover:shadow-md"}`}>
                   <Info className="h-[18px] w-[18px]" aria-hidden="true" /> {label}

@@ -18,7 +18,7 @@ interface RunCanvasProps {
 
 // Fixed Miro-like canvas: absolute positions + one SVG layer for connectors.
 const W = 1400;
-const H = 700;
+const H = 840;
 const T2 = PATHS.T2.color;
 const GREY = "#6b7280";
 const GREEN = "#059669";
@@ -109,8 +109,8 @@ export const RunCanvas: React.FC<RunCanvasProps> = ({ example, onOpenDetail, onB
         {/* Step 2 frame, in a board frame like the gates of Framing */}
         <div className="absolute rounded-xl border-2 border-gray-700 bg-white/90 shadow-md" style={{ left: FRAME.x, top: FRAME.y, width: FRAME.w, height: FRAME.h }}>
           <div className="flex items-center justify-between rounded-t-[10px] bg-gray-700 px-3 py-1.5 text-[11px] font-black text-white">
-            <span>Step 2 · A problem arises</span>
-            <span className="text-[10px] font-semibold opacity-80">Reviewed at the portfolio board · G6</span>
+            <span>Step 2 · A problem or a need arises (optional)</span>
+            <span className="text-[10px] font-semibold opacity-80">Adjusting the use case: not tied to G6</span>
           </div>
           <div className="absolute text-[10px] font-semibold text-gray-500" style={{ left: X_Q - FRAME.x, top: 44 }}>
             Two questions, asked in this order
@@ -136,10 +136,9 @@ export const RunCanvas: React.FC<RunCanvasProps> = ({ example, onOpenDetail, onB
             <g key={r.key}>
               {/* question to assessment to G6 */}
               <path d={`M ${X_Q + 180} ${r.y} L ${X_ASSESS - 4} ${r.y}`} stroke={GREY} strokeWidth={3} markerEnd="url(#run-grey)" />
-              <path d={`M ${X_ASSESS + 210} ${r.y} L ${X_G6 + 6} ${r.y}`} stroke={GREY} strokeWidth={3} markerEnd="url(#run-grey)" />
-              {/* G6 to the two outcomes */}
-              <path d={curve(X_G6 + 90, r.y, X_OUT - 4, r.y - 29)} stroke={GREEN} strokeWidth={3} fill="none" markerEnd="url(#run-green)" />
-              <path d={curve(X_G6 + 90, r.y, X_OUT - 4, r.y + 33)} stroke={RED} strokeWidth={3} fill="none" markerEnd="url(#run-red)" />
+              {/* assessment to the two outcomes */}
+              <path d={curve(X_ASSESS + 210, r.y, X_OUT - 4, r.y - 29)} stroke={GREEN} strokeWidth={3} fill="none" markerEnd="url(#run-green)" />
+              <path d={curve(X_ASSESS + 210, r.y, X_OUT - 4, r.y + 33)} stroke={RED} strokeWidth={3} fill="none" markerEnd="url(#run-red)" />
               {/* solved goes to step 3 */}
               <path d={curve(X_OUT + 200, r.y - 29, STEP3.x - 4, r.y === ROW_A ? STEP3.y + 55 : STEP3.y + 95)} stroke={GREEN} strokeWidth={3} fill="none" markerEnd="url(#run-green)" />
             </g>
@@ -194,9 +193,6 @@ export const RunCanvas: React.FC<RunCanvasProps> = ({ example, onOpenDetail, onB
             >
               {r.text}
             </MiroCard>
-            <div className="absolute" style={{ left: X_G6, top: r.y - 55 }}>
-              <GateDiamond id="G6" type="human" size={46} label="Maintain validation" caption="Portfolio board" onOpen={() => onOpenDetail("g6")} />
-            </div>
             <Outcome kind="solve" text={RUN_QUESTIONS[r.key].solve} y={r.y - 55} />
             <Outcome kind="remove" text={RUN_QUESTIONS[r.key].remove} y={r.y + 7} />
           </React.Fragment>
@@ -226,9 +222,27 @@ export const RunCanvas: React.FC<RunCanvasProps> = ({ example, onOpenDetail, onB
           People keep using it. Double-click to see how the adoption is ensured.
         </MiroCard>
 
-        {/* Example and reading hint */}
+        {/* G6: always happens, independent from the adjustments of step 2 */}
+        <div className="absolute rounded-xl border-2 border-dashed border-pink-500 bg-white/90 shadow-md" style={{ left: 0, top: 600, width: W, height: 120 }}>
+          <div className="flex h-full items-center gap-6 px-6">
+            <GateDiamond id="G6" type="human" size={46} label="Maintain" caption="Portfolio board" onOpen={() => onOpenDetail("g6")} />
+            <div className="max-w-[520px]">
+              <div className="text-[11px] font-black uppercase tracking-wider text-pink-700">G6 · Maintain · always happens</div>
+              <p className="mt-1 text-[13px] leading-snug text-gray-800">
+                The gate is held on a regular cycle, with or without adjustments in step 2: it decides whether the use case continues, scales, is re-scoped or stops.
+              </p>
+            </div>
+            <div className="ml-auto flex gap-2 text-[12px] font-bold">
+              <span className="rounded-lg border-2 border-emerald-300 bg-emerald-50 px-3 py-2 text-emerald-900">Continue or scale</span>
+              <span className="rounded-lg border-2 border-amber-300 bg-amber-50 px-3 py-2 text-amber-900">Re-scope</span>
+              <span className="rounded-lg border-2 border-red-300 bg-red-50 px-3 py-2 text-red-900">Stop</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Example */}
         {g6Note && (
-          <div className="absolute" style={{ left: FRAME.x, top: 610, width: 440 }}>
+          <div className="absolute" style={{ left: 0, top: 740, width: 440 }}>
             <Sticky color="yellow" tilt={-1}>
               <div className="mb-1 flex items-center gap-1 text-[10px] font-black uppercase tracking-wider">
                 <Lightbulb className="h-3 w-3" /> Example
@@ -240,9 +254,6 @@ export const RunCanvas: React.FC<RunCanvasProps> = ({ example, onOpenDetail, onB
             </Sticky>
           </div>
         )}
-        <div className="absolute text-[11px] leading-snug text-gray-500" style={{ left: FRAME.x + 470, top: 618, width: 400 }}>
-          G6 appears after each assessment: it is the same gate, held at the portfolio board. Double-click it, or an assessment, for the details.
-        </div>
       </div>
 
       {panel && (

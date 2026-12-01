@@ -51,11 +51,11 @@ export const PATHS: Record<PathId, PathDef> = {
     id: "T1",
     label: "T1",
     name: "Transform",
-    entryRule: "Big bet, Butterfly core platforms or scope, or > €1m",
+    entryRule: "Big bet, Butterfly core platforms or scope, or > €500k",
     routeLabel: "Q1 · yes",
     businessCaseName: "Full business case",
     forum: "Portfolio board (weekly) · G2, G3 then SteerCo",
-    g4Label: "Mode selection",
+    g4Label: "Mode",
     buildLabel: "Build · selected mode",
     color: "#0d3824",
     soft: "bg-emerald-50",
@@ -66,11 +66,11 @@ export const PATHS: Record<PathId, PathDef> = {
     id: "T2",
     label: "T2",
     name: "Scale",
-    entryRule: "Pilot proven + reach, hub capacity or €200k–1m",
+    entryRule: "Pilot proven + reach, hub capacity or €200k–€500k",
     routeLabel: "Q3 · yes",
     businessCaseName: "Light business case",
     forum: "Portfolio board (biweekly)",
-    g4Label: "Mode selection",
+    g4Label: "Mode",
     buildLabel: "Build · selected mode",
     color: "#0369a1",
     soft: "bg-sky-50",
@@ -81,11 +81,11 @@ export const PATHS: Record<PathId, PathDef> = {
     id: "T3",
     label: "T3",
     name: "Fast lane",
-    entryRule: "No proven pilot, value hypothesis to test, €50k–1m",
+    entryRule: "No proven pilot, value hypothesis to test, €50k–€200k",
     routeLabel: "Otherwise",
     businessCaseName: "One-page canvas",
     forum: "Portfolio board (biweekly)",
-    g4Label: "Mode selection",
+    g4Label: "Mode",
     buildLabel: "Build · selected mode",
     color: "#b45309",
     soft: "bg-amber-50",
@@ -189,8 +189,8 @@ export const STEPS: StepDef[] = [
       "Business case, priority and mode",
     ],
     gates: [
-      { id: "G1", label: "Need validated", type: "agent" },
-      { id: "G2", label: "Feasible", type: "human" },
+      { id: "G1", label: "Need", type: "agent" },
+      { id: "G2", label: "Feasibility", type: "human" },
       { id: "G3", label: "Priority", type: "human" },
       { id: "G4", label: "Mode", type: "human" },
     ],
@@ -199,12 +199,12 @@ export const STEPS: StepDef[] = [
   {
     id: "build",
     numeral: "II",
-    name: "Build (MVP)",
-    oneLiner: "Build and test the MVP in the selected delivery mode",
+    name: "Build (POC)",
+    oneLiner: "Build and test the POC in the selected delivery mode",
     bullets: [
-      "4 steps: assign roles (RACI), write the backlog, build the MVP, run the user test",
+      "4 steps: assign roles (RACI), write the backlog, build the POC, run the user test",
       "3 delivery modes: Do it for me, Do it with me, Enable me (self-service is part of Enable me)",
-      "Validated MVP goes to Pre-scale",
+      "Validated POC goes to Pre-scale",
     ],
     gates: [],
     zone: "agility",
@@ -219,7 +219,7 @@ export const STEPS: StepDef[] = [
       "T1 and T2: detailed business case",
       "Complexity, value, adoption, governance",
     ],
-    gates: [{ id: "G5", label: "Scale validation", type: "human" }],
+    gates: [{ id: "G5", label: "Scale", type: "human" }],
     zone: "discipline",
   },
   {
@@ -245,7 +245,7 @@ export const STEPS: StepDef[] = [
       "Step 2: a problem arises (broken pipeline or new feature), assessed and reviewed at G6",
       "Step 3: ensure a good adoption",
     ],
-    gates: [{ id: "G6", label: "Maintain validation", type: "human" }],
+    gates: [{ id: "G6", label: "Maintain", type: "human" }],
     zone: "discipline",
   },
 ];
@@ -328,9 +328,9 @@ export const DETAILS: Record<string, DetailItem> = {
       {
         label: "Routing questions (answered once, used at G1)",
         items: [
-          "Q1 · Part of a big bet, changes Butterfly core platforms or scope, or more than €1m?",
+          "Q1 · Part of a big bet, changes Butterfly core platforms or scope, or more than €500k?",
           "Q2 · Approved tools and data only, configured not built, under €50k?",
-          "Q3 · Value proven in a pilot, and needs reach, hub capacity or €200k–1m?",
+          "Q3 · Value proven in a pilot, and needs reach, hub capacity or €200k–€500k?",
         ],
       },
       {
@@ -348,7 +348,7 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "Answer", value: "Within 5 working days" },
     ],
     exampleKey: "ppc",
-    source: "Slides 34, 35, 52",
+    source: "",
   },
 
   g1: {
@@ -391,7 +391,7 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "Next", value: "Stream allocation (T1, T2, T3), then the business case" },
     ],
     exampleKey: "g1",
-    source: "Slides 35, 46, 52",
+    source: "",
   },
 
   stream: {
@@ -410,11 +410,11 @@ export const DETAILS: Record<string, DetailItem> = {
           "Part of a big bet: the bet's lead stream",
           "Otherwise: the stream of the requester's function",
           "The requester can correct it; the Transformation Office confirms it",
-          "A bet across several streams: one lead stream, plus the AmplifAI cross stream meeting (optional)",
+          "A bet across several streams: one lead stream, plus the AmplifAI cross-stream meeting (optional)",
         ],
       },
       {
-        label: "Lead stream per big bet (slide 43, indicative)",
+        label: "Lead stream per big bet (indicative)",
         items: [
           "1 · Win the Consumer Journey: CxA + E-com (65%)",
           "2 · Win the Innovation: Science, proposal (55%)",
@@ -437,8 +437,8 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "Forum", value: "No meeting" },
       { label: "Self-service", value: "Skipped: no committee" },
     ],
-    note: "Indicative mapping, to decide with Opella. CxA, CEX, RGM, IBP and ERP are kept as on the source slide, which does not spell them out.",
-    source: "Slide 43",
+    note: "Indicative mapping, to decide with Opella. CxA, CEX, RGM, IBP and ERP are kept as in the source, which does not spell them out.",
+    source: "",
   },
 
   // ------------------------------------------------------------- T1
@@ -467,7 +467,7 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "Funding", value: "Individual business case in the budget and strat plan" },
     ],
     exampleKey: "bc",
-    source: "Slides 37, 39",
+    source: "",
   },
   "g2-T1": {
     id: "g2-T1",
@@ -478,14 +478,14 @@ export const DETAILS: Record<string, DetailItem> = {
     gateType: "human",
     path: "T1",
     intro:
-      "It works through iterations, with no meeting at this gate: each support function validates its part of the business case (value, people impact, adoption, risk, tech and data).",
+      "Each support function validates its part of the business case ahead (value, people impact, adoption, risk, tech and data). The Portfolio board then gives the feasibility go.",
     sections: [
       {
         label: "Confirm the T1 criteria",
         items: [
           "Part of an AmplifAI big bet?",
           "Changes Butterfly core platforms or scope?",
-          "Costs more than €1m?",
+          "Costs more than €500k?",
         ],
       },
       {
@@ -506,31 +506,31 @@ export const DETAILS: Record<string, DetailItem> = {
     ],
     businessCaseOf: "T1",
     exampleKey: "g2",
-    source: "Slides 35, 37, 46, 48",
+    source: "",
   },
   "g3-T1": {
     id: "g3-T1",
     kind: "gate",
     badge: "G3",
-    title: "Prioritisation · T1",
+    title: "Priority · T1",
     subtitle: "Compare the business case with the others in the backlog",
     gateType: "human",
     path: "T1",
     sections: prioritisationSections("60% of hub capacity goes to big bets and their T1 / T2 use cases"),
     meta: [
       { label: "Owner", value: "Transformation Office" },
-      { label: "Forum", value: "Portfolio board, then SteerCo, which validates the use case; AmplifAI cross stream meeting if several streams (optional)" },
+      { label: "Forum", value: "Portfolio board, then SteerCo, which validates the use case; AmplifAI cross-stream meeting if several streams (optional)" },
       { label: "Cadence", value: "Portfolio board: weekly · SteerCo: monthly" },
       { label: "If no-go", value: "Stays in the backlog" },
     ],
     exampleKey: "g3",
-    source: "Slides 46, 49",
+    source: "",
   },
   "g4-T1": {
     id: "g4-T1",
     kind: "gate",
     badge: "G4",
-    title: "Mode and budget · T1",
+    title: "Mode · T1",
     subtitle: "Any mode can deliver a T1",
     gateType: "human",
     path: "T1",
@@ -550,7 +550,7 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "If no-go", value: "Re-scope or stop" },
     ],
     exampleKey: "g4",
-    source: "Slides 46, 47",
+    source: "",
   },
 
   // ------------------------------------------------------------- T2
@@ -579,7 +579,7 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "Funding", value: "Released in tranches" },
     ],
     exampleKey: "bc",
-    source: "Slides 37, 39",
+    source: "",
   },
   "g2-T2": {
     id: "g2-T2",
@@ -594,7 +594,7 @@ export const DETAILS: Record<string, DetailItem> = {
         label: "Confirm the T2 criteria",
         items: [
           "Value already proven in a pilot",
-          "And needs reach (2+ functions or regions, 500+ users), hub capacity or €200k–1m",
+          "And needs reach (2+ functions or regions, 500+ users), hub capacity or €200k–€500k",
         ],
       },
       {
@@ -614,13 +614,13 @@ export const DETAILS: Record<string, DetailItem> = {
     ],
     businessCaseOf: "T2",
     exampleKey: "g2",
-    source: "Slides 35, 37, 46",
+    source: "",
   },
   "g3-T2": {
     id: "g3-T2",
     kind: "gate",
     badge: "G3",
-    title: "Prioritisation · T2",
+    title: "Priority · T2",
     subtitle: "Compare the business case with the others in the backlog",
     gateType: "human",
     path: "T2",
@@ -634,13 +634,13 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "If no-go", value: "Stays in the backlog" },
     ],
     exampleKey: "g3",
-    source: "Slides 46, 49",
+    source: "",
   },
   "g4-T2": {
     id: "g4-T2",
     kind: "gate",
     badge: "G4",
-    title: "Mode and budget · T2",
+    title: "Mode · T2",
     subtitle: "Any mode can deliver a T2",
     gateType: "human",
     path: "T2",
@@ -660,7 +660,7 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "If no-go", value: "Re-scope, change mode or stop" },
     ],
     exampleKey: "g4",
-    source: "Slides 37, 46",
+    source: "",
   },
 
   // ------------------------------------------------------------- T3
@@ -689,7 +689,7 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "Funding", value: "Ring-fenced AmplifAI envelope, per sprint" },
     ],
     exampleKey: "bc",
-    source: "Slides 39, 40",
+    source: "",
   },
   "g2-T3": {
     id: "g2-T3",
@@ -705,7 +705,7 @@ export const DETAILS: Record<string, DetailItem> = {
         label: "Confirm the T3 criteria",
         items: [
           "No pilot proven yet: a value hypothesis to test",
-          "Cost above €50k (otherwise self-service) and below €1m",
+          "Cost above €50k (otherwise self-service) and below €200k",
           "Risk low or medium",
         ],
       },
@@ -720,16 +720,16 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "SLA", value: "10 days from a complete canvas" },
       { label: "If no-go", value: "Re-scope or stop" },
     ],
-    note: "Threshold to calibrate with Finance: slides 37 and 46 cap T3 at €200k, the routing on slide 35 sends any unproven idea under €1m to T3.",
+    note: "The amount decides the tier: T3 from €50k to €200k, T2 from €200k to €500k, T1 above €500k. Fast lane is a trait of T3.",
     businessCaseOf: "T3",
     exampleKey: "g2",
-    source: "Slides 35, 40, 46",
+    source: "",
   },
   "g3-T3": {
     id: "g3-T3",
     kind: "gate",
     badge: "G3",
-    title: "Prioritisation · T3",
+    title: "Priority · T3",
     subtitle: "Compare the canvas with the others in the backlog",
     gateType: "human",
     path: "T3",
@@ -741,13 +741,13 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "If no-go", value: "Stays in the backlog" },
     ],
     exampleKey: "g3",
-    source: "Slides 46, 49",
+    source: "",
   },
   "g4-T3": {
     id: "g4-T3",
     kind: "gate",
     badge: "G4",
-    title: "Mode selection · T3",
+    title: "Mode · T3",
     subtitle: "Based on the function's maturity and the use case complexity",
     gateType: "human",
     path: "T3",
@@ -768,7 +768,7 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "If no-go", value: "Re-scope, change mode or stop" },
     ],
     exampleKey: "g4",
-    source: "Slides 46, 47, 49",
+    source: "",
   },
 
   // ------------------------------------------------------------- Self-service
@@ -801,7 +801,7 @@ export const DETAILS: Record<string, DetailItem> = {
     ],
     meta: [{ label: "Owner", value: "Charter agent, OR.AI screening agent" }],
     exampleKey: "g1",
-    source: "Slides 35, 41, 47",
+    source: "",
   },
   "ss-register": {
     id: "ss-register",
@@ -829,7 +829,7 @@ export const DETAILS: Record<string, DetailItem> = {
       },
     ],
     exampleKey: "g4",
-    source: "Slides 37, 41, 42, 52",
+    source: "",
   },
 
   // ------------------------------------------------------------- Later gates
@@ -842,7 +842,7 @@ export const DETAILS: Record<string, DetailItem> = {
     sections: [
       {
         label: "Reused",
-        items: ["The previous assessment from Framing is the starting point: it is updated with the MVP results"],
+        items: ["The previous assessment from Framing is the starting point: it is updated with the POC results"],
       },
       {
         label: "Complexity assessment",
@@ -856,16 +856,14 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "Governance plan", items: ["Who governs it once it is scaled"] },
     ],
     meta: [{ label: "Owner", value: "Product owner" }],
-    note:
-      "To confirm: the previous G5 content also listed the secondary OR.AI and ethical review and the HR impact of the change. They are not shown as separate blocks here; say if they belong inside the governance and adoption plans.",
-    source: "Briefing of 20/11, slides 40, 46, 51, 52",
+    source: "Briefing of 20/11",
   },
   g5: {
     id: "g5",
     kind: "gate",
     badge: "G5",
-    title: "Scale validation",
-    subtitle: "From MVP agility to enterprise discipline",
+    title: "Scale",
+    subtitle: "From POC agility to enterprise discipline",
     gateType: "human",
     intro: "Reviews the detailed business case of a T1 or a T2. The previous assessment is reused.",
     sections: [
@@ -897,7 +895,7 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "Escalation", value: "Transformation SteerCo" },
     ],
     exampleKey: "g5",
-    source: "Slides 40, 46, 51, 52, briefing of 20/11",
+    source: "Briefing of 20/11",
   },
   rollout: {
     id: "rollout",
@@ -916,14 +914,13 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "Run cost", items: ["Support model and run cost in the new market"] },
       { label: "Decides", items: ["Go, wait for a prerequisite, or stop, for each geography or market"] },
     ],
-    note: "To validate: this list is a proposal. It is built from the TPM roll-out lessons in the exec deck (Mexico live since June but unused for 5 to 6 months with no change management; Australia stalled with no sales leader for about 3 months), the adoption framework and the Bedrock data prerequisites. Neither the SOW nor the PDF defines a roll-out assessment. Also to confirm: does new market mean a new country, or a new segment or channel?",
     source: "Exec deck V2710 (TPM roll-out), operating model deck (adoption framework), briefing of 20/11",
   },
   g6: {
     id: "g6",
     kind: "gate",
     badge: "G6",
-    title: "Maintain validation",
+    title: "Maintain",
     subtitle: "Is it still worth running?",
     gateType: "human",
     intro: "Step 2 of the Run: a problem arises. The gate reviews the assessment and decides whether to solve the problem or remove the use case. It appears after each assessment, at the same portfolio board.",
@@ -949,7 +946,6 @@ export const DETAILS: Record<string, DetailItem> = {
         ],
       },
     ],
-    note: "To confirm: (1) the forum. The briefing of 20/11 says portfolio board; the operating model PDF names the quarterly review Use Case monitoring (Big bet review for big bets) and the previous version of this panel said Scale committee. (2) Does a quick fix or a quick feature also wait for the portfolio board? (3) The briefing says Gate 5 for step 2 of the Run; read here as G6.",
     meta: [
       { label: "Owner", value: "Product owner (run owner)" },
       { label: "Forum", value: "Portfolio board; Finance sign-off at +6 / +12 months" },
@@ -958,7 +954,7 @@ export const DETAILS: Record<string, DetailItem> = {
       { label: "Escalation", value: "Sponsor, then TO SteerCo" },
     ],
     exampleKey: "g6",
-    source: "Slides 46, 51, 52",
+    source: "",
   },
 };
 
@@ -1000,7 +996,7 @@ export const EXAMPLES: ExampleCase[] = [
       g2: "The support functions validate their parts ahead of the Portfolio board; Finance baselines P2P costs; feasibility go after 2 iterations.",
       g3: "Score 91 / 100 · first in the Procurement backlog · 60% big-bet capacity; then SteerCo validates.",
       g4: "Do it for me: the hub builds the agent, Procurement frames the rules and validates.",
-      build: "Hub squad builds the MVP in France and Spain; target 75% touchless orders.",
+      build: "Hub squad builds the POC in France and Spain; target 75% touchless orders.",
       g5: "TO SteerCo checks the touchless rate vs baseline before the Europe roll-out.",
       g6: "Finance signs off realised savings at +6 and +12 months.",
     },
@@ -1023,7 +1019,7 @@ export const EXAMPLES: ExampleCase[] = [
       g3: "Priority set at the Portfolio board, with Data & AI hub capacity confirmed.",
       g4: "Do it with me: Finance keeps the logic and the templates, Data & AI helps to scale and run it.",
       build: "Shared squad extends the engine to more reports and more people, on the same source discipline.",
-      g5: "Scale gate checks that the numbers stay identical to the source when more teams use it.",
+      g5: "G5 checks that the numbers stay identical to the source when more teams use it.",
       g6: "Every run is checked against the source; Finance owns the run.",
     },
   },
@@ -1040,11 +1036,11 @@ export const EXAMPLES: ExampleCase[] = [
     notes: {
       ppc: "Flag risky clauses in supplier contracts before signature · 40 lawyers and buyers.",
       g1: "No pilot, one function, €160k: T3. OR.AI: medium (confidential contracts).",
-      bc: "Canvas: review time −50%, 3 KPIs, 8-week MVP on 200 past contracts.",
+      bc: "Canvas: review time −50%, 3 KPIs, 8-week POC on 200 past contracts.",
       g2: "Parts validated within 10 days, with OR.AI conditions on contract data; feasibility go at the Portfolio board.",
       g3: "Score 70 / 100 · in the 25% fast-lane queue, slot next quarter.",
       g4: "Do it for me: Legal has no tech capacity and the integration is complex.",
-      build: "The hub builds the MVP; lawyers validate outputs on real contracts.",
+      build: "The hub builds the POC; lawyers validate outputs on real contracts.",
       t2: "If value is proven, back to Framing for the T2 assessment to cover all regions, then built as T2.",
       g6: "Quarterly value pulse: review time and clauses caught.",
     },
@@ -1132,8 +1128,8 @@ export interface GateOutcome {
 
 export const GATE_OUTCOMES: Record<"g1" | "g2" | "g3" | "g4", GateOutcome[]> = {
   g1: [
-    { category: "Tier 1 · Transform", color: "#0d3824", rule: "Big bet, Butterfly core platform or scope, or more than €1m.", exampleLabel: "Example", example: "GIDE / BOWIE procurement agent", why: "Big bet 6, SAP P2P core, €1.45m." },
-    { category: "Tier 2 · Scale", color: "#0369a1", rule: "Pilot proven, needs reach, hub capacity or €200k to €1m.", exampleLabel: "From the inventory · UC-196", example: "Datapack engine - automated CD&R datapacks", why: "Inventory status: Live in Finance. Proven, and it now needs to reach more people." },
+    { category: "Tier 1 · Transform", color: "#0d3824", rule: "Big bet, Butterfly core platform or scope, or more than €500k.", exampleLabel: "Example", example: "GIDE / BOWIE procurement agent", why: "Big bet 6, SAP P2P core, €1.45m." },
+    { category: "Tier 2 · Scale", color: "#0369a1", rule: "Pilot proven, needs reach, hub capacity or €200k to €500k.", exampleLabel: "From the inventory · UC-196", example: "Datapack engine - automated CD&R datapacks", why: "Inventory status: Live in Finance. Proven, and it now needs to reach more people." },
     { category: "Tier 3 · Fast lane", color: "#b45309", rule: "New idea or build with a value hypothesis to test.", exampleLabel: "Example", example: "Supplier contract review assistant", why: "No pilot, one function, €160k." },
     { category: "Self-service", color: "#7c3aed", rule: "Approved tools only, configured, under €50k.", exampleLabel: "Example", example: "HR policy Q&A Copilot agent", why: "Copilot Studio, policies already on SharePoint, €12k, low risk." },
     { category: "Not validated", color: "#6b7280", rule: "Duplicate or out of scope: stop, park or redirect.", exampleLabel: "From the inventory · UC-078", example: "AI for Promotional Document review/audit", why: "Inventory status: Deprioritized. Overlaps other promotional and MLR compliance-check initiatives (Lumen, Veeva Promo Mats agents)." },

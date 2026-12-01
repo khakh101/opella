@@ -6,9 +6,9 @@ import { BUILD_MODES, BuildMode, ORIGIN, TEAM_VIEWS } from "@/lib/miroBuild";
 import { AnyTier, FORUM, Kind, RoleId, StageId, SUPPORT_ROLES, TierId } from "@/lib/supportModel";
 
 const STAGES: [StageId, string, string][] = [
-  ["G1", "Agent triage", "G1 · Need validated"], ["G2", "Feasible", "G2 · Feasible"], ["G3", "Priority", "G3 · Priority"],
-  ["G4", "Mode", "G4 · Mode and budget"], ["Build", "MVP", "Build (MVP)"], ["G5", "Scale gate", "G5 · Scale validation"],
-  ["Scale", "Roll out", "Scale"], ["G6", "Run", "G6 · Maintain validation"],
+  ["G1", "Need", "G1 · Need"], ["G2", "Feasibility", "G2 · Feasibility"], ["G3", "Priority", "G3 · Priority"],
+  ["G4", "Mode", "G4 · Mode"], ["Build", "POC", "Build (POC)"], ["G5", "Scale", "G5 · Scale"],
+  ["Scale", "Roll out", "Scale"], ["G6", "Maintain", "G6 · Maintain"],
 ];
 
 const KIND: Record<Kind, { label: string; bg: string; fg: string; bd: string; dash: boolean }> = {
@@ -20,16 +20,16 @@ const KIND: Record<Kind, { label: string; bg: string; fg: string; bd: string; da
 };
 
 export const TIERS: Record<AnyTier, { title: string; short: string; color: string; rule: string; note: string }> = {
-  T1: { title: "T1 · Transform", short: "T1", color: "#0D3824", rule: "Big bet, Butterfly core platforms or scope, or more than €1m.", note: "Full business case, each part validated ahead by the support functions, then the feasibility go (G2) at the Portfolio board. Priority and mode at the Portfolio board; SteerCo validates the use case; cross stream meeting if several streams (optional)." },
-  T2: { title: "T2 · Scale", short: "T2", color: "#0369A1", rule: "Value proven in a pilot, and it needs reach (2+ functions or regions, 500+ users), hub capacity or €200k to €1m.", note: "Light business case, each part validated ahead by the support functions, then the feasibility go (G2) at the Portfolio board. Priority and mode at the Portfolio board. At the scale gate, Program Sponsors (CDO and CFO) approve." },
-  T3: { title: "T3 · Fast lane", short: "T3", color: "#B45309", rule: "A new idea or build with a value hypothesis to test.", note: "One-page canvas, parts validated ahead, feasibility go (G2) at the Portfolio board, 6 to 8 week MVP, then the scale gate. The Portfolio board is the only forum." },
-  SS: { title: "Self-serve · register and go", short: "Self-serve", color: "#7C3AED", rule: "Only approved tools and data, configured rather than built, for under €50k.", note: "The function owns it. One registry line. Guardrails apply." },
+  T1: { title: "T1 · Transform", short: "T1", color: "#0D3824", rule: "Big bet, Butterfly core platforms or scope, or more than €500k.", note: "Full business case, each part validated ahead by the support functions, then the feasibility go (G2) at the Portfolio board. Priority and mode at the Portfolio board; SteerCo validates the use case; cross-stream meeting if several streams (optional)." },
+  T2: { title: "T2 · Scale", short: "T2", color: "#0369A1", rule: "Value proven in a pilot, and it needs reach (2+ functions or regions, 500+ users), hub capacity or €200k to €500k.", note: "Light business case, each part validated ahead by the support functions, then the feasibility go (G2) at the Portfolio board. Priority and mode at the Portfolio board. At the scale gate, Program Sponsors (CDO and CFO) approve." },
+  T3: { title: "T3 · Fast lane", short: "T3", color: "#B45309", rule: "A new idea or build with a value hypothesis to test.", note: "One-page canvas, parts validated ahead, feasibility go (G2) at the Portfolio board, 6 to 8 week POC, then the scale gate. The Portfolio board is the only forum." },
+  SS: { title: "Self-service · register and go", short: "Self-service", color: "#7C3AED", rule: "Only approved tools and data, configured rather than built, for under €50k.", note: "The function owns it. One registry line. Guardrails apply." },
 };
 
 const QUESTIONS = [
-  { key: "q1", text: "Is it part of an AmplifAI big bet, does it change Butterfly core platforms or scope, or cost more than €1m?", yesTo: "T1 · Transform" },
-  { key: "q2", text: "Does it only use approved tools and data, configured rather than built, for under €50k?", yesTo: "Self-serve · register and go" },
-  { key: "q3", text: "Is value proven in a pilot, and does it need reach (2+ functions or regions, 500+ users), hub capacity, or €200k to €1m?", yesTo: "T2 · Scale (otherwise T3 · Fast lane)" },
+  { key: "q1", text: "Is it part of an AmplifAI big bet, does it change Butterfly core platforms or scope, or cost more than €500k?", yesTo: "T1 · Transform" },
+  { key: "q2", text: "Does it only use approved tools and data, configured rather than built, for under €50k?", yesTo: "Self-service · register and go" },
+  { key: "q3", text: "Is value proven in a pilot, and does it need reach (2+ functions or regions, 500+ users), hub capacity, or €200k to €500k?", yesTo: "T2 · Scale (otherwise T3 · Fast lane)" },
 ] as const;
 
 const MODES = ["Mode 1 · Do it for me", "Mode 2 · Do it with me", "Mode 3 · Enable me"];
@@ -55,7 +55,7 @@ const chipMatches = (role: string, label: string) => {
 
 // What changes for Data & AI with the delivery mode, at the Build stage.
 const DA_BUILD: [string, string][] = [
-  ["You build end to end: you prioritise the use case in your backlog, build the MVP and run the tests. You also handle the solution when it is bought.", "Function (business owner), AI catalyst"],
+  ["You build end to end: you prioritise the use case in your backlog, build the POC and run the tests. You also handle the solution when it is bought.", "Function (business owner), AI catalyst"],
   ["You co-build with the function in one shared squad: your engineers take the complex scope and the data. The function can add external consultants.", "Function engineers, external consultants"],
   ["You enable: platform, standards, supervision and audit. The function builds, and self-service sits inside this mode.", "Function AI builders, external providers"],
 ];
@@ -159,6 +159,17 @@ export const SupportView: React.FC<{ preset?: SupportPreset }> = ({ preset }) =>
                   <span className="mt-auto inline-flex items-center gap-1.5 text-[13px] font-bold text-opella-forest">Select <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
                 </button>
               ))}
+            </div>
+            <div className="mt-6 rounded-2xl border border-opella-border bg-white p-5">
+              <h3 className="mb-2 text-sm font-bold uppercase tracking-[.08em] text-opella-forest">Abbreviations</h3>
+              <dl className="grid grid-cols-1 gap-x-8 gap-y-1.5 text-sm text-[#55605A] md:grid-cols-2">
+                <div><dt className="inline font-bold text-[#14261D]">TO</dt> <dd className="inline">Transformation Office</dd></div>
+                <div><dt className="inline font-bold text-[#14261D]">P&amp;C</dt> <dd className="inline">People &amp; Culture counterpart</dd></div>
+                <div><dt className="inline font-bold text-[#14261D]">LEX</dt> <dd className="inline">the team that runs the OR.AI risk review (full name not confirmed in the sources)</dd></div>
+                <div><dt className="inline font-bold text-[#14261D]">BO / PO</dt> <dd className="inline">Business owner / Product owner</dd></div>
+                <div><dt className="inline font-bold text-[#14261D]">FDE</dt> <dd className="inline">Forward Deployed Engineer</dd></div>
+                <div><dt className="inline font-bold text-[#14261D]">OR.AI</dt> <dd className="inline">the AI risk review (full name not confirmed in the sources)</dd></div>
+              </dl>
             </div>
           </section>
         )}
@@ -405,7 +416,7 @@ export const SupportView: React.FC<{ preset?: SupportPreset }> = ({ preset }) =>
             ) : (
               <div className="flex flex-col gap-3.5 rounded-[20px] border border-opella-border bg-white p-7">
                 <h3 className="text-lg font-bold">When you interact</h3>
-                <p className="text-[15px] leading-normal text-[#55605A]">Self-serve has no committee at any level. Agents screen and monitor each request, and the function head approves. What remains: one registry line, guardrail checks and a quarterly value pulse.</p>
+                <p className="text-[15px] leading-normal text-[#55605A]">Self-service has no committee at any level. Agents screen and monitor each request, and the function head approves. What remains: one registry line, guardrail checks and a quarterly value pulse.</p>
                 <div className="flex flex-wrap items-center gap-3 rounded-[14px] border border-opella-border px-5 py-4">
                   <span className="inline-block rounded-full px-2.5 py-1 text-xs font-bold" style={chip(ssK)}>{ssK.label}</span>
                   <span className="flex-[1_1_400px] text-[15px] leading-normal">{R.ss[1]}</span>

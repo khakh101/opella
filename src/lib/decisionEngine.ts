@@ -60,7 +60,7 @@ export function evaluateIntake(answers: IntakeAnswers): DecisionResult {
   if (answers.q1_bigBetOrOver1m) {
     tier = "T1";
     reasoning.push(
-      "Matched Q1 (YES): Part of an AmplifAI Big Bet, alters Butterfly core platforms/scope, or budget exceeds €1M."
+      "Matched Q1 (YES): Part of an AmplifAI Big Bet, alters Butterfly core platforms/scope, or budget exceeds €500k."
     );
   } else if (answers.q2_approvedToolsUnder50k) {
     tier = "Self-Serve";
@@ -70,12 +70,12 @@ export function evaluateIntake(answers: IntakeAnswers): DecisionResult {
   } else if (answers.q3_provenPilotOrReach) {
     tier = "T2";
     reasoning.push(
-      "Matched Q3 (YES): Enterprise scale with proven pilot, cross-functional reach (500+ users), or €200k–€1M envelope."
+      "Matched Q3 (YES): Enterprise scale with proven pilot, cross-functional reach (500+ users), or €200k–€500k envelope."
     );
   } else {
     tier = "T3";
     reasoning.push(
-      "Matched Q4 (Default Fallback): Fast Lane exploration or MVP test with a value hypothesis to test (€50k–€1M)."
+      "Matched Q4 (Default Fallback): Fast Lane exploration or MVP test with a value hypothesis to test (€50k–€200k)."
     );
   }
 

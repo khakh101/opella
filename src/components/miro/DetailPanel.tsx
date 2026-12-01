@@ -12,6 +12,7 @@ import {
   businessCaseIdFor,
   gateOutcomesFor,
 } from "@/lib/miroLifecycle";
+import { ButterflySticker } from "@/components/ui/ButterflySticker";
 import { cx } from "./MiroPrimitives";
 
 interface DetailPanelProps {
@@ -24,6 +25,11 @@ interface DetailPanelProps {
 const DetailBody: React.FC<{ item: DetailItem }> = ({ item }) => (
   <div className="space-y-4">
     {item.intro && <p className="text-sm leading-relaxed text-gray-700">{item.intro}</p>}
+    {["bc-T1", "bc-T2", "g2-T1", "g2-T2"].includes(item.id) && (
+      <ButterflySticker title="From Butterfly">
+        The business case of G2 is anchored on the Butterfly VCP business case template: summary page, recurring items, resource and people costs, SI and BI non-staff, project plan.
+      </ButterflySticker>
+    )}
 
     {item.sections.map((s) => (
       <div key={s.label}>
@@ -228,7 +234,7 @@ export const DetailPanel: React.FC<DetailPanelProps> = ({ detailId, example, onC
         </div>
 
         <div className="border-t border-gray-200 px-5 py-2 text-[10px] text-gray-400">
-          Source: Operating model & adoption deck · {shown.source}
+          Source: Operating model & adoption deck{shown.source ? ` · ${shown.source}` : ""}
         </div>
       </aside>
     </div>

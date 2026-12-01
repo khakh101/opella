@@ -14,14 +14,14 @@ T = {
  "Tab 3 · Data & AI one-pager (G4)": {"tab": "support", "screen": "sheet", "role": "DA", "tier": "T1"},
  "Tab 2 · the 4 steps": {"tab": "user"}, "Tab 2 · step 1": {"tab": "user"},
  "Tab 3 · the tier questions": {"tab": "support", "screen": "tier", "role": "TO"},
- "Tab 3 · self-serve one-pager": {"tab": "support", "screen": "sheet", "role": "TO", "tier": "SS"},
+ "Tab 3 · self-service one-pager": {"tab": "support", "screen": "sheet", "role": "TO", "tier": "SS"},
  "Tab 3 · Value officer": {"tab": "support", "screen": "sheet", "role": "VO", "tier": "T1"},
  "Tab 3 · Data & AI": {"tab": "support", "screen": "sheet", "role": "DA", "tier": "T1"},
- "Tab 3 · LEX (ORAI)": {"tab": "support", "screen": "sheet", "role": "LEX", "tier": "T1"},
+ "Tab 3 · LEX (OR.AI)": {"tab": "support", "screen": "sheet", "role": "LEX", "tier": "T1"},
  "Tab 3 · T3 one-pagers": {"tab": "support", "screen": "sheet", "role": "TO", "tier": "T3"},
  "Tab 1 · what it is": {"tab": "overview", "anchor": "what"},
  "Tab 1 · stream allocation": {"tab": "overview", "anchor": "what", "miro": "stream"},
- "Tab 1 · self-serve": {"tab": "overview", "anchor": "what", "miro": "ss-register"},
+ "Tab 1 · self-service": {"tab": "overview", "anchor": "what", "miro": "ss-register"},
  "Tab 1 · Build (step 1)": {"tab": "overview", "anchor": "what", "miro": "build-step-1"},
  "Tab 1 · gate G2": {"tab": "overview", "anchor": "what", "miro": "g2-T2"},
  "Tab 1 · Run (by mode)": {"tab": "overview", "anchor": "what", "miro": "run-1"},
@@ -50,7 +50,7 @@ out = f"""// Generated from the operating model source (role pages, committee ma
 
 export type TierId = "T1" | "T2" | "T3";
 export type AnyTier = TierId | "SS";
-export type RoleId = "TO" | "VO" | "PC" | "DA" | "LEX" | "AL";
+export type RoleId = "TO" | "VO" | "PC" | "DA" | "LEX" | "AL" | "BS";
 export type StageId = "G1" | "G2" | "G3" | "G4" | "Build" | "G5" | "Scale" | "G6";
 export type Kind = "v" | "w" | "c" | "i" | "n";
 export type MeetingCode = "D" | "P" | "A" | "W" | "I";

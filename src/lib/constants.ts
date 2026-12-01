@@ -329,7 +329,7 @@ export const PREDETERMINED_PROFILES: PredeterminedProfile[] = [
       "Cross-stream portfolio synchronization, SteerCo escalation, and capacity allocation arbitration.",
   },
   {
-    role: "ORAI team (LEX / Ethics & Compliance)",
+    role: "OR.AI team (LEX / Ethics & Compliance)",
     pillar: "transformationOffice",
     pillarName: "Transformation Office",
     badge: "Change & Value",
@@ -606,7 +606,7 @@ export const MODE_DEEP_DIVES: Record<DeliveryMode, ModeDeepDive> = {
       primaryDrivers: [
         "Solution utilizes external SaaS tools or can be assembled autonomously by certified AI builders in the business",
         "Business function has autonomous delivery capacity or external niche vendor partners",
-        "Accelerates time-to-value by bypassing central Hub engineering backlog while adhering to ORAI guardrails",
+        "Accelerates time-to-value by bypassing central Hub engineering backlog while adhering to OR.AI guardrails",
       ],
       technicalComplexityProfile:
         "Low to Medium (Configuration of approved SaaS or low-code tools)",
@@ -627,7 +627,7 @@ export const MODE_DEEP_DIVES: Record<DeliveryMode, ModeDeepDive> = {
           profileType: "Tech",
         },
         {
-          role: "ORAI Compliance Officer",
+          role: "OR.AI Compliance Officer",
           allocation: "0.1 FTE",
           responsibility:
             "Verifies zero public model training, data residency, and EU AI Act classification.",
@@ -797,7 +797,7 @@ export const TIER_DEEP_DIVES: Record<Tier, TierDeepDive> = {
     },
     deliveryAndTracking: {
       businessCaseDossier:
-        "Light Business Case (Problem statement, directional value, approved data sources, ORAI confirmation).",
+        "Light Business Case (Problem statement, directional value, approved data sources, OR.AI confirmation).",
       trackingTool: "AI Portfolio Board Tracker & Stream Dashboards.",
       fundingMechanism: "Co-funded tranches unlocked per milestone.",
       valueRealizationAudit:
@@ -894,7 +894,7 @@ export const INITIAL_GATES: Record<GateId, GateDetail> = {
     decisionAuthority: "Automatic",
     type: "AUTOMATIC",
     approver: "Charter Agent (OpellaGPT) & AI Catalyst confirms",
-    forum: "Front Door Intake (Triage to T1/T2/T3/Self-serve)",
+    forum: "Front Door Intake (Triage to T1/T2/T3/Self-service)",
     sla: "5 working days",
     status: "PENDING",
     multiDimensionalReview: {
@@ -911,14 +911,14 @@ export const INITIAL_GATES: Record<GateId, GateDetail> = {
     decision: "Business case & technical feasibility validated; tier confirmed",
     decisionAuthority: "Transformation Office",
     type: "MANUAL",
-    approver: "Transformation Office (Stream Leads, Finance BP, DDA & ORAI)",
+    approver: "Transformation Office (Stream Leads, Finance BP, DDA & OR.AI)",
     forum: "T3: AI Portfolio Board · T1/T2: Dedicated stream approvers",
     sla: "T3: 10 days · T1/T2: Defined per stream",
     status: "PENDING",
     multiDimensionalReview: {
       value: "Baseline validated by Finance; benefits broken down by driver",
       complexity: "Data and tech readiness, architecture dependencies assessed",
-      risk: "ORAI triage: tier confirmed & pre-build conditions established",
+      risk: "OR.AI triage: tier confirmed & pre-build conditions established",
       adoption: "Impact scan: affected jobs, user count, skills; process redesign yes/no",
     },
   },
@@ -972,7 +972,7 @@ export const INITIAL_GATES: Record<GateId, GateDetail> = {
     multiDimensionalReview: {
       value: "Pilot KPIs vs baseline confirmed; revised financial value range",
       complexity: "Actual build costs reconciled, scale architecture signed off, run owner named",
-      risk: "Secondary ORAI review: clear, with conditions, or blocked",
+      risk: "Secondary OR.AI review: clear, with conditions, or blocked",
       adoption: "Revised CIA, formal adoption plan, and HR 5-pillar workforce impact assessment",
     },
   },

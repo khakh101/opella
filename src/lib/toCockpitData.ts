@@ -4,7 +4,7 @@
 
 export type Health = "g" | "a" | "r";
 export interface PipelineUseCase { id: string; title: string; fn: string; owner: string; tier: string; mode: string; step: string; gate: string | null; h: Health; entered: string; days: number; waiting: string; done: string[]; next: string[]; blocker: string }
-export interface BacklogItem { id: string; title: string; fn: string; sub: string; status: string; owner: string; benefits: string; cost: string; horizon: string; butterfly: string; notes: string; mentions: number }
+export interface BacklogItem { id: string; title: string; fn: string; sub: string; status: string; owner: string; benefits: string; cost: string; horizon: string; butterfly: string; butterflyStream?: string; notes: string; mentions: number }
 
 export const COCKPIT_WEEK_START = "2026-11-23";
 export const COCKPIT_STEPS: { id: string; numeral: string; name: string; gates: [string, string][] }[] = [
@@ -19,7 +19,7 @@ export const COCKPIT_STEPS: { id: string; numeral: string; name: string; gates: 
    ],
    [
     "G2",
-    "Feasible"
+    "Feasibility"
    ],
    [
     "G3",
@@ -34,7 +34,7 @@ export const COCKPIT_STEPS: { id: string; numeral: string; name: string; gates: 
  {
   "id": "build",
   "numeral": "II",
-  "name": "Build (MVP)",
+  "name": "Build (POC)",
   "gates": []
  },
  {
@@ -288,11 +288,11 @@ export const PIPELINE: PipelineUseCase[] = [
   "h": "g",
   "entered": "2026-09-10",
   "days": 28,
-  "waiting": "MVP, week 4 of 8",
+  "waiting": "POC, week 4 of 8",
   "done": [
    "G1 to G4 passed",
    "Backlog and user stories",
-   "First MVP release"
+   "First POC release"
   ],
   "next": [
    "User test with 3 controllers",
@@ -315,7 +315,7 @@ export const PIPELINE: PipelineUseCase[] = [
   "waiting": "User test",
   "done": [
    "G1 to G4 passed",
-   "MVP built"
+   "POC built"
   ],
   "next": [
    "User test with regulatory writers",
@@ -335,14 +335,14 @@ export const PIPELINE: PipelineUseCase[] = [
   "h": "g",
   "entered": "2026-10-02",
   "days": 19,
-  "waiting": "MVP, week 3 of 6",
+  "waiting": "POC, week 3 of 6",
   "done": [
    "G1 to G4 passed",
    "Low-code prototype"
   ],
   "next": [
    "User test",
-   "MVP KPIs"
+   "POC KPIs"
   ],
   "blocker": "None."
  },
@@ -382,7 +382,7 @@ export const PIPELINE: PipelineUseCase[] = [
   "days": 8,
   "waiting": "Stream meeting, then SteerCo",
   "done": [
-   "MVP live for indirect spend under 100k EUR",
+   "POC live for indirect spend under 100k EUR",
    "Weekly hypercare tracking"
   ],
   "next": [
@@ -406,7 +406,7 @@ export const PIPELINE: PipelineUseCase[] = [
   "days": 5,
   "waiting": "Portfolio board, 3 Dec",
   "done": [
-   "MVP validated",
+   "POC validated",
    "Light business case",
    "Adoption plan"
   ],
@@ -831,7 +831,7 @@ export const BACKLOG: BacklogItem[] = [
   "cost": "",
   "horizon": "6 - 12 months",
   "butterfly": "",
-  "notes": "[AmplifAI questions] learnings from MVP? Challenge size of price?",
+  "notes": "[AmplifAI questions] learnings from POC? Challenge size of price?",
   "mentions": 1
  }
 ];

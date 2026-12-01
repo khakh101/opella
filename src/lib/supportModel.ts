@@ -3,7 +3,7 @@
 
 export type TierId = "T1" | "T2" | "T3";
 export type AnyTier = TierId | "SS";
-export type RoleId = "TO" | "VO" | "PC" | "DA" | "LEX" | "AL";
+export type RoleId = "TO" | "VO" | "PC" | "DA" | "LEX" | "AL" | "BS";
 export type StageId = "G1" | "G2" | "G3" | "G4" | "Build" | "G5" | "Scale" | "G6";
 export type Kind = "v" | "w" | "c" | "i" | "n";
 export type MeetingCode = "D" | "P" | "A" | "W" | "I";
@@ -37,18 +37,18 @@ const MODEL = {
    "stages": {
     "G1": {
      "T1": [
-      "v",
-      "Confirm the agent's first triage and the routing. You are the only human check here; the real triage comes after G2.",
+      "i",
+      "Automatic gate: the agent triages the idea and routes it. You are informed in the cockpit; the real triage comes after G2.",
       "Agent triage"
      ],
      "T2": [
-      "v",
-      "Confirm the agent's first triage and the routing. You are the only human check here; the real triage comes after G2.",
+      "i",
+      "Automatic gate: the agent triages the idea and routes it. You are informed in the cockpit; the real triage comes after G2.",
       "Agent triage"
      ],
      "T3": [
-      "v",
-      "Confirm the agent's first triage and the routing. You are the only human check here; the real triage comes after G2.",
+      "i",
+      "Automatic gate: the agent triages the idea and routes it. You are informed in the cockpit; the real triage comes after G2.",
       "Agent triage"
      ]
     },
@@ -56,23 +56,23 @@ const MODEL = {
      "T1": [
       "w",
       "Check that each support function has validated its part of the business case, then take the use case to the Portfolio board for the feasibility go.",
-      "Value officer, P&C, Adoption lead, LEX (ORAI), Data & AI"
+      "Value officer, P&C, Adoption lead, LEX (OR.AI), Data & AI"
      ],
      "T2": [
       "w",
       "Check that each support function has validated its part of the business case, then take the use case to the Portfolio board for the feasibility go.",
-      "Value officer, P&C, Adoption lead, LEX (ORAI), Data & AI"
+      "Value officer, P&C, Adoption lead, LEX (OR.AI), Data & AI"
      ],
      "T3": [
       "w",
       "Check that each support function has validated its part of the business case, then take the use case to the Portfolio board for the feasibility go.",
-      "Value officer, P&C, LEX (ORAI), Data & AI"
+      "Value officer, P&C, LEX (OR.AI), Data & AI"
      ]
     },
     "G3": {
      "T1": [
       "v",
-      "Prioritise the bet at the Portfolio board, then present it at SteerCo, which validates it. If it spans several streams, it can also go to the AmplifAI cross stream meeting (optional).",
+      "Prioritise the bet at the Portfolio board, then present it at SteerCo, which validates it. If it spans several streams, it can also go to the AmplifAI cross-stream meeting (optional).",
       "Portfolio board, SteerCo members, Value officer, Data & AI"
      ],
      "T2": [
@@ -90,17 +90,17 @@ const MODEL = {
      "T1": [
       "v",
       "Validate the mode with Data & AI at the Portfolio board, with the other functions in support.",
-      "Data & AI, Value officer, LEX (ORAI), Adoption lead"
+      "Data & AI, Value officer, LEX (OR.AI), Adoption lead"
      ],
      "T2": [
       "v",
       "Validate the mode with Data & AI at the Portfolio board, with the other functions in support.",
-      "Data & AI, Value officer, LEX (ORAI), Adoption lead"
+      "Data & AI, Value officer, LEX (OR.AI), Adoption lead"
      ],
      "T3": [
       "v",
       "Validate the mode with Data & AI at the Portfolio board, with the other functions in support.",
-      "Data & AI, Value officer, LEX (ORAI)"
+      "Data & AI, Value officer, LEX (OR.AI)"
      ]
     },
     "Build": {
@@ -110,31 +110,31 @@ const MODEL = {
       "Stream lead, Data & AI, Adoption lead"
      ],
      "T2": [
-      "c",
-      "Follow progress; step in on escalations only.",
-      "Data & AI"
+      "w",
+      "Follow progress in the monthly stream RAG and handle escalations at the biweekly Portfolio board.",
+      "Stream lead, Data & AI, Adoption lead"
      ],
      "T3": [
       "w",
-      "Run the 6 to 8 week MVP follow-up at the board.",
+      "Run the 6 to 8 week POC follow-up at the board.",
       "Data & AI, requester"
      ]
     },
     "G5": {
      "T1": [
       "v",
-      "Pre-approve at the stream meeting, then take the scale decision to SteerCo.",
-      "SteerCo, Value officer, P&C, LEX (ORAI), Adoption lead"
+      "Once the Design Authority has signed off the architecture, pre-approve at the stream meeting, then take the scale decision to SteerCo.",
+      "SteerCo, Value officer, P&C, LEX (OR.AI), Adoption lead"
      ],
      "T2": [
       "v",
-      "Prepare the recommendation at the AI Portfolio Board; Program Sponsors (CDO and CFO) approve.",
-      "Program Sponsors, Value officer, P&C, LEX (ORAI), Adoption lead"
+      "Pre-approve at the stream meeting, then prepare the recommendation at the AI Portfolio Board; Program Sponsors (CDO and CFO) approve.",
+      "Program Sponsors, Value officer, P&C, LEX (OR.AI), Adoption lead"
      ],
      "T3": [
       "v",
       "Scale or stop at the AI Portfolio Board, after the T2 assessment back in Framing.",
-      "Value officer, P&C, LEX (ORAI), Adoption lead"
+      "Value officer, P&C, LEX (OR.AI), Adoption lead"
      ]
     },
     "Scale": {
@@ -173,7 +173,6 @@ const MODEL = {
     }
    },
    "decide": [
-    "The routing after the agent triage (G1)",
     "Priority at the Portfolio board (G3)",
     "The mode, with Data & AI (G4)",
     "The scale decision and continue or stop (G5, G6)"
@@ -189,8 +188,8 @@ const MODEL = {
     "The mode changes little for your role."
    ],
    "ss": [
-    "v",
-    "Confirm the self-serve routing at G1. Then you only see the registry line and the quarterly value pulse."
+    "i",
+    "The agent routes self-service at G1 and you see it in the cockpit. Then you only see the registry line and the quarterly value pulse."
    ]
   },
   {
@@ -237,17 +236,17 @@ const MODEL = {
     "G3": {
      "T1": [
       "c",
-      "Provide the value score used at the Portfolio board (30% value).",
+      "Provide the value score used at the Portfolio board. It weighs 30% of the G3 priority score (Value 30%, Strategic fit 20%, Reach 20%, Feasibility 20%, Risk 10%).",
       "TO, Portfolio board"
      ],
      "T2": [
       "c",
-      "Provide the value score used at the Portfolio board (30% value).",
+      "Provide the value score used at the Portfolio board. It weighs 30% of the G3 priority score (Value 30%, Strategic fit 20%, Reach 20%, Feasibility 20%, Risk 10%).",
       "TO, Portfolio board"
      ],
      "T3": [
       "c",
-      "Provide the value score used at the Portfolio board (30% value).",
+      "Provide the value score used at the Portfolio board. It weighs 30% of the G3 priority score (Value 30%, Strategic fit 20%, Reach 20%, Feasibility 20%, Risk 10%).",
       "TO, Portfolio board"
      ]
     },
@@ -298,7 +297,7 @@ const MODEL = {
      ],
      "T3": [
       "v",
-      "Confirm the MVP KPIs against the value hypothesis.",
+      "Confirm the POC KPIs against the value hypothesis.",
       "TO, business owner"
      ]
     },
@@ -517,7 +516,7 @@ const MODEL = {
    ],
    "ss": [
     "n",
-    "Not involved in the self-serve path."
+    "Not involved in the self-service path."
    ]
   },
   {
@@ -598,35 +597,35 @@ const MODEL = {
     "Build": {
      "T1": [
       "w",
-      "Build the MVP with pooled engineers and data scientists. Your effort depends on the mode.",
+      "Build the POC with pooled engineers and data scientists. Your effort depends on the mode.",
       "Requester, AI builders"
      ],
      "T2": [
       "w",
-      "Build the MVP with pooled engineers and data scientists. Your effort depends on the mode.",
+      "Build the POC with pooled engineers and data scientists. Your effort depends on the mode.",
       "Requester, AI builders"
      ],
      "T3": [
       "w",
-      "Build the MVP with pooled engineers and data scientists. Your effort depends on the mode.",
+      "Build the POC with pooled engineers and data scientists. Your effort depends on the mode.",
       "Requester, AI builders"
      ]
     },
     "G5": {
      "T1": [
       "w",
-      "Bring the actual build cost and the scale architecture for sign-off. Name the run owner.",
-      "TO, Design Authority"
+      "Bring the actual build cost and the scale architecture to the Design Authority for sign-off, before the Portfolio board takes G5. Name the run owner.",
+      "Design Authority, TO"
      ],
      "T2": [
       "w",
-      "Bring the actual build cost and the scale architecture for sign-off. Name the run owner.",
-      "TO, Design Authority"
+      "Bring the actual build cost and the scale architecture to the Design Authority for sign-off, before the Portfolio board takes G5. Name the run owner.",
+      "Design Authority, TO"
      ],
      "T3": [
       "w",
-      "Bring the actual build cost and the scale architecture for sign-off. Name the run owner.",
-      "TO, Design Authority"
+      "Bring the actual build cost and the scale architecture to the Design Authority for sign-off, before the Portfolio board takes G5. Name the run owner.",
+      "Design Authority, TO"
      ]
     },
     "Scale": {
@@ -671,7 +670,7 @@ const MODEL = {
    "produce": [
     "Architecture decision record",
     "Squad and tech sizing",
-    "The MVP, the deployment and the run set-up"
+    "The POC, the deployment and the run set-up"
    ],
    "modes": [
     "You build and run it. The function frames the need and tests the result.",
@@ -685,7 +684,7 @@ const MODEL = {
   },
   {
    "id": "LEX",
-   "name": "LEX (ORAI)",
+   "name": "LEX (OR.AI)",
    "full": "LEX, responsible-AI review (OR.AI)",
    "blurb": "Legal and responsible-AI review, based on risk.",
    "mission": "You review legal and responsible-AI risk. The depth of your review follows the OR.AI risk tier.",
@@ -849,8 +848,8 @@ const MODEL = {
   {
    "id": "AL",
    "name": "Adoption lead",
-   "full": "Change and adoption lead",
-   "blurb": "Change and adoption plans: nothing goes live without one.",
+   "full": "Adoption lead",
+   "blurb": "Adoption plans: nothing goes live without one.",
    "mission": "You make sure people use what is built: no use case goes live without an adoption plan.",
    "stages": {
     "G1": {
@@ -934,7 +933,7 @@ const MODEL = {
      ],
      "T3": [
       "c",
-      "Join the user test of the MVP.",
+      "Join the user test of the POC.",
       "Requester, Data & AI"
      ]
     },
@@ -1008,6 +1007,167 @@ const MODEL = {
     "n",
     "Not involved: the function owns adoption."
    ]
+  },
+  {
+   "id": "BS",
+   "name": "Business sponsor",
+   "full": "Business sponsor",
+   "blurb": "Backs the use case and stays owner of its value.",
+   "mission": "You sponsor the use case for the business and stay the owner of its value, from the business case to the value review.",
+   "stages": {
+    "G1": {
+     "T1": [
+      "n",
+      "",
+      ""
+     ],
+     "T2": [
+      "n",
+      "",
+      ""
+     ],
+     "T3": [
+      "n",
+      "",
+      ""
+     ]
+    },
+    "G2": {
+     "T1": [
+      "c",
+      "Before the Portfolio board: confirm the business need and name the business owner of the value.",
+      "Requester, Value officer"
+     ],
+     "T2": [
+      "c",
+      "Before the Portfolio board: confirm the business need and name the business owner of the value.",
+      "Requester, Value officer"
+     ],
+     "T3": [
+      "n",
+      "",
+      ""
+     ]
+    },
+    "G3": {
+     "T1": [
+      "c",
+      "Back the priority of the bet with the TO, ahead of the Portfolio board and SteerCo.",
+      "TO, Stream lead"
+     ],
+     "T2": [
+      "n",
+      "",
+      ""
+     ],
+     "T3": [
+      "n",
+      "",
+      ""
+     ]
+    },
+    "G4": {
+     "T1": [
+      "n",
+      "",
+      ""
+     ],
+     "T2": [
+      "n",
+      "",
+      ""
+     ],
+     "T3": [
+      "n",
+      "",
+      ""
+     ]
+    },
+    "Build": {
+     "T1": [
+      "n",
+      "",
+      ""
+     ],
+     "T2": [
+      "n",
+      "",
+      ""
+     ],
+     "T3": [
+      "n",
+      "",
+      ""
+     ]
+    },
+    "G5": {
+     "T1": [
+      "c",
+      "Consulted on the scale case before the stream meeting and SteerCo; you stay the owner of the value.",
+      "TO, Stream lead, Value officer"
+     ],
+     "T2": [
+      "i",
+      "Informed of the scale recommendation before the Program Sponsors decide.",
+      "TO"
+     ],
+     "T3": [
+      "i",
+      "Informed of the scale or stop decision.",
+      "TO"
+     ]
+    },
+    "Scale": {
+     "T1": [
+      "n",
+      "",
+      ""
+     ],
+     "T2": [
+      "n",
+      "",
+      ""
+     ],
+     "T3": [
+      "n",
+      "",
+      ""
+     ]
+    },
+    "G6": {
+     "T1": [
+      "i",
+      "Informed of the realised value against the baseline.",
+      "Value officer, TO"
+     ],
+     "T2": [
+      "i",
+      "Informed of the realised value against the baseline.",
+      "Value officer, TO"
+     ],
+     "T3": [
+      "n",
+      "",
+      ""
+     ]
+    }
+   },
+   "decide": [
+    "Whether to back the use case as its business sponsor"
+   ],
+   "produce": [
+    "Business ownership of the value",
+    "Sponsorship at the Portfolio board and SteerCo when needed"
+   ],
+   "modes": [
+    "The mode changes little for your role.",
+    "The mode changes little for your role.",
+    "The mode changes little for your role."
+   ],
+   "ss": [
+    "n",
+    "Not involved: the function owns it."
+   ]
   }
  ],
  "meetings": [
@@ -1016,8 +1176,8 @@ const MODEL = {
    "name": "Stream meetings",
    "cadence": "Monthly, one per stream (14)",
    "status": "Exists",
-   "tiers": "T1",
-   "note": "T2 and T3: no meeting.",
+   "tiers": "T1 T2",
+   "note": "T3: no meeting.",
    "others": "Stream lead, business owners and product owners, AI catalysts, Finance BP",
    "cells": {
     "G5": {
@@ -1030,10 +1190,30 @@ const MODEL = {
        "P",
        "Presents pilot KPIs"
       ]
+     },
+     "T2": {
+      "TO": [
+       "D",
+       "Pre-approves the scale case before the Portfolio board"
+      ],
+      "VO": [
+       "P",
+       "Presents pilot KPIs"
+      ]
      }
     },
     "G6": {
      "T1": {
+      "TO": [
+       "A",
+       "Quarterly value review"
+      ],
+      "VO": [
+       "P",
+       "Presents realised value"
+      ]
+     },
+     "T2": {
       "TO": [
        "A",
        "Quarterly value review"
@@ -1269,7 +1449,7 @@ const MODEL = {
       ],
       "VO": [
        "P",
-       "MVP KPIs"
+       "POC KPIs"
       ],
       "PC": [
        "P",
@@ -1394,7 +1574,7 @@ const MODEL = {
   },
   {
    "id": "cross",
-   "name": "AmplifAI cross stream meeting",
+   "name": "AmplifAI cross-stream meeting",
    "cadence": "Monthly (proposal, new)",
    "status": "New",
    "tiers": "T1",
@@ -1417,7 +1597,7 @@ const MODEL = {
    "cadence": "Weekly",
    "status": "Exists",
    "tiers": "T1 T2 T3",
-   "note": "Scale architecture sign-off (G5). Self-serve: only checks a new tool.",
+   "note": "Scale architecture sign-off (G5). Self-service: only checks a new tool.",
    "others": "Architects, lead tech (participants to confirm)",
    "cells": {
     "G5": {
@@ -1454,20 +1634,20 @@ const MODEL = {
     "G1": {
      "T1": {
       "TO": [
-       "D",
-       "Confirms the agent's routing"
+       "I",
+       "Informed of the agent's routing in the cockpit"
       ]
      },
      "T2": {
       "TO": [
-       "D",
-       "Confirms the agent's routing"
+       "I",
+       "Informed of the agent's routing in the cockpit"
       ]
      },
      "T3": {
       "TO": [
-       "D",
-       "Confirms the agent's routing"
+       "I",
+       "Informed of the agent's routing in the cockpit"
       ]
      }
     },
@@ -1516,6 +1696,10 @@ const MODEL = {
       "TO": [
        "W",
        "Checks the case is complete"
+      ],
+      "BS": [
+       "W",
+       "Confirms the business need and the business owner"
       ]
      },
      "T2": {
@@ -1542,6 +1726,10 @@ const MODEL = {
       "TO": [
        "W",
        "Checks the case is complete"
+      ],
+      "BS": [
+       "W",
+       "Confirms the business need and the business owner"
       ]
      },
      "T3": {
@@ -1588,6 +1776,10 @@ const MODEL = {
       "VO": [
        "D",
        "Pilot KPIs"
+      ],
+      "BS": [
+       "W",
+       "Consulted on the scale case"
       ]
      },
      "T2": {
@@ -1610,6 +1802,10 @@ const MODEL = {
       "VO": [
        "D",
        "Pilot KPIs"
+      ],
+      "BS": [
+       "I",
+       "Informed of the scale recommendation"
       ]
      },
      "T3": {
@@ -1632,6 +1828,10 @@ const MODEL = {
       "VO": [
        "D",
        "Pilot KPIs"
+      ],
+      "BS": [
+       "I",
+       "Informed of the scale or stop decision"
       ]
      }
     },
@@ -1656,6 +1856,10 @@ const MODEL = {
       "PC": [
        "A",
        "People side if adoption lags"
+      ],
+      "BS": [
+       "I",
+       "Informed of the realised value"
       ]
      },
      "T2": {
@@ -1678,6 +1882,10 @@ const MODEL = {
       "PC": [
        "A",
        "People side if adoption lags"
+      ],
+      "BS": [
+       "I",
+       "Informed of the realised value"
       ]
      },
      "T3": {
@@ -1702,15 +1910,23 @@ const MODEL = {
        "People side if adoption lags"
       ]
      }
+    },
+    "G3": {
+     "T1": {
+      "BS": [
+       "W",
+       "Backs the priority of the bet"
+      ]
+     }
     }
    }
   }
  ],
  "forum": {
   "G1": {
-   "T1": "No meeting (agent, then TO)",
-   "T2": "No meeting (agent, then TO)",
-   "T3": "No meeting (agent, then TO)"
+   "T1": "Automatic gate (agent triage), TO informed in the cockpit",
+   "T2": "Automatic gate (agent triage), TO informed in the cockpit",
+   "T3": "Automatic gate (agent triage), TO informed in the cockpit"
   },
   "G2": {
    "T1": "Portfolio board (weekly), after each support function has validated its part",
@@ -1718,7 +1934,7 @@ const MODEL = {
    "T3": "Portfolio board (biweekly), after each support function has validated its part"
   },
   "G3": {
-   "T1": "Portfolio board (weekly), then SteerCo (monthly); cross stream meeting if several streams (optional)",
+   "T1": "Portfolio board (weekly), then SteerCo (monthly); cross-stream meeting if several streams (optional)",
    "T2": "Portfolio board (biweekly)",
    "T3": "Portfolio board (biweekly)"
   },
@@ -1729,22 +1945,22 @@ const MODEL = {
   },
   "Build": {
    "T1": "Stream meeting (monthly RAG), Portfolio board (weekly)",
-   "T2": "No meeting",
-   "T3": "AI Portfolio Board (MVP follow-up)"
+   "T2": "Stream meeting (monthly RAG), Portfolio board (biweekly)",
+   "T3": "AI Portfolio Board (POC follow-up)"
   },
   "G5": {
-   "T1": "Stream meeting, then SteerCo",
-   "T2": "AI Portfolio Board, Program Sponsors approve",
-   "T3": "AI Portfolio Board (scale or stop)"
+   "T1": "Design Authority sign-off, stream meeting, then SteerCo",
+   "T2": "Design Authority sign-off, stream meeting, then AI Portfolio Board; Program Sponsors approve",
+   "T3": "Design Authority sign-off, then AI Portfolio Board (scale or stop)"
   },
   "Scale": {
    "T1": "Stream meeting (monthly RAG)",
-   "T2": "No meeting",
+   "T2": "Stream meeting (monthly RAG)",
    "T3": "No meeting"
   },
   "G6": {
    "T1": "Stream meeting (quarterly value), SteerCo",
-   "T2": "AI Portfolio Board",
+   "T2": "Stream meeting (quarterly value), AI Portfolio Board",
    "T3": "AI Portfolio Board"
   }
  }
@@ -1779,7 +1995,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "What sends an initiative to AmplifAI governance (size, impact, maturity, cross-functional or global reach, number of users)? We need a simple decision tree that people can apply themselves.",
     "s": "a",
-    "answer": "The three tier questions: big bet or more than €1m; approved tools under €50k; pilot proven with reach.",
+    "answer": "The three tier questions: big bet or more than €500k; approved tools under €50k; pilot proven with reach.",
     "where": "Tab 3 · the tier questions",
     "target": {
      "tab": "support",
@@ -1790,8 +2006,8 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "What happens to initiatives that don't meet the threshold? Who owns them (the function, the TO, Digital)? How do they stay visible so we can still track their value? What do we agree stays in the function's own tracking?",
     "s": "p",
-    "answer": "Personal use (one user, own workspace, no external data or system links, light tokens) stays outside the process. Self-serve (< €50k): the function owns it, one registry line, a quarterly value pulse. Open: exact consumption cutoff for local tracking.",
-    "where": "Tab 3 · self-serve one-pager",
+    "answer": "Personal use (one user, own workspace, no external data or system links, light tokens) stays outside the process. Self-service (< €50k): the function owns it, one registry line, a quarterly value pulse. Open: exact consumption cutoff for local tracking.",
+    "where": "Tab 3 · self-service one-pager",
     "target": {
      "tab": "support",
      "screen": "sheet",
@@ -1802,8 +2018,8 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "How do we handle edge cases like AI modules added to SaaS tools we already have (for example Workday), Copilot agents, and the flow of ideas and pilots from the MS.AI factory?",
     "s": "p",
-    "answer": "Personal Copilot agents stay outside; shared Copilot agents and approved SaaS AI features under €50k go to self-serve. New or bought SaaS tools above €50k enter at G1 under Mode 3 (Enable me), with a Design Authority fit check and ORAI review. Open: the MS.AI factory flow.",
-    "where": "Tab 1 · self-serve",
+    "answer": "Personal Copilot agents stay outside; shared Copilot agents and approved SaaS AI features under €50k go to self-service. New or bought SaaS tools above €50k enter at G1 under Mode 3 (Enable me), with a Design Authority fit check and OR.AI review. Open: the MS.AI factory flow.",
+    "where": "Tab 1 · self-service",
     "target": {
      "tab": "overview",
      "anchor": "what",
@@ -1818,7 +2034,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "The big bets set the enterprise-level priorities. For AI initiatives outside the big bets, how do we decide which ones get enterprise priority and support, and which stay with the functions?",
     "s": "a",
-    "answer": "G3 prioritisation formula: 30% value, 20% strategic fit, 20% reach and reuse, 20% feasibility, risk and effort (10%) scored inversely. Below cut-off and self-serve stay with the functions.",
+    "answer": "G3 prioritisation formula: 30% value, 20% strategic fit, 20% reach and reuse, 20% feasibility, risk and effort (10%) scored inversely. Below cut-off and self-service stay with the functions.",
     "where": "Tab 3 · TO one-pager (G3)",
     "target": {
      "tab": "support",
@@ -1847,7 +2063,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Once a use case is validated, who owns it: the business sponsor, the use case owner, the delivery lead (Digital, Artefact, a partner)? How does this connect to the bet sponsor and owner model we are working on?",
     "s": "a",
-    "answer": "Sponsor is fixed by tier: C-level bet sponsor for T1 (carries business case, funding and quarterly review), business owner for T2, T3 and self-serve. AI catalyst owns framing and hands over at G4 to the Product owner (BO/PO) through Run (the user owns self-serve); delivery lead follows the G4 mode.",
+    "answer": "Sponsor is fixed by tier: C-level bet sponsor for T1 (carries business case, funding and quarterly review), business owner for T2, T3 and self-service. AI catalyst owns framing and hands over at G4 to the Product owner (BO/PO) through Run (the user owns self-service); delivery lead follows the G4 mode.",
     "where": "Tab 1 · Build (step 1)",
     "target": {
      "tab": "overview",
@@ -1858,7 +2074,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Which forums steer delivery, and how often (stream steercos, AmplifAI steerco)? What does each one decide, and what gets escalated?",
     "s": "a",
-    "answer": "Each support function validates its part ahead of the Portfolio board, which then decides feasibility (G2), priority (G3) and mode (G4), at distinct passes. T1 also needs SteerCo, plus the cross stream meeting (optional) for bets across several streams. Escalation goes from stream to Portfolio board to SteerCo.",
+    "answer": "Each support function validates its part ahead of the Portfolio board, which then decides feasibility (G2), priority (G3) and mode (G4), at distinct passes. T1 also needs SteerCo, plus the cross-stream meeting (optional) for bets across several streams. Escalation goes from stream to Portfolio board to SteerCo.",
     "where": "Tab 5 · committees",
     "target": {
      "tab": "tocockpit",
@@ -1880,7 +2096,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "How is Butterfly leveraged?",
     "s": "a",
-    "answer": "Right after G1, each use case is allocated to a Butterfly stream (stream allocation assessment), then goes through the existing Butterfly committees: Portfolio board, SteerCo for T1. AmplifAI adds only one optional meeting: the cross stream meeting.",
+    "answer": "Right after G1, each use case is allocated to a Butterfly stream (stream allocation assessment), then goes through the existing Butterfly committees: Portfolio board, SteerCo for T1. AmplifAI adds only one optional meeting: the cross-stream meeting.",
     "where": "Tab 1 · stream allocation",
     "target": {
      "tab": "overview",
@@ -1891,7 +2107,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "How are validated use cases funded and staffed? Who decides when they compete for the same Digital or data capacity?",
     "s": "a",
-    "answer": "T1 big bets are funded centrally; T2 (tranches), T3 (sprint envelope) and self-serve sit in function or envelope budgets, and the function P&L funds all run costs (tokens included). Data & AI composes the squad at G4; the Portfolio board arbitrates capacity.",
+    "answer": "T1 big bets are funded centrally; T2 (tranches), T3 (sprint envelope) and self-service sit in function or envelope budgets, and the function P&L funds all run costs (tokens included). Data & AI composes the squad at G4; the Portfolio board arbitrates capacity.",
     "where": "Tab 3 · Data & AI one-pager (G4)",
     "target": {
      "tab": "support",
@@ -1942,7 +2158,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Is the sandbox live for experimentation? What is already available, for whom, and under what guardrails?",
     "s": "p",
-    "answer": "Three levels: approved tools (Copilot, OpellaGPT; AI for All basics), builder sandbox (time-boxed workspaces on synthetic data; sandbox passport) and ODP via the AI Portfolio Board. Five guardrails apply at every level (ORAI check, no prod connections, no external sharing, cost caps, registry entry). Open: whether Level 2 sandbox is live today.",
+    "answer": "Three levels: approved tools (Copilot, OpellaGPT; AI for All basics), builder sandbox (time-boxed workspaces on synthetic data; sandbox passport) and ODP via the AI Portfolio Board. Five guardrails apply at every level (OR.AI check, no prod connections, no external sharing, cost caps, registry entry). Open: whether Level 2 sandbox is live today.",
     "where": "Tab 1 · sandbox guardrails",
     "target": {
      "tab": "overview",
@@ -1953,7 +2169,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "How do we communicate and train people on it?",
     "s": "a",
-    "answer": "Communication is run by the Change & adoption lead, Regional relays, Internal comm. and AI Catalysts (ExCo cascade, kick-offs, launch kits, Agent Days, Cafés IA, Demo Days). Training uses AI Academy tracks (AI for All basics, function tracks, mandatory e-learning, quiz and sandbox passport for builders), co-building and office hours.",
+    "answer": "Communication is run by the Adoption lead, Regional relays, Internal comm. and AI Catalysts (ExCo cascade, kick-offs, launch kits, Agent Days, Cafés IA, Demo Days). Training uses AI Academy tracks (AI for All basics, function tracks, mandatory e-learning, quiz and sandbox passport for builders), co-building and office hours.",
     "where": "Tab 1 · adoption & training",
     "target": {
      "tab": "overview",
@@ -1992,7 +2208,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "At what point does an experiment need a business case and go into the AmplifAI process?",
     "s": "a",
-    "answer": "Above self-serve (approved tools, under €50k): T3 needs a one-page canvas; a proven pilot with reach goes to T2.",
+    "answer": "Above self-service (approved tools, under €50k): T3 needs a one-page canvas; a proven pilot with reach goes to T2.",
     "where": "Tab 3 · the tier questions",
     "target": {
      "tab": "support",
@@ -2008,7 +2224,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "How do we make sure we don't focus only on big bets, and leave room for smaller initiatives that bring value quickly?",
     "s": "a",
-    "answer": "T3 fast lane and self-serve, with 25% of hub capacity kept for the fast lane.",
+    "answer": "T3 fast lane and self-service, with 25% of hub capacity kept for the fast lane.",
     "where": "Tab 1 · what it is",
     "target": {
      "tab": "overview",
@@ -2018,7 +2234,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Can we have a light, fast lane for small and medium initiatives that still tracks value, without the full big bet process?",
     "s": "a",
-    "answer": "T3: one-page canvas, 6 to 8 week MVP, the Portfolio board as the only forum (G3, G4), value checked at G5.",
+    "answer": "T3: one-page canvas, 6 to 8 week POC, the Portfolio board as the only forum (G3, G4), value checked at G5.",
     "where": "Tab 3 · T3 one-pagers",
     "target": {
      "tab": "support",
@@ -2035,7 +2251,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "How do we share what has been built in the sandbox so others can use it?",
     "s": "p",
-    "answer": "Any build shared beyond one person declares at G1 and logs in the AI registry (checked at intake, 20% reuse weight at G3); FDEs feed reusable components back to the hub, and Demo Days showcase wins. To scale across teams, self-serve returns to Framing for T2 assessment. Open: direct user catalog search.",
+    "answer": "Any build shared beyond one person declares at G1 and logs in the AI registry (checked at intake, 20% reuse weight at G3); FDEs feed reusable components back to the hub, and Demo Days showcase wins. To scale across teams, self-service returns to Framing for T2 assessment. Open: direct user catalog search.",
     "where": "Tab 1 · Pre-scale (to T2)",
     "target": {
      "tab": "overview",
@@ -2046,7 +2262,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "How do we set up and maintain a registry of approved AI solutions and use cases, so we don't assess or build the same thing twice?",
     "s": "p",
-    "answer": "Self-serve and sandbox builds each log a registry line, reuse weighs 20% at G3 and the Charter agent scans for duplicates at G1. Data & AI's AI governance role and the TO Risk triage / AI governance lead maintain it. Open: whether all employees can search it directly.",
+    "answer": "Self-service and sandbox builds each log a registry line, reuse weighs 20% at G3 and the Charter agent scans for duplicates at G1. Data & AI's AI governance role and the TO Risk triage / AI governance lead maintain it. Open: whether all employees can search it directly.",
     "where": "Tab 3 · TO one-pager (G3)",
     "target": {
      "tab": "support",
@@ -2072,8 +2288,8 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "How do we keep monitoring risk and compliance after go-live, not only at the first gate?",
     "s": "a",
-    "answer": "LEX (ORAI) reviews again at G5 and monitors after go-live at G6.",
-    "where": "Tab 3 · LEX (ORAI)",
+    "answer": "LEX (OR.AI) reviews again at G5 and monitors after go-live at G6.",
+    "where": "Tab 3 · LEX (OR.AI)",
     "target": {
      "tab": "support",
      "screen": "sheet",
@@ -2086,34 +2302,34 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
 ];
 
 export const COCKPIT_GATES: GateDef[] = [
-      { id: "G1", name: "Need validated", phase: "Framing", type: "Agent", human: false,
-        decision: "First triage of the need, made by an agent. Nobody validates except the TO. The real triage comes after G2.",
-        approver: "Agent. The TO confirms the routing.", forum: "None", sla: "Instant",
+      { id: "G1", name: "Need", phase: "Framing", type: "Agent", human: false,
+        decision: "Automatic gate: first triage of the need, made by an agent. The TO is informed in the cockpit. The real triage comes after G2.",
+        approver: "Agent (automatic). The TO is informed in the cockpit.", forum: "None", sla: "Instant",
         criteria: [["Value", "Value case from the charter"], ["Risk", "Risk self-assessment sets the OR.AI tier: low, medium or high"], ["Charter", "One form, answered in 5 working days"]],
-        who: [["TO", "Confirms the routing"], ["Requester", "Fills the charter"], ["Others", "Not involved"]] },
+        who: [["TO", "Informed of the routing"], ["Requester", "Fills the charter"], ["Others", "Not involved"]] },
       { id: "G2", name: "Feasibility", phase: "Framing", type: "Human", human: true,
         decision: "Business case and technical feasibility validated. The tier is confirmed.",
-        approver: "Transformation Office, with stream leads, Finance BP, Design Authority and ORAI", forum: "T1: stream meeting. T2 and T3: AI Portfolio Board. Design Authority for tech readiness", sla: "T3: 10 days. T1 and T2: monthly or biweekly cycle",
-        criteria: [["Value", "Baseline validated by Finance; benefits broken down by driver"], ["Complexity", "Data and tech readiness, architecture dependencies"], ["Risk", "ORAI triage: tier confirmed, pre-build conditions"], ["Adoption", "Impact scan: affected jobs, users, skills; process redesign yes or no"]],
-        who: [["TO", "Validates"], ["Value officer", "Builds the baseline"], ["P&C counterpart", "Runs the impact assessment"], ["Data & AI", "Validates readiness"], ["LEX (ORAI)", "Validates risk and conditions"]] },
+        approver: "Transformation Office, with stream leads, Finance BP, Design Authority and OR.AI", forum: "Portfolio board, after each support function has validated its part", sla: "T3: 10 days. T1 and T2: monthly or biweekly cycle",
+        criteria: [["Value", "Baseline validated by Finance; benefits broken down by driver"], ["Complexity", "Data and tech readiness, architecture dependencies"], ["Risk", "OR.AI triage: tier confirmed, pre-build conditions"], ["Adoption", "Impact scan: affected jobs, users, skills; process redesign yes or no"]],
+        who: [["TO", "Validates"], ["Value officer", "Builds the baseline"], ["P&C counterpart", "Runs the impact assessment"], ["Data & AI", "Validates readiness"], ["LEX (OR.AI)", "Validates risk and conditions"]] },
       { id: "G3", name: "Priority", phase: "Framing", type: "Human", human: true,
         decision: "Is it a priority across functions? Place it in the enterprise backlog.",
         approver: "Transformation Office, with the TO lead and business sponsors", forum: "AI Portfolio Board. T1: SteerCo", sla: "Fortnightly",
         criteria: [["Value", "Value pool check: 30% value, 20% strategic fit, 20% reach and reuse"], ["Complexity", "Hub capacity in the quarterly plan: 60% big bets, 25% fast lane, 15% enablement"], ["Risk", "Scored inversely, 10% weight"], ["Adoption", "Capacity commitment from the function's business owner"]],
         who: [["TO", "Validates"], ["Value officer", "Consulted on the value score"], ["Data & AI", "Consulted on capacity"]] },
-      { id: "G4", name: "Mode and budget: GO BUILD", phase: "Framing", type: "Human", human: true,
-        decision: "Mode selected (1, 2 or 3), make-or-buy decided, budget released to start the MVP.",
+      { id: "G4", name: "Mode", phase: "Framing", type: "Human", human: true,
+        decision: "Mode selected (1, 2 or 3), make-or-buy decided, budget released to start the POC.",
         approver: "Data & AI: architecture, tech sizing, delivery squad and sourcing", forum: "Design Authority, weekly, plus the tier approver", sla: "Design Authority: 5 days",
         criteria: [["Value", "Funding follows the lane: full business case, tranches or sprint envelope"], ["Complexity", "Mode locked; squad composed"], ["Risk", "Platform fit, security and privacy guardrails locked"], ["Adoption", "Change impact mapped"]],
-        who: [["Data & AI", "Validates"], ["TO", "Informed"], ["Value officer", "Consulted on funding"], ["LEX (ORAI)", "Consulted on guardrails"]] },
-      { id: "G5", name: "Scale validation", phase: "Pre-scale", type: "Human", human: true,
-        decision: "Go or no-go on the MVP results: roll out to broader markets and 500+ users.",
-        approver: "Transformation Office. T1: SteerCo. T2: Program Sponsors (CDO and CFO)", forum: "T1: stream meeting, then SteerCo. T2: AI Portfolio Board, Program Sponsors approve. T3: AI Portfolio Board", sla: "End of the MVP; monthly for T1, biweekly for T2 and T3",
-        criteria: [["Value", "Pilot KPIs against the baseline; revised value range"], ["Complexity", "Build costs reconciled, scale architecture signed off, run owner named"], ["Risk", "Secondary ORAI review: clear, with conditions, or blocked"], ["Adoption", "Revised impact assessment, adoption plan, HR workforce impact"]],
-        who: [["TO", "Validates"], ["Value officer", "Validates pilot KPIs"], ["P&C counterpart", "Validates workforce impact"], ["Data & AI", "Provides cost and architecture"], ["LEX (ORAI)", "Validates risk"]] },
-      { id: "G6", name: "Maintain and run", phase: "Run", type: "Human", human: true,
+        who: [["Data & AI", "Validates"], ["TO", "Informed"], ["Value officer", "Consulted on funding"], ["LEX (OR.AI)", "Consulted on guardrails"]] },
+      { id: "G5", name: "Scale", phase: "Pre-scale", type: "Human", human: true,
+        decision: "Go or no-go on the POC results: roll out to broader markets and 500+ users.",
+        approver: "Transformation Office. T1: SteerCo. T2: Program Sponsors (CDO and CFO)", forum: "Design Authority sign-off first. T1: stream meeting, then SteerCo. T2: stream meeting, then AI Portfolio Board, Program Sponsors approve. T3: AI Portfolio Board", sla: "End of the POC; monthly for T1, biweekly for T2 and T3",
+        criteria: [["Value", "Pilot KPIs against the baseline; revised value range"], ["Complexity", "Build costs reconciled, scale architecture signed off, run owner named"], ["Risk", "Secondary OR.AI review: clear, with conditions, or blocked"], ["Adoption", "Revised impact assessment, adoption plan, HR workforce impact"]],
+        who: [["TO", "Validates"], ["Value officer", "Validates pilot KPIs"], ["P&C counterpart", "Validates workforce impact"], ["Data & AI", "Provides cost and architecture for the Design Authority sign-off"], ["LEX (OR.AI)", "Validates risk"]] },
+      { id: "G6", name: "Maintain", phase: "Run", type: "Human", human: true,
         decision: "Continue, scale, re-scope or stop (retirement or pivot).",
-        approver: "Transformation Office, with the Value officer and the business owner", forum: "T1: stream meeting (quarterly value) and SteerCo. T2 and T3: AI Portfolio Board", sla: "Quarterly value review; 6 and 12 months",
+        approver: "Transformation Office, with the Value officer and the business owner", forum: "T1: stream meeting (quarterly value) and SteerCo. T2: stream meeting (quarterly value) and AI Portfolio Board. T3: AI Portfolio Board", sla: "Quarterly value review; 6 and 12 months",
         criteria: [["Value", "Realised value against the baseline in the value ledger"], ["Complexity", "Token and infrastructure cost, model drift, bugs"], ["Risk", "Post-live compliance monitoring, tier-change checks"], ["Adoption", "Active use against target; if it lags: one relaunch sprint, then retire"]],
-        who: [["TO", "Validates"], ["Value officer", "Validates realised value"], ["Data & AI", "Runs and maintains"], ["LEX (ORAI)", "Monitors compliance"], ["P&C counterpart", "Consulted on the people side"]] }
+        who: [["TO", "Validates"], ["Value officer", "Validates realised value"], ["Data & AI", "Runs and maintains"], ["LEX (OR.AI)", "Monitors compliance"], ["P&C counterpart", "Consulted on the people side"]] }
     ];

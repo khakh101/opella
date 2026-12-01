@@ -35,7 +35,7 @@ const ChipList: React.FC<{ chips: Chip[] }> = ({ chips }) => (
   </div>
 );
 
-// One pager shown after step 4: what happens next (Build MVP) for the chosen mode.
+// One pager shown after step 4: what happens next (Build POC) for the chosen mode.
 // Content comes from the Build view of the Miro board (src/lib/miroBuild.ts).
 export const NextStepOnePager: React.FC<NextStepOnePagerProps> = ({
   mode,
@@ -66,9 +66,9 @@ export const NextStepOnePager: React.FC<NextStepOnePagerProps> = ({
               After step 4 · GO BUILD
             </div>
             <h2 className="mt-1 flex items-center gap-2 text-2xl font-black text-opella-forest">
-              <span aria-hidden="true">🚀</span> Next step: Build (MVP)
+              <span aria-hidden="true">🚀</span> Next step: Build (POC)
             </h2>
-            <p className="mt-1 text-sm text-gray-600">Build and test the MVP in the selected delivery mode</p>
+            <p className="mt-1 text-sm text-gray-600">Build and test the POC in the selected delivery mode</p>
           </div>
           <div role="tablist" aria-label="Delivery mode" className="flex flex-wrap gap-2">
             {MODE_TABS.map((t) => {
@@ -213,7 +213,7 @@ export const NextStepOnePager: React.FC<NextStepOnePagerProps> = ({
             <Rocket className="h-4 w-4 text-opella-forest" aria-hidden="true" />
             <span className="font-bold text-gray-900">Then: {prescale.name}</span>
             <span>{prescale.oneLiner}</span>
-            <span className="rounded bg-pink-500 px-2 py-0.5 text-[11px] font-black text-white">G5 · Scale validation</span>
+            <span className="rounded bg-pink-500 px-2 py-0.5 text-[11px] font-black text-white">G5 · Scale</span>
           </div>
         )}
       </div>

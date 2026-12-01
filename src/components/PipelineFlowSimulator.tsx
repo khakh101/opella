@@ -650,7 +650,7 @@ export const PipelineFlowSimulator: React.FC = () => {
         severity: (streamMeetingIsSevere ? "SEVERE" : streamMeetingIsBottleneck ? "BOTTLENECK" : "NONE") as "NONE" | "BOTTLENECK" | "SEVERE",
       },
       {
-        name: "AmplifAI cross stream meeting",
+        name: "AmplifAI cross-stream meeting",
         interval: crossStreamIntervalWeeks === 1 ? "Weekly (1 wk)" : crossStreamIntervalWeeks === 2 ? "Fortnightly (2 wks)" : "Monthly (4 wks)",
         intervalWeeks: crossStreamIntervalWeeks,
         slotCapacity: assumptions.crossStreamMeetingCapacity,
@@ -2566,7 +2566,7 @@ export const PipelineFlowSimulator: React.FC = () => {
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 mt-1">
-                The lower the tier, the lighter the forums — from four for T1 down to none for self-serve.
+                The lower the tier, the lighter the forums — from four for T1 down to none for self-service.
               </p>
             </div>
             <div className="flex items-center gap-3 text-[10px] text-slate-400 font-medium">
@@ -2691,7 +2691,7 @@ export const PipelineFlowSimulator: React.FC = () => {
               </div>
             </div>
 
-            {/* Column 4: AmplifAI cross stream meeting */}
+            {/* Column 4: AmplifAI cross-stream meeting */}
             <div className="rounded-xl bg-slate-800/80 border border-slate-700 p-3.5 space-y-2.5 flex flex-col justify-between">
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
@@ -2728,7 +2728,7 @@ export const PipelineFlowSimulator: React.FC = () => {
             </div>
           </div>
 
-          {/* Bottom Banner: Self-serve */}
+          {/* Bottom Banner: Self-service */}
           <div className="p-3 rounded-xl bg-slate-900/90 border border-slate-700/80 text-[11px] text-slate-300 flex flex-col sm:flex-row sm:items-center gap-2.5">
             <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 font-bold font-mono text-[9px] shrink-0 w-fit">
               SELF-SERVE · NO MEETING
@@ -3047,7 +3047,7 @@ export const PipelineFlowSimulator: React.FC = () => {
                 </td>
               </tr>
 
-              {/* 4. AmplifAI cross stream meeting */}
+              {/* 4. AmplifAI cross-stream meeting */}
               <tr
                 className={`${
                   flowCalculations.crossStreamMeeting.isSevere
@@ -3062,7 +3062,7 @@ export const PipelineFlowSimulator: React.FC = () => {
                     <span className="w-2.5 h-2.5 rounded-full bg-fuchsia-600 shrink-0" />
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span>AmplifAI cross stream meeting</span>
+                        <span>AmplifAI cross-stream meeting</span>
                         <span className="text-[9px] bg-fuchsia-100 text-fuchsia-800 font-bold px-1.5 py-0.2 rounded font-mono">
                           NEW
                         </span>

@@ -116,13 +116,13 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
     targetUserCount: 120,
     mappedBigBet: undefined,
 
-    // The 4 Questions (Slide 35)
+    // The 4 Questions
     q1_bigBetOrOver1m: false,
     q2_approvedToolsUnder50k: false,
     q3_provenPilotOrReach: false,
     q4_newHypothesis: true,
 
-    // ORAI Risk Screening (5 questions)
+    // OR.AI Risk Screening (5 questions)
     risk_personalHealthData: false,
     risk_autonomousDecisions: false,
     risk_coreProdWriteBack: false,
@@ -227,7 +227,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
     kpi3: "Active pilot user weekly adoption > 75%",
     baselineMetrics: "Currently takes 7 days with 4 manual touchpoints",
     sprintDurationWeeks: 8,
-    killOrScaleDate: "2027-01-25 (End of 8-week MVP sprint)",
+    killOrScaleDate: "2027-01-25 (End of 8-week POC sprint)",
     budgetEnvelope: 110000,
     deliveryMode: "Enable me",
     assignedBuilderOrCatalyst: "Thomas Brun (Certified AI Builder)",
@@ -262,7 +262,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
   const [selectedRoleName, setSelectedRoleName] = useState<string>("Forward Deployed Engineer (FDE)");
   const [customRoleName, setCustomRoleName] = useState<string>("");
   const [profileFte, setProfileFte] = useState<number>(1.0);
-  const [profileDuration, setProfileDuration] = useState<string>("8 weeks (MVP Build)");
+  const [profileDuration, setProfileDuration] = useState<string>("8 weeks (POC Build)");
   const [customDuration, setCustomDuration] = useState<string>("");
   const [profileResponsibility, setProfileResponsibility] = useState<string>(
     "Architects and builds agent pipelines, LangChain chains, API connectors, and model prompting."
@@ -353,7 +353,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
         pillar: "dataAndAi",
         role: mem.role,
         fte: fteVal,
-        duration: "8 weeks (MVP Build)",
+        duration: "8 weeks (POC Build)",
         responsibility: mem.responsibility,
         profileType: mem.profileType || "Tech",
       });
@@ -978,7 +978,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
             [1, "1. Preliminary project charter"],
             [2, "2. Agent triage (G1)"],
             [3, "3. Business case (G2, G3)"],
-            [4, "4. Mode selection (G4)"],
+            [4, "4. Mode (G4)"],
           ] as [1 | 2 | 3 | 4, string][]).map(([s, label]) => {
             const automated = s === 2;
             const isCurrent = s === step;
@@ -1187,7 +1187,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                   4. 4 Questions {item4Collected ? "✓" : "●"}
                 </div>
                 <div className={`px-2 py-1 rounded-lg border text-center font-semibold truncate ${item5Collected ? "bg-emerald-50 text-emerald-800 border-[#5B7A64]" : "bg-[#F7F5EF] text-gray-500 border-[#5B7A64]"}`}>
-                  5. ORAI Screening {item5Collected ? "✓" : "●"}
+                  5. OR.AI Screening {item5Collected ? "✓" : "●"}
                 </div>
               </div>
             </div>
@@ -1429,7 +1429,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                       <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#E4EFE7] text-emerald-800 border border-[#5B7A64]">
                         Transformation Office Lead
                       </span>
-                      <span className="text-[10px] text-gray-600">Slide 35 Triage</span>
+                      <span className="text-[10px] text-gray-600">Triage</span>
                     </div>
                     <h4 className="font-bold text-gray-900 text-base">
                       4. Opella 4-Questions Assessment *
@@ -1454,7 +1454,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
                           <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white font-mono">Q1</span>
-                          <span className="font-bold text-gray-900">AmplifAI big bet, Butterfly platform change, or &gt;€1M?</span>
+                          <span className="font-bold text-gray-900">AmplifAI big bet, Butterfly platform change, or &gt;€500k?</span>
                         </div>
                         <p className="text-[11px] text-gray-600 ml-6">
                           If YES: Routes immediately to <strong>T1 · Transform</strong> (Full Business Case, Portfolio board then SteerCo).
@@ -1550,7 +1550,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
                           <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-600 text-white font-mono">Q3</span>
-                          <span className="font-bold text-gray-900">Proven pilot, enterprise reach (500+ users), or €200k–€1m?</span>
+                          <span className="font-bold text-gray-900">Proven pilot, enterprise reach (500+ users), or €200k–€500k?</span>
                         </div>
                         <p className="text-[11px] text-gray-600 ml-6">
                           If YES: Routes to <strong>T2 · Scale</strong> (Light business case, Portfolio board).
@@ -1613,7 +1613,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                           <span className="font-bold text-gray-900">Otherwise: New idea or build with a value hypothesis to test?</span>
                         </div>
                         <p className="text-[11px] text-gray-600 ml-6">
-                          Routes to <strong>T3 · Fast Lane</strong> (1-page canvas, 10-day decision SLA, 6–8 week MVP sprint).
+                          Routes to <strong>T3 · Fast Lane</strong> (1-page canvas, 10-day decision SLA, 6–8 week POC sprint).
                         </p>
                       </div>
                       <span className="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-500/70">
@@ -1648,7 +1648,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                 </label>
               </div>
 
-              {/* CARD 5: ORAI RESPONSIBLE AI SCREENING */}
+              {/* CARD 5: OR.AI RESPONSIBLE AI SCREENING */}
               <div
                 className={`rounded-xl p-5 transition-all border ${
                   item5Collected
@@ -1665,7 +1665,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                       <span className="text-[10px] text-gray-600">EU AI Act & Compliance Screening</span>
                     </div>
                     <h4 className="font-bold text-gray-900 text-base">
-                      5. ORAI Responsible AI Self-Screening *
+                      5. OR.AI Responsible AI Self-Screening *
                     </h4>
                   </div>
                   {item5Collected ? (
@@ -1761,7 +1761,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                 <div className="p-3 rounded-lg bg-white border border-[#9FC3AC] flex items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2">
                     <Shield className="w-4 h-4 text-emerald-600" />
-                    <span className="text-gray-600">Calculated ORAI Risk Classification:</span>
+                    <span className="text-gray-600">Calculated OR.AI Risk Classification:</span>
                     <span
                       className={`font-bold px-2.5 py-0.5 rounded-full text-[11px] ${
                         decision.riskTier === "High"
@@ -1787,7 +1787,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                     onChange={(e) => setOraiConfirmed(e.target.checked)}
                     className="rounded text-emerald-600 focus:ring-emerald-600 h-4 w-4 bg-[#E4EFE7] border-[#9FC3AC]"
                   />
-                  <span>Confirm: I certify that this initial ORAI Responsible AI screening has been reviewed</span>
+                  <span>Confirm: I certify that this initial OR.AI Responsible AI screening has been reviewed</span>
                 </label>
               </div>
 
@@ -1923,7 +1923,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
             {agentLogIndex >= 2 && (
               <div className="flex items-center gap-2">
                 <Check className="w-3.5 h-3.5 text-emerald-400" />
-                <span>[3/4] Evaluating ORAI risk parameters... Result: {decision.riskTier} Risk Tier.</span>
+                <span>[3/4] Evaluating OR.AI risk parameters... Result: {decision.riskTier} Risk Tier.</span>
               </div>
             )}
             {agentLogIndex >= 3 && (
@@ -2029,7 +2029,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                     </div>
                     <div className="text-[10px] text-white/70">Need Validation</div>
                     <div className="text-[11px] font-bold text-emerald-300 pt-0.5 border-t border-white/10">
-                      Agent, then TO
+                      Agent, TO informed
                     </div>
                     <div className="text-[9px] text-white/60">No meeting</div>
                   </div>
@@ -2075,7 +2075,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                       <span className="font-bold text-white text-[11px]">Gate G5</span>
                       <span className="text-[9px] bg-purple-500/20 text-purple-300 px-1 py-0.2 rounded font-mono font-semibold">Pre-Scale</span>
                     </div>
-                    <div className="text-[10px] text-white/70">MVP Scale Gate</div>
+                    <div className="text-[10px] text-white/70">POC Scale Gate</div>
                     <div className="text-[11px] font-bold text-purple-300 pt-0.5 border-t border-white/10">
                       Transformation Office
                     </div>
@@ -2143,7 +2143,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                         </div>
                         <div className="text-emerald-300 text-[11px] font-semibold">Butterfly committee</div>
                         <p className="text-white/70 text-[11px] leading-snug">
-                          Validates the T1 use case after the Portfolio board. A bet across several streams can also go to the AmplifAI cross stream meeting (optional, the only new meeting).
+                          Validates the T1 use case after the Portfolio board. A bet across several streams can also go to the AmplifAI cross-stream meeting (optional, the only new meeting).
                         </p>
                       </div>
                     </>
@@ -2355,7 +2355,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                           <span className="text-[9px] bg-sky-400/20 text-sky-300 px-1.5 py-0.5 rounded">Certified Builder</span>
                         </div>
                         <p className="text-white/70 text-[11px]">
-                          Clear backlog for rapid MVP development and testing by internal builders or SaaS provider.
+                          Clear backlog for rapid POC development and testing by internal builders or SaaS provider.
                         </p>
                       </div>
 
@@ -2543,7 +2543,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                 </span>
                 <div>
                   <div className="text-[11px] font-mono uppercase tracking-wider text-emerald-700 font-bold">
-                    Need validated by the agent and the Transformation Office
+                    Need: automatic gate, agent triage, the Transformation Office is informed
                   </div>
                   <h3 className="text-xl font-black text-gray-900 mt-0.5">
                     Your use case passed G1. Here is what comes next:
@@ -2597,7 +2597,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                 </div>
                 <p className="text-[11px] text-gray-800 leading-relaxed">
                   {decision.tier === "Self-Serve"
-                    ? "Self-serve: no meeting. Your registry line is enough; guardrails and the cost cap apply."
+                    ? "Self-service: no meeting. Your registry line is enough; guardrails and the cost cap apply."
                     : `G2, G3 and G4: the ${BOARD(decision.tier as "T1")}, after each support function has validated its part${decision.tier === "T1" ? ", then SteerCo for G3" : ""}.`}
                 </p>
                 <ButterflySticker className="mt-2" title="From Butterfly">The committees are the same as in Butterfly.</ButterflySticker>
@@ -2615,19 +2615,19 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
               </div>
               {decision.tier === "T1" ? (
                 <p className="text-xs text-gray-800 leading-relaxed">
-                  Per Slide 37 and Tab 1, a Tier 1 initiative requires the <strong>Full Business Case (Butterfly Depth)</strong> structured into 6 mandatory sections: Recurring items, SI non-staff, Resource people costs, BI non-staff, Project plan & KPIs, and Executive dashboard sign-offs. Complete and verify each section below:
+                  Per Tab 1, a Tier 1 initiative requires the <strong>Full Business Case (Butterfly Depth)</strong> structured into 6 mandatory sections: Recurring items, SI non-staff, Resource people costs, BI non-staff, Project plan & KPIs, and Executive dashboard sign-offs. Complete and verify each section below:
                 </p>
               ) : decision.tier === "T2" ? (
                 <p className="text-xs text-gray-800 leading-relaxed">
-                  Per Slide 38 and Tab 1, a Tier 2 initiative requires the <strong>Light Business Case (1–2 Pages)</strong> covering problem statement, directional value, build mode, builder sizing, token consumption, and existing data fit.
+                  Per Tab 1, a Tier 2 initiative requires the <strong>Light Business Case (1–2 Pages)</strong> covering problem statement, directional value, build mode, builder sizing, token consumption, and existing data fit.
                 </p>
               ) : decision.tier === "T3" ? (
                 <p className="text-xs text-gray-800 leading-relaxed">
-                  Per Slide 39 and Tab 1, a Tier 3 initiative requires the <strong>One-Page Canvas (Fast Lane)</strong> with a value hypothesis, 3 measurable KPIs + baseline, 6–8 week sprint commitment, and a clear kill/scale date.
+                  Per Tab 1, a Tier 3 initiative requires the <strong>One-Page Canvas (Fast Lane)</strong> with a value hypothesis, 3 measurable KPIs + baseline, 6–8 week sprint commitment, and a clear kill/scale date.
                 </p>
               ) : (
                 <p className="text-xs text-gray-800 leading-relaxed">
-                  Per Slide 40 and Tab 1, Self-Service AI requires an <strong>AI Registry Line & Guardrail Certification</strong> confirming approved tools, cost caps, and data safety.
+                  Per Tab 1, Self-Service AI requires an <strong>AI Registry Line & Guardrail Certification</strong> confirming approved tools, cost caps, and data safety.
                 </p>
               )}
             </div>
@@ -2642,9 +2642,9 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                 </span>
                 <h2 className="text-xl font-bold text-opella-forest">
                   {decision.tier === "T1" && "Full Business Case & Butterfly Dossier (6 Mandatory Sections)"}
-                  {decision.tier === "T2" && "Light Business Case — 1 to 2 Pages (Slide 38)"}
-                  {decision.tier === "T3" && "One-Page Canvas — Fast Lane (Slide 39)"}
-                  {decision.tier === "Self-Serve" && "AI Registry Line & Guardrail Certification (Slide 40)"}
+                  {decision.tier === "T2" && "Light Business Case — 1 to 2 Pages"}
+                  {decision.tier === "T3" && "One-Page Canvas — Fast Lane"}
+                  {decision.tier === "Self-Serve" && "AI Registry Line & Guardrail Certification"}
                 </h2>
               </div>
               <p className="text-sm text-gray-600 mt-1">
@@ -2709,7 +2709,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
 
               <div className="p-2.5 rounded-lg bg-white border border-gray-200 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-gray-900">ORAI team (LEX)</span>
+                  <span className="font-bold text-gray-900">OR.AI team (LEX)</span>
                   <span className="text-[9px] bg-pink-100 text-pink-800 px-1.5 py-0.2 rounded font-semibold">Legal & Cyber</span>
                 </div>
                 <div className="text-[10px] text-gray-500 leading-snug">
@@ -2725,7 +2725,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
               <strong className="shrink-0">Simulation.</strong>
               <span>
                 Your tier and value are a first estimate, to be validated. <strong>G2 (feasible):</strong> each support function validates its part ahead ({G2_VALIDATORS(decision.tier as "T1")}), then the {BOARD(decision.tier as "T1")} gives the feasibility go.{" "}
-                <strong>G3 (priority):</strong> {BOARD(decision.tier as "T1")}{decision.tier === "T1" ? ", then SteerCo (monthly); AmplifAI cross stream meeting if several streams (optional)" : ""}.
+                <strong>G3 (priority):</strong> {BOARD(decision.tier as "T1")}{decision.tier === "T1" ? ", then SteerCo (monthly); AmplifAI cross-stream meeting if several streams (optional)" : ""}.
               </span>
             </div>
           )}
@@ -3166,7 +3166,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                 <div className="flex items-center justify-between -mx-5 -mt-5 mb-1 rounded-t-xl border-b-[1.5px] border-[#5B7A64] bg-[#E4EFE7] px-5 py-2.5">
                   <h4 className="font-bold text-emerald-950 flex items-center gap-2 text-sm">
                     <span className="w-5 h-5 rounded-full bg-opella-forest text-white text-xs flex items-center justify-center font-mono">6</span>
-                    6. Executive Dashboard & 4-Way Sign-Offs (Slide 37)
+                    6. Executive Dashboard & 4-Way Sign-Offs
                   </h4>
                   <span className="text-[11px] bg-emerald-200/80 text-emerald-900 font-bold px-2 py-0.5 rounded">
                     Gate G2 Sign-off
@@ -3284,7 +3284,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                     1. Problem Statement & Directional Value
                   </h4>
                   <span className="text-[11px] bg-sky-200/80 text-sky-900 font-bold px-2 py-0.5 rounded">
-                    Slide 40 · Mandatory
+                    Mandatory
                   </span>
                 </div>
                 <div>
@@ -3510,19 +3510,19 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                 </div>
               </div>
 
-              {/* Module 5: ORAI Risk Tier Screening */}
+              {/* Module 5: OR.AI Risk Tier Screening */}
               <div className="bg-white p-5 rounded-xl border-[1.5px] border-[#5B7A64] space-y-4">
                 <div className="flex items-center justify-between -mx-5 -mt-5 mb-1 rounded-t-xl border-b-[1.5px] border-[#5B7A64] bg-[#E4EFE7] px-5 py-2.5">
                   <h4 className="font-bold text-gray-900 flex items-center gap-2 text-sm">
                     <span className="w-5 h-5 rounded-full bg-opella-forest text-white text-xs flex items-center justify-center font-mono">5</span>
-                    5. ORAI Risk Tier Screening
+                    5. OR.AI Risk Tier Screening
                   </h4>
-                  <span className="text-[11px] text-gray-500 font-mono">ORAI Clearance</span>
+                  <span className="text-[11px] text-gray-500 font-mono">OR.AI Clearance</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-gray-700 mb-1">
-                      Initial ORAI Risk Tier Score
+                      Initial OR.AI Risk Tier Score
                     </label>
                     <select
                       value={t2BC.oraiScreeningConfirmation.riskTierConfirmed}
@@ -3579,7 +3579,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                     Fast-Lane 1-Page Canvas (10-Day Decision SLA)
                   </span>
                   <span className="text-xs bg-amber-200 text-amber-900 font-bold px-2 py-0.5 rounded">
-                    {t3Canvas.sprintDurationWeeks}-Week MVP Sprint
+                    {t3Canvas.sprintDurationWeeks}-Week POC Sprint
                   </span>
                 </div>
                 <label className="block text-xs font-semibold text-gray-800 mb-1">
@@ -3595,7 +3595,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-2">
-                  The Three Success KPIs & Baseline (Slide 39)
+                  The Three Success KPIs & Baseline
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
@@ -3635,7 +3635,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
             <div className="space-y-5 text-sm">
               <div className="bg-purple-50/60 p-4 rounded-xl border border-purple-200">
                 <span className="text-xs font-bold uppercase tracking-wider text-purple-900 block mb-1">
-                  Self-Service AI Registry Line (Slide 40)
+                  Self-Service AI Registry Line
                 </span>
                 <p className="text-xs text-purple-800">
                   Individual productivity assistant using approved software with automated guardrails.
@@ -3712,7 +3712,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                   Validated at the Portfolio board: Transformation Office and Data &amp; AI office
                 </span>
                 <h2 className="text-xl font-bold text-opella-forest">
-                  Sourcing & Delivery Mode Selection (Slides 10 & 46)
+                  Sourcing & Delivery Mode Selection
                 </h2>
               </div>
               <p className="text-sm text-gray-600 mt-1">
@@ -3828,7 +3828,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
               </div>
 
               <div className="mt-4 pt-3 border-t border-gray-100 text-[11px] text-gray-500">
-                <strong>Best fit:</strong> External SaaS (e.g. LEO in Procurement, Wonka) or MVPs developed autonomously by certified AI builders.
+                <strong>Best fit:</strong> External SaaS (e.g. LEO in Procurement, Wonka) or POCs developed autonomously by certified AI builders.
               </div>
             </div>
           </div>
@@ -4063,7 +4063,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                                 </div>
                                 <div className="text-xs font-bold text-purple-950">No TO Profiles Added</div>
                                 <p className="text-[11px] text-purple-800/70 max-w-[210px] leading-snug">
-                                  Select change & value leaders (AI Catalyst, Change Specialist, Value Officer, ORAI LEX).
+                                  Select change & value leaders (AI Catalyst, Change Specialist, Value Officer, OR.AI LEX).
                                 </p>
                                 <button
                                   type="button"
@@ -4444,7 +4444,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
           {/* Sourcing Summary Box */}
           <div className="bg-gray-50 p-4 rounded-xl border border-gray-200 text-xs text-gray-700 space-y-1">
             <div>
-              <strong>Operating Model Rule (Slide 10 & 76):</strong> A use case gets one tier and one delivery mode. The mode answers <em>“Who delivers?”</em> without changing the governance tier.
+              <strong>Operating Model Rule:</strong> A use case gets one tier and one delivery mode. The mode answers <em>“Who delivers?”</em> without changing the governance tier.
             </div>
             <div className="text-gray-500">
               *The delivery mode is confirmed at Gate G4 and reassessed before scaling at Gate G5.
