@@ -11,3 +11,16 @@ export const SimpleSticker: React.FC<{ className?: string; compact?: boolean; ch
     {children ?? "From Simple"}
   </span>
 );
+
+// Simple (Digital project management framework): phases and activities, as in the Digital Project Lifecycle page.
+export const SIMPLE_PHASES: Record<string, { phase: string; items: string }> = {
+  framing: { phase: "Initiation + Design", items: "1.1 to 1.6 and 2.1 to 2.5" },
+  build: { phase: "Build & Test", items: "3.1 to 3.6" },
+  prescale: { phase: "Deploy", items: "4.1 to 4.3" },
+  scale: { phase: "Deploy", items: "4.1 to 4.3" },
+  run: { phase: "Closure", items: "5.1 Hypercare" },
+};
+export const simpleText = (step: string): string => {
+  const m = SIMPLE_PHASES[step];
+  return `Simple templates reused: ${m.phase} (${m.items})`;
+};

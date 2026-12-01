@@ -1,5 +1,6 @@
 "use client";
 
+import { SimpleSticker, SIMPLE_PHASES } from "@/components/ui/SimpleSticker";
 import React from "react";
 import { MousePointerClick } from "lucide-react";
 import { PATHS, PATH_ORDER, STEPS, StepId } from "@/lib/miroLifecycle";
@@ -70,6 +71,7 @@ export const MiroOverview: React.FC<MiroOverviewProps> = ({ onOpenStep, onOpenGa
                 ))}
               </div>
             )}
+            <SimpleSticker compact className="mt-3 self-start">Simple: {SIMPLE_PHASES[s.id].phase}</SimpleSticker>
             <div className="mt-auto flex items-center gap-1 pt-4 text-[11px] font-bold text-opella-forest opacity-0 transition-opacity group-hover:opacity-100">
               <MousePointerClick className="h-3.5 w-3.5" /> Open this step
             </div>

@@ -230,7 +230,7 @@ MEETINGS = [
      "G6": {"T1": {"TO": ("P", "Value vs baseline, risks"), "DA": ("A", "Run status")},
             "T2": {"TO": ("P", "Value summary, informed only")}},
    }},
-  {"id": "cross", "name": "AmplifAI cross-stream meeting", "cadence": "Monthly (proposal, new)", "status": "New",
+  {"id": "cross", "name": "AmplifAI cross-stream meeting", "cadence": "Quarterly (proposal, new)", "status": "New",
    "tiers": "T1", "note": "Optional: only for bets spanning several streams. T2 and T3: no meeting.",
    "others": "Program Sponsors (CDO and CFO), C-level bet sponsors, Head of Transformation Program",
    "cells": {

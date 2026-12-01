@@ -1,5 +1,6 @@
 "use client";
 
+import { SimpleSticker, simpleText } from "@/components/ui/SimpleSticker";
 import { ButterflySticker } from "@/components/ui/ButterflySticker";
 import React from "react";
 import { CornerUpLeft, Lightbulb } from "lucide-react";
@@ -67,6 +68,7 @@ export const PreScaleCanvas: React.FC<PreScaleCanvasProps> = ({ example, onOpenD
       <ButterflySticker className="mb-4" title="From Butterfly">
         Change management: we reuse the Butterfly change management template, adjusted for AI.
       </ButterflySticker>
+      <SimpleSticker className="mb-4">{simpleText("prescale")}</SimpleSticker>
     <div className="relative" style={{ width: W, height: H }}>
       {/* ============================================================= */}
       {/* Band A: T3 and self-service, back to Framing */}

@@ -70,7 +70,7 @@ export const BuildCanvas: React.FC<BuildCanvasProps> = ({
               <li>The same 4 steps, in the three delivery modes</li>
               <li>The mode is chosen once, at G4: the tier no longer changes who builds</li>
               <li>No new gate until G5</li>
-              <li>Simple, the project management framework (Jira type), starts at Build, after G4: steps 2 to 4 are tracked in it</li>
+              <li>Simple, the project management framework, provides the Build & Test templates (3.1 to 3.6) for steps 2 to 4</li>
             </ul>
           </div>
           <div className="rounded-lg bg-[#E4EFE7] p-3">
@@ -197,7 +197,7 @@ export const BuildCanvas: React.FC<BuildCanvasProps> = ({
                             <WhoChip key={c.label} chip={c} />
                           ))}
                         </div>
-                        {s.n >= 2 && !isSelf && <SimpleSticker compact className="mt-2 self-start" />}
+                        {s.n >= 2 && !isSelf && <SimpleSticker compact className="mt-2 self-start">Simple: Build & Test</SimpleSticker>}
                         <button
                           onClick={() => setStep({ mode: id, n: s.n })}
                           className="mt-auto self-start pt-2 text-[10px] font-semibold text-gray-400 hover:text-gray-700"

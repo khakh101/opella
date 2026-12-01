@@ -1,5 +1,6 @@
 "use client";
 
+import { SimpleSticker, simpleText } from "@/components/ui/SimpleSticker";
 import { ButterflySticker } from "@/components/ui/ButterflySticker";
 import React, { useState } from "react";
 import { CornerUpLeft, Lightbulb } from "lucide-react";
@@ -104,6 +105,7 @@ export const RunCanvas: React.FC<RunCanvasProps> = ({ example, onOpenDetail, onB
       <ButterflySticker className="mb-4" title="From Butterfly">
         Change management: we reuse the Butterfly change management template, adjusted for AI.
       </ButterflySticker>
+      <SimpleSticker className="mb-4">{simpleText("run")}</SimpleSticker>
 
       <div className="relative" style={{ width: W, height: H }}>
         {/* Step 2 frame, in a board frame like the gates of Framing */}

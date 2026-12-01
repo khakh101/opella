@@ -74,7 +74,7 @@ export const BuildStepPanel: React.FC<BuildStepPanelProps> = ({ mode, step, exam
           </div>
 
           {step >= 2 && (mode as string) !== "self-service" && (
-            <SimpleSticker>From Simple: Simple (project management framework, Jira type) starts at Build, after G4. A Regulated use case triggers a heavier OR.AI review.</SimpleSticker>
+            <SimpleSticker>From Simple: this step reuses the Simple Build & Test templates (3.1 to 3.6). A Regulated use case triggers a heavier OR.AI review.</SimpleSticker>
           )}
 
           <div>

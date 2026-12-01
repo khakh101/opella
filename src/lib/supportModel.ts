@@ -1575,7 +1575,7 @@ const MODEL = {
   {
    "id": "cross",
    "name": "AmplifAI cross-stream meeting",
-   "cadence": "Monthly (proposal, new)",
+   "cadence": "Quarterly (proposal, new)",
    "status": "New",
    "tiers": "T1",
    "note": "Optional: only for bets spanning several streams. T2 and T3: no meeting.",
@@ -1986,7 +1986,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Do we have one entry point for the business, so people don't have to work out whether to go to AmplifAI, OR.AI or their function?",
     "s": "p",
-    "answer": "One charter carries the value case and the OR.AI risk self-assessment, feeds Butterfly demand management and sits upfront before SIMPLE execution. Open: merging the SIMPLE and AmplifAI tier ladders.",
+    "answer": "Yes: one charter, filled in with an agent in the BO experience, is the single front door. It carries the value case and the OR.AI risk self-assessment, feeds Butterfly demand management, and is completed before Simple execution starts (Simple reuses the charter from Initiation). The business does not choose between AmplifAI, OR.AI and its function: the agent triage at G1 routes the idea. Three sorting layers then coexist, each with its own job: AmplifAI tiers at Framing and delivery mode at Build, the Butterfly stream for governance, and Simple for project execution. Open: how Simple's own project sorting maps to the AmplifAI tiers.",
     "where": "Tab 2 · step 1",
     "target": {
      "tab": "user"
@@ -2063,7 +2063,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Once a use case is validated, who owns it: the business sponsor, the use case owner, the delivery lead (Digital, Artefact, a partner)? How does this connect to the bet sponsor and owner model we are working on?",
     "s": "a",
-    "answer": "Sponsor is fixed by tier: C-level bet sponsor for T1 (carries business case, funding and quarterly review), business owner for T2, T3 and self-service. AI catalyst owns framing and hands over at G4 to the Product owner (BO/PO) through Run (the user owns self-service); delivery lead follows the G4 mode.",
+    "answer": "Sponsor is fixed by tier: C-level bet sponsor for T1 (carries business case, funding and quarterly review), business owner for T2, T3 and self-service. The business owner owns the framing (need, business case, acceptance criteria), supported by the AI catalyst, and stays the owner as Product owner (BO/PO) from G4 through Run (the user owns self-service); delivery lead follows the G4 mode.",
     "where": "Tab 1 · Build (step 1)",
     "target": {
      "tab": "overview",

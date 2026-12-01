@@ -1,5 +1,6 @@
 "use client";
 
+import { SimpleSticker, simpleText } from "@/components/ui/SimpleSticker";
 import React from "react";
 import { Bot, Lightbulb } from "lucide-react";
 import { ExampleCase, ExampleNoteKey, MODES, PATHS, PATH_ORDER } from "@/lib/miroLifecycle";
@@ -46,6 +47,7 @@ const AgentChip: React.FC<{ name: string; does: string }> = ({ name, does }) => 
 
 export const ScaleCanvas: React.FC<StepCanvasProps> = ({ onOpenDetail }) => (
   <div style={{ width: 1400 }}>
+    <div className="mb-3 flex justify-center"><SimpleSticker>{simpleText("scale")}</SimpleSticker></div>
     {/* One path for every tier */}
     <div className="mb-6 flex items-center justify-center gap-3 text-xs font-bold text-gray-700">
       <span className="font-black">Same path for all tiers</span>
