@@ -272,15 +272,15 @@ export const PREDETERMINED_PROFILES: PredeterminedProfile[] = [
       "Formalizes Digital Design Authority (DDA) Architecture Decision Records (ADRs) and enterprise platform fit.",
   },
   {
-    role: "Prompt Engineer / GenAI Specialist",
+    role: "Digital Product Owner (Digital PO)",
     pillar: "dataAndAi",
     pillarName: "Data & AI Hub",
-    badge: "Engineering",
+    badge: "Digital PO",
     profileType: "Tech",
     defaultFte: 0.5,
-    defaultDuration: "6 weeks (Agile Sprint)",
+    defaultDuration: "6 months (Half-Year / Scale)",
     defaultResponsibility:
-      "Refines system prompts, few-shot evaluations, safety guardrails, and model context optimizations.",
+      "Bridges business requirements with technical delivery teams, manages sprint backlog, and UI/UX reviews.",
   },
 
   // 2. Transformation Office (Change & Value)
@@ -364,15 +364,15 @@ export const PREDETERMINED_PROFILES: PredeterminedProfile[] = [
       "Full ownership of user stories, backlog priorities, acceptance criteria, and P&L value realization.",
   },
   {
-    role: "Digital Product Owner (Digital PO)",
+    role: "AI Builder",
     pillar: "businessFunction",
     pillarName: "Business Function",
-    badge: "Business PO",
+    badge: "AI Builder",
     profileType: "Business",
     defaultFte: 0.5,
-    defaultDuration: "6 months (Half-Year / Scale)",
+    defaultDuration: "6 weeks (Agile Sprint)",
     defaultResponsibility:
-      "Bridges business requirements with technical delivery teams, manages sprint backlog, and UI/UX reviews.",
+      "Builds and maintains the app or agent within the platform guardrails, writes the backlog with the PO and retests the business impact.",
   },
   {
     role: "Subject Matter Experts (SMEs)",

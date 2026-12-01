@@ -2690,7 +2690,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
               <div className="p-2.5 rounded-lg bg-white border border-gray-200 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-gray-900">Digital PO</span>
-                  <span className="text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-semibold">Digital</span>
+                  <span className="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-semibold">Data & AI</span>
                 </div>
                 <div className="text-[10px] text-gray-500 leading-snug">
                   Translates business needs into technical product architecture and orchestrates engineering backlog.
@@ -3987,7 +3987,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                                 </div>
                                 <div className="text-xs font-bold text-blue-950">No Data & AI Profiles Added</div>
                                 <p className="text-[11px] text-blue-800/70 max-w-[210px] leading-snug">
-                                  Select technical builders (FDE, Data Architect, MLOps, Prompt Engineer) specifically needed.
+                                  Select technical builders (FDE, Data Architect, MLOps, Digital PO) specifically needed.
                                 </p>
                                 <button
                                   type="button"
@@ -4139,7 +4139,7 @@ export const IntakeWizard: React.FC<IntakeWizardProps> = ({
                                 </div>
                                 <div className="text-xs font-bold text-emerald-950">No Function Profiles Added</div>
                                 <p className="text-[11px] text-emerald-800/70 max-w-[210px] leading-snug">
-                                  Select business stakeholders (BO/PO, Digital PO, SMEs, SteerCo Sponsor, P&C).
+                                  Select business stakeholders (BO/PO, AI Builder, SMEs, SteerCo Sponsor, P&C).
                                 </p>
                                 <button
                                   type="button"
