@@ -242,7 +242,7 @@ export const STEPS: StepDef[] = [
     oneLiner: "Track value and keep it worth running",
     bullets: [
       "Step 1: the app runs and everything goes well",
-      "Step 2: a problem arises (broken pipeline or new feature), assessed and reviewed at G6",
+      "Step 2 (optional): a problem arises (broken pipeline or new feature) and is assessed. G6 always happens",
       "Step 3: ensure a good adoption",
     ],
     gates: [{ id: "G6", label: "Maintain", type: "human" }],
@@ -923,7 +923,7 @@ export const DETAILS: Record<string, DetailItem> = {
     title: "Maintain",
     subtitle: "Is it still worth running?",
     gateType: "human",
-    intro: "Step 2 of the Run: a problem arises. The gate reviews the assessment and decides whether to solve the problem or remove the use case. It appears after each assessment, at the same portfolio board.",
+    intro: "G6 always happens, with or without an adjustment. The gate reviews the use case and any optional assessment from Step 2, and decides to continue or scale, re-scope, or stop. It sits at the same portfolio board.",
     sections: [
       {
         label: "Reviewed",

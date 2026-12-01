@@ -171,9 +171,6 @@ export const OverviewView: React.FC<OverviewViewProps> = ({ onGoToSupport, miroF
       <div className="border-y border-opella-border bg-[#f7f5ef]">
         <MiroBoardView initialView={miroViewForFocus(miroFocus)} initialDetail={miroFocus} />
       </div>
-      <div className="mx-auto max-w-[1160px] px-6 py-6 text-[13px] text-[#55605A]">
-        Previous version of the site: <a href="/legacy" className="font-semibold text-opella-forest underline">available on a separate legacy route</a>.
-      </div>
     </div>
   );
 };
