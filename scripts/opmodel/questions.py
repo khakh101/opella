@@ -3,11 +3,11 @@
 T1, T2, T3, T4, T5 = "Tab1.dc.html", "Tab2.dc.html", "Tab3.dc.html", "Tab4.dc.html", "Tab5.dc.html"
 CATS = [
  ("Intake: what comes into AmplifAI, and what happens to the rest", [
-  ("How do we govern incoming AI initiatives?", "a", "One charter, an agent triage at G1, then the 6 gates.", "Tab 2 · the 4 steps", T2),
+  ("How do we govern incoming AI initiatives?", "a", "One charter and an agent triage at G1, then G2 to G6. The charter is a short form pre-filled by an agent, covering the need, users, expected value, tools, three routing questions and a risk self-assessment. The agent triage (G1, automatic) checks that the charter is complete and not a duplicate, sets the OR.AI risk level and routes the idea to a tier or self-service; the Transformation Office is informed in the cockpit.", "Tab 2 · the 4 steps", T2),
   ("Do we have one entry point for the business, so people don't have to work out whether to go to AmplifAI, OR.AI or their function?", "p",
    "Yes: one charter, filled in with an agent in the BO experience, is the single front door. It carries the value case and the OR.AI risk self-assessment, feeds Butterfly demand management, and is completed before Simple execution starts (Simple reuses the charter from Initiation). The business does not choose between AmplifAI, OR.AI and its function: the agent triage at G1 routes the idea. Three sorting layers then coexist, each with its own job: AmplifAI tiers at Framing and delivery mode at Build, the Butterfly stream for governance, and Simple for project execution. Open: how Simple's own project sorting maps to the AmplifAI tiers.", "Tab 2 · step 1", T2),
   ("What sends an initiative to AmplifAI governance (size, impact, maturity, cross-functional or global reach, number of users)? We need a simple decision tree that people can apply themselves.", "a",
-   "The three tier questions: big bet or more than €500k; approved tools under €50k; pilot proven with reach.", "Tab 3 · the tier questions", T3),
+   "The three tier questions: big bet or more than €500k (T1); approved tools under €50k (self-service); pilot proven with reach (T2, €200k to €500k), otherwise T3 fast lane (€50k to €200k). The amount decides the tier.", "Tab 3 · the tier questions", T3),
   ("What happens to initiatives that don't meet the threshold? Who owns them (the function, the TO, Digital)? How do they stay visible so we can still track their value? What do we agree stays in the function's own tracking?", "p",
    "Personal use (one user, own workspace, no external data or system links, light tokens) stays outside the process. Self-service (< €50k): the function owns it, one registry line, a quarterly value pulse. Open: exact consumption cutoff for local tracking.", "Tab 3 · self-service one-pager", T3),
   ("How do we handle edge cases like AI modules added to SaaS tools we already have (for example Workday), Copilot agents, and the flow of ideas and pilots from the MS.AI factory?", "p",
@@ -23,7 +23,7 @@ CATS = [
   ("Once a use case is validated, who owns it: the business sponsor, the use case owner, the delivery lead (Digital, Artefact, a partner)? How does this connect to the bet sponsor and owner model we are working on?", "a",
    "Sponsor is fixed by tier: C-level bet sponsor for T1 (carries business case, funding and quarterly review), business owner for T2, T3 and self-service. The business owner owns the framing (need, business case, acceptance criteria), supported by the AI catalyst, and stays the owner as Product owner (BO/PO) from G4 through Run (the user owns self-service); delivery lead follows the G4 mode.", "Tab 1 · Build (step 1)", T1),
   ("Which forums steer delivery, and how often (stream steercos, AmplifAI steerco)? What does each one decide, and what gets escalated?", "a",
-   "Each support function validates its part ahead of the Portfolio board, which then decides feasibility (G2), priority (G3) and mode (G4), at distinct passes. T1 also needs SteerCo, plus the cross-stream meeting (optional) for bets across several streams. Escalation goes from stream to Portfolio board to SteerCo.", "Tab 5 · committees", T5),
+   "Each support function validates its part ahead of the Portfolio board, which then decides feasibility (G2), priority (G3) and mode (G4), at distinct passes. Cadences: Portfolio board weekly for T1 and biweekly for T2 and T3; SteerCo monthly, for T1 only; stream meetings monthly for T1 and T2 (RAG follow-up); cross-stream meeting quarterly and optional, for T1 bets across several streams. Escalation goes from stream to Portfolio board to SteerCo.", "Tab 5 · committees", T5),
   ("What are the gates after validation (design, pilot, scale, run)? What are the criteria to go ahead, pause or stop a use case?", "a",
    "G4 (mode and budget), G5 (scale) and G6 (run), each with value, complexity, risk and adoption criteria. Pause is not defined as a separate outcome.", "Tab 3 · TO one-pager (G4 to G6)", T3),
   ("How is Butterfly leveraged?", "a",
@@ -49,13 +49,13 @@ CATS = [
   ("How do we govern the requests that come up once people experiment with ODP?", "a",
    "ODP (AI Launchpad / ODP in the TO cockpit backlog, Sandbox Level 3) holds governed data products accessed via the AI Portfolio Board. Experiments enter AmplifAI at G1 with a one-page canvas if they need prod data or integration, 50+ users, hub support, > €50k or sensitive data; data requests bundle into one Data & AI backlog.", "Tab 1 · G1 entry triggers", T1),
   ("At what point does an experiment need a business case and go into the AmplifAI process?", "a",
-   "Above self-service (approved tools, under €50k): T3 needs a one-page canvas; a proven pilot with reach goes to T2.", "Tab 3 · the tier questions", T3),
+   "Above self-service (approved tools, under €50k) the business case depends on the tier: T3 (€50k to €200k) a one-page canvas; T2 (€200k to €500k, proven pilot with reach) a light business case; T1 (above €500k or a big bet) the full business case.", "Tab 3 · the tier questions", T3),
  ]),
  ("Not only big bets: quick value from smaller initiatives", [
   ("How do we make sure we don't focus only on big bets, and leave room for smaller initiatives that bring value quickly?", "a",
    "T3 fast lane and self-service, with 25% of hub capacity kept for the fast lane.", "Tab 1 · what it is", T1),
   ("Can we have a light, fast lane for small and medium initiatives that still tracks value, without the full big bet process?", "a",
-   "T3: one-page canvas, 6 to 8 week POC, the Portfolio board as the only forum (G3, G4), value checked at G5.", "Tab 3 · T3 one-pagers", T3),
+   "T3: one-page canvas, 6 to 8 week POC, the Portfolio board (biweekly) as the only committee for G2 Feasibility, G3 Priority and G4 Mode, with no stream meeting or SteerCo. At G5 the Design Authority signs off first, then the Portfolio board decides to scale or stop; value is checked at G5.", "Tab 3 · T3 one-pagers", T3),
  ]),
  ("Sharing and reuse", [
   ("How do we share what has been built in the sandbox so others can use it?", "p",

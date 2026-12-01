@@ -1977,7 +1977,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "How do we govern incoming AI initiatives?",
     "s": "a",
-    "answer": "One charter, an agent triage at G1, then the 6 gates.",
+    "answer": "One charter and an agent triage at G1, then G2 to G6. The charter is a short form pre-filled by an agent, covering the need, users, expected value, tools, three routing questions and a risk self-assessment. The agent triage (G1, automatic) checks that the charter is complete and not a duplicate, sets the OR.AI risk level and routes the idea to a tier or self-service; the Transformation Office is informed in the cockpit.",
     "where": "Tab 2 · the 4 steps",
     "target": {
      "tab": "user"
@@ -1995,7 +1995,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "What sends an initiative to AmplifAI governance (size, impact, maturity, cross-functional or global reach, number of users)? We need a simple decision tree that people can apply themselves.",
     "s": "a",
-    "answer": "The three tier questions: big bet or more than €500k; approved tools under €50k; pilot proven with reach.",
+    "answer": "The three tier questions: big bet or more than €500k (T1); approved tools under €50k (self-service); pilot proven with reach (T2, €200k to €500k), otherwise T3 fast lane (€50k to €200k). The amount decides the tier.",
     "where": "Tab 3 · the tier questions",
     "target": {
      "tab": "support",
@@ -2074,7 +2074,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Which forums steer delivery, and how often (stream steercos, AmplifAI steerco)? What does each one decide, and what gets escalated?",
     "s": "a",
-    "answer": "Each support function validates its part ahead of the Portfolio board, which then decides feasibility (G2), priority (G3) and mode (G4), at distinct passes. T1 also needs SteerCo, plus the cross-stream meeting (optional) for bets across several streams. Escalation goes from stream to Portfolio board to SteerCo.",
+    "answer": "Each support function validates its part ahead of the Portfolio board, which then decides feasibility (G2), priority (G3) and mode (G4), at distinct passes. Cadences: Portfolio board weekly for T1 and biweekly for T2 and T3; SteerCo monthly, for T1 only; stream meetings monthly for T1 and T2 (RAG follow-up); cross-stream meeting quarterly and optional, for T1 bets across several streams. Escalation goes from stream to Portfolio board to SteerCo.",
     "where": "Tab 5 · committees",
     "target": {
      "tab": "tocockpit",
@@ -2208,7 +2208,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "At what point does an experiment need a business case and go into the AmplifAI process?",
     "s": "a",
-    "answer": "Above self-service (approved tools, under €50k): T3 needs a one-page canvas; a proven pilot with reach goes to T2.",
+    "answer": "Above self-service (approved tools, under €50k) the business case depends on the tier: T3 (€50k to €200k) a one-page canvas; T2 (€200k to €500k, proven pilot with reach) a light business case; T1 (above €500k or a big bet) the full business case.",
     "where": "Tab 3 · the tier questions",
     "target": {
      "tab": "support",
@@ -2234,7 +2234,7 @@ export const GENTIANE_QUESTIONS: QuestionCategory[] = [
    {
     "text": "Can we have a light, fast lane for small and medium initiatives that still tracks value, without the full big bet process?",
     "s": "a",
-    "answer": "T3: one-page canvas, 6 to 8 week POC, the Portfolio board as the only forum (G3, G4), value checked at G5.",
+    "answer": "T3: one-page canvas, 6 to 8 week POC, the Portfolio board (biweekly) as the only committee for G2 Feasibility, G3 Priority and G4 Mode, with no stream meeting or SteerCo. At G5 the Design Authority signs off first, then the Portfolio board decides to scale or stop; value is checked at G5.",
     "where": "Tab 3 · T3 one-pagers",
     "target": {
      "tab": "support",
